@@ -54,3 +54,7 @@ Learn är namnet på videoavdelningen i specen. Den är för hela videor, inte k
 | questions | Frågor att svara på efteråt |
 | tryThis | En sak att ta med till nästa träning eller match |
 | caution | Något i videon som är osäkert, fel eller inte passar honom. Visas tydligt. Annars null. |
+
+## Teknik
+- **Inloggning med mejladress och lösenord** i stället för en länk i mejlet. Länken öppnas ofta i Samsungs webbläsare och inte i den installerade appen. Kontot skapas i Supabase, och registrering av nya konton är avstängd.
+- **När vilan är slut** ska telefonen vibrera länge och spela ett kort ljud (steg 4). Testet på S26 visade att vibrationen är svag, och en webbapp kan inte göra den starkare.
