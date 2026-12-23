@@ -8,6 +8,8 @@ import { buildIndex } from '../lib/libraryIndex'
 import type { Exercise, Plan, Session } from '../lib/model'
 import { buildSearch, byCode, plain } from '../lib/search'
 
+const ownFirst = (a: Session, b: Session) => Number(b.source === 'own') - Number(a.source === 'own') || byCode(a, b)
+
 export type LibraryTab = 'exercise' | 'session' | 'plan'
 
 /** Kept outside the page, so that a search is still there after an exercise has been opened. */
@@ -48,7 +50,7 @@ export function Library({ content, view, onView }: Props) {
     }
     return {
       exercise: tab === 'exercise' ? find<Exercise>(content.exercise, filters.exercise, (a, b) => a.rating.localeCompare(b.rating) || byCode(a, b)) : [],
-      session: tab === 'session' ? find<Session>(content.session, filters.session, byCode) : [],
+      session: tab === 'session' ? find<Session>(content.session, filters.session, ownFirst) : [],
       plan: tab === 'plan' ? find<Plan>(content.plan, filters.plan, (a, b) => a.lengthWeeks - b.lengthWeeks || byCode(a, b)) : []
     }
   }, [tab, slowQuery, chosen, content, filters, index])
@@ -113,6 +115,11 @@ export function Library({ content, view, onView }: Props) {
             <ExerciseRow key={e.code} exercise={e} />
           ))}
         </ul>
+      )}
+      {tab === 'session' && (
+        <a className="button" href="#library/build/new">
+          {t.builder.title}
+        </a>
       )}
       {tab === 'session' && <ByTheme sessions={found.session} />}
       {tab === 'session' && <HiddenSessions content={content} />}

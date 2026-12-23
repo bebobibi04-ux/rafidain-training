@@ -13,12 +13,14 @@ export type Warning = 'againstPitch' | 'pain'
 
 const FULL_MINUTES = 40
 const BENCHMARK_WEEKS = 4
+/** Own sessions have no short version, so at 25 minutes only those that nearly fit are suggested. */
+const A_LITTLE_OVER_25 = 30
 
 /** The benchmark counts as a pitch session everywhere. */
 export const choiceOf = (type: string): Choice | null =>
   type === 'benchmark' || type === 'pitch' ? 'pitch' : type === 'tunnel' || type === 'mini' ? type : null
 
-export const didPitchOn = (day: Day, logs: Log[]) => logs.some((l) => isDone(l) && choiceOf(l.type) === 'pitch' && dayOf(l.startedAt) === day)
+export const didPitchOn = (day: Day, logs: Log[]) => logs.some((l) => isDone(l) && l.surface !== 'wall' && choiceOf(l.type) === 'pitch' && dayOf(l.startedAt) === day)
 
 /** The answers that the logs already give. Nothing is guessed: a missing log does not mean no. */
 export function answersFromLogs(today: Day, logs: Log[], activities: Activity[]): Partial<TodayAnswers> {
@@ -91,7 +93,7 @@ export function pickSession(choice: Choice, a: TodayAnswers, content: Content, l
 
   const last = lastTimes(logs)
   const [oldest] = visible(content.session)
-    .filter((s) => fits(s) && s.type !== 'benchmark')
+    .filter((s) => fits(s) && s.type !== 'benchmark' && (choice === 'mini' || a.minutes >= FULL_MINUTES || s.shortVersion || s.minutes <= A_LITTLE_OVER_25))
     .sort((x, y) => {
       const before = (last.get(x.code) ?? '').localeCompare(last.get(y.code) ?? '')
       return before || x.difficulty - y.difficulty || byCode(x, y)
@@ -112,7 +114,8 @@ function lastTimes(logs: Log[]): Map<string, string> {
 export function benchmarkDue(today: Day, content: Content, logs: Log[]): { session: Item<Session>; weeks: number | 'never' } | null {
   const session = visible(content.session).find((s) => s.type === 'benchmark')
   if (!session) return null
-  const last = lastTimes(logs).get(session.code)
+  // Only the wall tests, in the tunnel, is not the whole benchmark.
+  const last = lastTimes(logs.filter((l) => l.surface !== 'wall')).get(session.code)
   if (!last) return { session, weeks: 'never' }
   const weeks = Math.floor(daysBetween(dayOf(last), today) / 7)
   return weeks >= BENCHMARK_WEEKS ? { session, weeks } : null

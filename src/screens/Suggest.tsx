@@ -3,6 +3,7 @@ import { BackButton } from '../components/BackButton'
 import { Chips } from '../components/Chips'
 import { ExerciseRow, SessionRow } from '../components/Rows'
 import { t } from '../i18n'
+import { LENGTHS } from '../lib/builder'
 import type { Content } from '../lib/content'
 import { trainable } from '../lib/filters'
 import { suggest } from '../lib/suggest'
@@ -18,9 +19,10 @@ interface Props {
   content: Content
   view: SuggestView
   onView(view: SuggestView): void
+  onBuild(length: (typeof LENGTHS)[number]): void
 }
 
-export function Suggest({ content, view, onView }: Props) {
+export function Suggest({ content, view, onView, onBuild }: Props) {
   const { exercises, sessions } = useMemo(() => suggest(content, view.skills, view.place), [content, view])
   return (
     <>
@@ -43,6 +45,15 @@ export function Suggest({ content, view, onView }: Props) {
       />
       {view.skills.length > 0 && (
         <>
+          <h2 className="theme">{t.suggest.build}</h2>
+          <p className="muted">{t.suggest.buildHint}</p>
+          <div className="choices three">
+            {LENGTHS.map((length) => (
+              <button key={length} disabled={!exercises.length} onClick={() => onBuild(length)}>
+                {t.minutes(length)}
+              </button>
+            ))}
+          </div>
           <h2 className="theme">{t.suggest.sessions}</h2>
           {!sessions.length && <p className="muted">{t.suggest.noSessions}</p>}
           <ul className="rows">

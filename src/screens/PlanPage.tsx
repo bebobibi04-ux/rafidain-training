@@ -1,11 +1,13 @@
 import { Fragment } from 'react'
 import { BackButton } from '../components/BackButton'
+import { PlanTestPanel } from '../components/PlanTestPanel'
 import { SessionRow } from '../components/Rows'
 import { t } from '../i18n'
 import type { Progress } from '../lib/activePlan'
 import type { Content, Item } from '../lib/content'
 import { placeOfPlan } from '../lib/filters'
 import type { Plan } from '../lib/model'
+import type { PlanTest, When } from '../lib/planTest'
 import { similar } from '../lib/suggest'
 import { Fact } from './ExercisePage'
 import { Draft } from './SessionPage'
@@ -15,10 +17,12 @@ interface Props {
   content: Content
   /** The plan that is active, which can be another one. */
   progress: Progress | null
+  test: PlanTest | null
+  onTest(when: When, place: 'wall' | 'turf'): void
   onActive(active: boolean): void
 }
 
-export function PlanPage({ plan: p, content, progress, onActive }: Props) {
+export function PlanPage({ plan: p, content, progress, test, onTest, onActive }: Props) {
   const text = t.plan
   const mine = progress?.plan.code === p.code ? progress : null
   return (
@@ -39,6 +43,7 @@ export function PlanPage({ plan: p, content, progress, onActive }: Props) {
           <p className="muted">{text.stopHint}</p>
         </section>
       )}
+      {mine && test && <PlanTestPanel plan={p} test={test} content={content} onStart={onTest} />}
       <dl className="facts">
         <Fact name={text.measurable}>{p.measurableGoal}</Fact>
         <Fact name={text.test}>
@@ -70,10 +75,11 @@ export function PlanPage({ plan: p, content, progress, onActive }: Props) {
   )
 }
 
-/** Which sessions of a week are done, in the order of the plan. Only the week the user is in is followed one by one. */
+/** Which sessions of a week are done, in the order of the plan. */
 function doneIn(progress: Progress | null, week: number, must: boolean): boolean[] {
-  if (progress?.week !== week) return []
-  return progress.slots.filter((s) => s.must === must).map((s) => s.doneBy !== null)
+  const done: boolean[] = []
+  for (const slot of progress?.weeks[week] ?? []) if (slot.must === must) done[slot.at] = slot.doneBy !== null
+  return done
 }
 
 function Sessions({ title, codes, content, done }: { title: string; codes: string[]; content: Content; done: boolean[] }) {
@@ -88,7 +94,10 @@ function Sessions({ title, codes, content, done }: { title: string; codes: strin
           const others = similar(session, content)
           return (
             <Fragment key={`${code}${i}`}>
-              <li className="muted gap">{(others.length ? t.plan.hidden : t.plan.noSimilar)(session.name)}</li>
+              <li className="muted gap">
+                {(others.length ? t.plan.hidden : t.plan.noSimilar)(session.name)}
+                {done[i] && <span className="badge">{t.plan.done}</span>}
+              </li>
               {others.map((s) => (
                 <SessionRow key={s.code} session={s} />
               ))}

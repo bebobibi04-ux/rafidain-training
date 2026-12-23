@@ -117,7 +117,8 @@ export interface Plan {
   lengthWeeks: number
   goal: string
   measurableGoal: string
-  test: { when: string[]; exerciseCodes: string[]; protocol: string; metric: string }
+  /** blocks is what the app runs. It is missing when the test is a whole session. */
+  test: { when: string[]; exerciseCodes: string[]; protocol: string; metric: string; blocks?: Block[] }
   progressionRule: string
   weeks: {
     week: number
@@ -140,6 +141,8 @@ export interface OwnChange {
   /** Fields that replace the ones in the library. */
   fields?: Record<string, unknown>
   hidden?: { at: string; why: string | null }
+  /** The user's own distances in the benchmark, by position in the session. */
+  distances?: Record<string, string>
 }
 
 export interface SetResult {
@@ -192,6 +195,10 @@ export interface SessionLog {
   today: TodayAnswers | null
   verdict: { choice: 'keep' | 'change' | 'hide'; why: string | null } | null
   savedOffline: boolean
+  /** Set when this was the test of a plan. */
+  planTest?: { plan: string; when: 'before' | 'after' } | null
+  /** The distances in the benchmark that day, by position in the session. */
+  setup?: Record<string, string> | null
 }
 
 /** Match, training and gym. They never give XP, but they decide what the app suggests. */

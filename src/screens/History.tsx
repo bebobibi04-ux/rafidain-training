@@ -16,6 +16,7 @@ export const exerciseName = (code: string, content: Content) => content.exercise
 
 export function logName(log: Log, content: Content): string {
   if (log.sessionCode) return content.session.get(log.sessionCode)?.name ?? log.sessionCode
+  if (log.planTest) return t.planTest.logName(content.plan.get(log.planTest.plan)?.name ?? log.planTest.plan)
   return t.log.free(log.sets[0] ? exerciseName(log.sets[0].exerciseCode, content) : '')
 }
 
@@ -38,7 +39,7 @@ export function LogList({ today, logs, activities, content }: { today: Day; logs
       at: `${dayOf(l.startedAt)} ${l.startedAt}`,
       removed: l.removed,
       to: `log/${l.id}`,
-      code: l.sessionCode ?? l.sets[0]?.exerciseCode ?? '',
+      code: l.sessionCode ?? l.planTest?.plan ?? l.sets[0]?.exerciseCode ?? '',
       name: logName(l, content),
       facts: [describeDate(l.startedAt), t.minutes(l.confirmedMinutes), t.place[l.surface], l.rpe && `RPE ${l.rpe}`]
     })),

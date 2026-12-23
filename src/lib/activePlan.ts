@@ -6,6 +6,8 @@ import { similar } from './suggest'
 import { isDone } from './week'
 
 export interface Slot {
+  /** Where it stands among the must or the bonus sessions of the week. */
+  at: number
   /** The code in the plan. */
   code: string
   must: boolean
@@ -19,6 +21,8 @@ export interface Progress {
   /** Counted from 0. */
   week: number
   slots: Slot[]
+  /** The weeks up to and with this one. */
+  weeks: Slot[][]
   finished: boolean
 }
 
@@ -30,8 +34,10 @@ export function progressOf(plan: Item<Plan>, startedAt: string, logs: Log[], con
   const done = logs.filter((l) => isDone(l) && l.startedAt >= startedAt).sort((a, b) => a.startedAt.localeCompare(b.startedAt))
   let next = 0
   let slots: Slot[] = []
+  const weeks: Slot[][] = []
   for (let week = 0; week < plan.weeks.length; week++) {
     slots = slotsOf(plan, week, content)
+    weeks.push(slots)
     let end = slots.some((s) => s.must) ? Infinity : 0
     for (; next < done.length && Date.parse(done[next].startedAt) < end; next++) {
       const log = done[next]
@@ -42,14 +48,14 @@ export function progressOf(plan: Item<Plan>, startedAt: string, logs: Log[], con
         end = startOf(addDays(mondayOf(dayOf(log.startedAt)), 7)).getTime()
       }
     }
-    if (now < end) return { plan, week, slots, finished: false }
+    if (now < end) return { plan, week, slots, weeks, finished: false }
   }
-  return { plan, week: plan.weeks.length - 1, slots, finished: true }
+  return { plan, week: plan.weeks.length - 1, slots, weeks, finished: true }
 }
 
 function slotsOf(plan: Plan, week: number, content: Content): Slot[] {
   const { must, bonus } = plan.weeks[week]
-  return [...must.map((code) => ({ code, must: true })), ...bonus.map((code) => ({ code, must: false }))].flatMap((slot) => {
+  return [...must.map((code, at) => ({ at, code, must: true })), ...bonus.map((code, at) => ({ at, code, must: false }))].flatMap((slot) => {
     const planned = content.session.get(slot.code)
     const session = planned?.hidden || planned?.removed ? similar(planned, content, 1)[0] : planned
     return session ? [{ ...slot, session, doneBy: null }] : []

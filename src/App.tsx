@@ -6,18 +6,22 @@ import { Rivers } from './components/Rivers'
 import { progressOf } from './lib/activePlan'
 import { allowSound } from './lib/alarm'
 import { exportIsDue } from './lib/backup'
-import { buildContent, hide } from './lib/content'
+import { compose, draftFrom, emptyDraft, nextCode, toSession, type Draft, type LENGTHS, type Place } from './lib/builder'
+import { buildContent, hide, saveOwnSession } from './lib/content'
 import { saveRow } from './lib/db'
-import type { Session, TodayAnswers } from './lib/model'
+import type { Plan, Session, TodayAnswers } from './lib/model'
 import { buildActivities, buildLogs } from './lib/results'
-import { runExercise, runSession, toLog, type Run } from './lib/run'
+import { testOf, testSession, type When } from './lib/planTest'
+import { runExercise, runPlanTest, runSession, toLog, type Run, type Version } from './lib/run'
 import { changeSettings, settingsOf } from './lib/settings'
 import { answersFromLogs, isComplete } from './lib/today'
+import { useDrafts } from './lib/useDrafts'
 import { useRun } from './lib/useRun'
 import { useSync } from './lib/useSync'
 import { useToday } from './lib/useToday'
 import { countXp } from './lib/xp'
 import { ActivityPage } from './screens/ActivityPage'
+import { Builder } from './screens/Builder'
 import { ExercisePage } from './screens/ExercisePage'
 import { FinishScreen } from './screens/FinishScreen'
 import { LogPage } from './screens/History'
@@ -79,6 +83,11 @@ export function App() {
     // The day decides when a new week in the plan begins.
     [activePlan, settings, logs, content, today.day]
   )
+  const test = useMemo(
+    () => (progress ? testOf(progress, settings.activePlan!.startedAt, logs, content) : null),
+    [progress, settings, logs, content]
+  )
+  const drafts = useDrafts()
   const xp = useMemo(() => countXp(logs, content, settings, today.day), [logs, content, settings, today.day])
   const { run, start, act, clear } = useRun()
   const saved = () => void sync.syncNow()
@@ -91,12 +100,30 @@ export function App() {
     location.hash = 'run'
   }
 
-  function startSession(session: Session, short: boolean, given?: TodayAnswers) {
-    const answers = given ?? { ...answersFromLogs(today.day, logs, activities), ...today.own }
+  const answersToday = { ...answersFromLogs(today.day, logs, activities), ...today.own }
+
+  function startSession(session: Session, version: Version, more: Partial<Run> = {}, answers: Partial<TodayAnswers> = answersToday) {
     begin({
-      ...runSession(session, content.exercise, short, crypto.randomUUID(), Date.now()),
-      today: isComplete(answers) ? answers : null
+      ...runSession(session, content.exercise, version, crypto.randomUUID(), Date.now()),
+      today: isComplete(answers) ? answers : null,
+      ...more
     })
+  }
+
+  function startTest(plan: Plan, when: When, place: Place) {
+    const session = testSession(plan, content)
+    if (session) startSession(session, 'whole', { planTest: { plan: plan.code, when } })
+    else begin(runPlanTest(plan, when, place, content.exercise, crypto.randomUUID(), Date.now()))
+  }
+
+  async function saveBuilt(key: string, draft: Draft) {
+    const code = draft.code ?? nextCode(content)
+    await saveOwnSession(toSession(draft, code, content))
+    await sync.refresh()
+    drafts.set(key, null)
+    // Replaced, so that the back button does not lead to a draft that is saved.
+    location.replace(`#library/session/${code}`)
+    saved()
   }
 
   async function goBackSaved() {
@@ -149,7 +176,8 @@ export function App() {
           settings={settings}
           progress={progress}
           exportDue={exportIsDue(sync.rows)}
-          onStart={({ session, short }, answers) => startSession(session, short, answers)}
+          test={test}
+          onStart={({ session, short }, answers) => startSession(session, short ? 'short' : 'whole', {}, answers)}
         />
       )
     }
@@ -191,8 +219,30 @@ export function App() {
     }
     const [, kind, code] = address.split('/')
     if (!kind) return <Library content={content} view={libraryView} onView={setLibraryView} />
-    if (kind === 'suggest') return <Suggest content={content} view={suggestView} onView={setSuggestView} />
+    if (kind === 'suggest') {
+      const build = (length: (typeof LENGTHS)[number]) => {
+        drafts.set('suggest', compose(content, suggestView.skills, suggestView.place, length, logs))
+        location.hash = 'library/build/suggest'
+      }
+      return <Suggest content={content} view={suggestView} onView={setSuggestView} onBuild={build} />
+    }
     if (!content.exercise.size) return null
+    if (kind === 'build') {
+      if (!drafts.drafts) return null
+      const key = address.split('/').slice(2).join('/')
+      const from = content.session.get(address.split('/')[3])
+      const fresh = () => (from ? draftFrom(from, code === 'copy') : emptyDraft())
+      return (
+        <Builder
+          key={key}
+          draft={drafts.drafts[key] ?? fresh()}
+          content={content}
+          onChange={(draft) => drafts.set(key, draft)}
+          onSave={(draft) => saveBuilt(key, draft)}
+          onStartOver={() => drafts.set(key, null)}
+        />
+      )
+    }
     const exercise = kind === 'exercise' && content.exercise.get(code)
     if (exercise) {
       const go = (surface: 'wall' | 'turf') => begin(runExercise(exercise, surface, crypto.randomUUID(), Date.now()))
@@ -200,13 +250,22 @@ export function App() {
     }
     const session = kind === 'session' && content.session.get(code)
     if (session) {
-      return <SessionPage key={code} session={session} logs={logs} onStart={(short) => startSession(session, short)} onSaved={saved} />
+      return (
+        <SessionPage
+          key={code}
+          session={session}
+          logs={logs}
+          tired={answersToday.heavyYesterday === true || answersToday.body === 'tired'}
+          onStart={(version) => startSession(session, version)}
+          onSaved={saved}
+        />
+      )
     }
     const plan = kind === 'plan' && content.plan.get(code)
     if (plan) {
       const setActive = (active: boolean) =>
         void changeSettings((old) => ({ ...old, activePlan: active ? { code, startedAt: new Date().toISOString() } : null })).then(saved)
-      return <PlanPage key={code} plan={plan} content={content} progress={progress} onActive={setActive} />
+      return <PlanPage key={code} plan={plan} content={content} progress={progress} test={test} onTest={(when, place) => startTest(plan, when, place)} onActive={setActive} />
     }
     return (
       <>

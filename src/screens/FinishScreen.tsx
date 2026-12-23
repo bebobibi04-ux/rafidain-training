@@ -36,7 +36,7 @@ export function FinishScreen({ run, content, act, onSave, onDiscard }: Props) {
   return (
     <article className="finish">
       <h1>{text.title}</h1>
-      <p>{session?.name ?? run.sets[0].label}</p>
+      <p>{session?.name ?? (run.planTest ? t.planTest.logName(content.plan.get(run.planTest.plan)?.name ?? '') : run.sets[0].label)}</p>
       {missing > 0 && <p className="muted">{text.early(missing)}</p>}
 
       <HowItWent

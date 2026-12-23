@@ -1,7 +1,7 @@
 import { useMemo } from 'react'
 import { BackButton } from '../components/BackButton'
 import { Meter } from '../components/Meter'
-import { ExerciseRow } from '../components/Rows'
+import { ExerciseRow, SessionRow } from '../components/Rows'
 import { TrendChart } from '../components/Trend'
 import { Results } from '../components/Results'
 import { t } from '../i18n'
@@ -130,6 +130,7 @@ function AllResults({ logs, activities, content }: Part) {
       .flatMap((log) => compared.get(log.id)!.filter((s) => s.record).map((score) => ({ log, score })))
       .slice(0, LATEST_RECORDS)
   }, [logs])
+  const benchmark = visible(content.session).find((s) => s.type === 'benchmark')
   const ratings = useMemo(
     () => RATINGS.map((rating) => ({ rating, weeks: ratingTrend(rating, activities) })).filter((r) => r.weeks.length),
     [activities]
@@ -154,6 +155,14 @@ function AllResults({ logs, activities, content }: Part) {
                 </a>
               </li>
             ))}
+          </ul>
+        </>
+      )}
+      {benchmark && (
+        <>
+          <h2 className="theme">{benchmark.name}</h2>
+          <ul className="rows">
+            <SessionRow session={benchmark} />
           </ul>
         </>
       )}
