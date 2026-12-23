@@ -1,0 +1,34 @@
+# Every day: a small ping so that the free Supabase project is not paused.
+# Started by hand ("Run workflow"): also sends a test notification to the phone.
+name: Daily job and test notification
+
+on:
+  schedule:
+    - cron: '17 5 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: write
+
+jobs:
+  daily:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      # GitHub turns off scheduled jobs after 60 days without changes in the repository.
+      # Turning the job on again every day is meant to reset that clock.
+      - run: gh workflow enable daily.yml --repo "$GITHUB_REPOSITORY"
+        env:
+          GH_TOKEN: ${{ github.token }}
+        continue-on-error: true
+      - run: node scripts/daily.mjs
+        env:
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+          VAPID_PRIVATE_KEY: ${{ secrets.VAPID_PRIVATE_KEY }}
+          SEND_TEST: ${{ github.event_name == 'workflow_dispatch' }}

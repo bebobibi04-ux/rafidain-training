@@ -1,0 +1,5 @@
+{
+  "about": "Two clips from library.json, used only by the test page in step 1.",
+  "youtube": { "code": "P18", "videoId": "iCto10_0Bp0", "url": "https://www.youtube.com/watch?v=iCto10_0Bp0", "startSec": 316, "endSec": 345 },
+  "tiktok": { "code": "P13", "videoId": "7652074977826442510", "url": "https://www.tiktok.com/@theitaliancenterback/video/7652074977826442510", "startSec": 16.2, "endSec": 23.4 }
+}
