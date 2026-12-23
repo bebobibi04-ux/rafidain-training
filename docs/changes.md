@@ -66,8 +66,9 @@ Gå uppifrån och ner. Första regeln som stämmer vinner.
 - Dolda pass föreslås aldrig.
 - Går planen inte att använda: bara minipass vid väggen.
 - 25 min: kortversionen av tunnelpasset. 40 min eller mer: hela passet.
-- Är 10 nickar gjorda i veckan: välj hellre ett pass utan nick.
+- **Ingen nickgräns.** Antalet nickar påverkar aldrig förslaget, och appen påminner inte vid 10 nickar. Det ersätter nickpåminnelsen i specen. Nickarna räknas fortfarande i loggen.
 - Benchmarkpasset räknas som planpass, även i regeln om i går. Det föreslås efter fyra veckor enligt specen, inte för att det är länge sedan.
+- Benchmarkförslaget visas som en extra rad på dagar med planpass och ersätter aldrig planens pass. Raden visas också om benchmarkpasset aldrig har körts.
 
 ### 5. Texter
 Skäl mot planpass. Alla som stämmer visas, i den här ordningen: match eller hårt lagpass i morgon / tungt i går / du loggade ett planpass i går / ingen plan i dag / för lite tid för ett planpass / trött.
