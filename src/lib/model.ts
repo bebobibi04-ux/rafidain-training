@@ -3,7 +3,8 @@
 export type Foot = 'left' | 'right' | 'both' | 'free'
 export type Surface = 'wall' | 'turf' | 'both'
 export type Difficulty = 1 | 2 | 3
-export type MeasureKind = 'clean_of' | 'hits_of' | 'max_in_row' | 'time' | 'none'
+/** count: how many in the time of the set. steps and metres: how far. For time, less is better. */
+export type MeasureKind = 'clean_of' | 'hits_of' | 'max_in_row' | 'time' | 'count' | 'steps' | 'metres' | 'none'
 
 export interface Skill {
   code: string
@@ -70,6 +71,8 @@ export interface Block {
   setPlan: Foot[] | null
   distance: string | null
   score: string | null
+  /** How the score is counted, because it can differ from how the exercise is counted on its own. */
+  scoreKind: MeasureKind | null
   moreBalls: string | null
 }
 
@@ -140,7 +143,13 @@ export interface SetResult {
   setNumber: number
   foot: Foot | null
   measure: MeasureKind
+  /** What the set was meant to be. */
+  reps: number | null
+  seconds: number | null
+  /** How long it took. Null when it was skipped. */
+  tookSeconds: number | null
   result: number | null
+  /** For results that are out of something. */
   target: number | null
   skipped: boolean
 }

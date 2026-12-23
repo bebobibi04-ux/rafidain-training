@@ -50,10 +50,15 @@ test('everything in library.json points at something that exists', () => {
     expect(s.blocks[0].exerciseCode, s.code).toBeNull()
     for (const b of s.blocks.slice(1)) {
       expect(exercises.has(b.exerciseCode!), `${s.code} ${b.exerciseCode}`).toBe(true)
+      expect([s.surface, 'both'], `${s.code} ${b.exerciseCode} is done in another place`).toContain(exercises.get(b.exerciseCode!)!.surface)
+      expect(Boolean(b.scoreKind && b.scoreKind !== 'none'), `${s.code} ${b.exerciseCode}: scoreKind goes with score`).toBe(b.score !== null)
       if (b.setPlan) expect(b.setPlan, `${s.code} ${b.exerciseCode}`).toHaveLength(b.dosage!.sets!)
     }
     for (const b of s.shortVersion?.blocks ?? []) expect(s.blocks[b.blockIndex].exerciseCode, s.code).toBe(b.exerciseCode)
   }
+  const minutes = new Map(file.sessionTemplates.map((s) => [s.code, s.minutes]))
+  for (const s of file.sessionTemplates) expect(s.blocks.reduce((sum, b) => sum + b.minutes, 0), s.code).toBe(s.minutes)
+  for (const w of file.planTemplates.flatMap((p) => p.weeks)) expect(w.must.reduce((sum, code) => sum + minutes.get(code)!, 0)).toBe(w.mustMinutes)
   for (const p of file.planTemplates) {
     for (const code of p.weeks.flatMap((w) => [...w.must, ...w.bonus])) expect(sessions, p.code).toContain(code)
   }
