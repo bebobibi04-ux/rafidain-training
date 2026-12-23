@@ -1,0 +1,713 @@
+{
+ "format": "rafidain-learn",
+ "version": 1,
+ "status": "Round 1, 2026-12-23. The whole transcript of every video was read and pictures were sampled. Not watched from start to end. Not yet watched by the user.",
+ "areas": [
+  "game_understanding",
+  "positioning",
+  "psychology",
+  "analysis"
+ ],
+ "videos": [
+  {
+   "id": "LP1",
+   "title": "How to defend crosses as a Centre-Back",
+   "by": "5AMFootball",
+   "platform": "youtube",
+   "url": "https://www.youtube.com/watch?v=B-muceTKMaM",
+   "startSec": null,
+   "endSec": null,
+   "minutes": 12,
+   "area": "positioning",
+   "topics": [
+    "crosses",
+    "cutbacks",
+    "defending the box"
+   ],
+   "player": null,
+   "level": 2,
+   "rating": "A",
+   "ratingReason": "Made for your position, with match clips for every point. Crosses are something you can not train alone.",
+   "summary": "Where the near and the far centre back should stand, how to keep both ball and attacker in sight, and what changes when the cross comes from deep.",
+   "watchFor": [
+    {
+     "atSec": 24,
+     "text": "The near centre back protects the space at the first post."
+    },
+    {
+     "atSec": 144,
+     "text": "What the far centre back may do that the near one may not."
+    },
+    {
+     "atSec": 252,
+     "text": "The rope idea: which side of the attacker you stand on."
+    },
+    {
+     "atSec": 530,
+     "text": "Deep crosses: when the line starts to drop."
+    }
+   ],
+   "questions": [
+    "You are the near centre back and the winger reaches the byline. Which space comes first?",
+    "Why does an open body make it harder for the striker to hide behind you?",
+    "When is it right to leave the far space and step up to the cutback?"
+   ],
+   "tryThis": "At the next team training, open your body before every cross so that you see both the ball and your man.",
+   "caution": "Which zone or man you take is decided by your coach first.",
+   "reviewed": "2026-12-23",
+   "verifiedAt": null
+  },
+  {
+   "id": "LP2",
+   "title": "How to play as a Centre-Back: Managing the Line",
+   "by": "5AMFootball",
+   "platform": "youtube",
+   "url": "https://www.youtube.com/watch?v=K2IbV1AV8mA",
+   "startSec": null,
+   "endSec": null,
+   "minutes": 8,
+   "area": "positioning",
+   "topics": [
+    "defensive line",
+    "offside",
+    "runs in behind"
+   ],
+   "player": null,
+   "level": 2,
+   "rating": "A",
+   "ratingReason": "The clearest video in this round on when to push up, when to drop and when to leave the line.",
+   "summary": "How the back line follows the ball, which back passes are a signal to push up and when you leave the line to follow a run or an attacker who drops.",
+   "watchFor": [
+    {
+     "atSec": 90,
+     "text": "The difference between a long and a short back pass."
+    },
+    {
+     "atSec": 281,
+     "text": "The signs that a ball in behind is coming."
+    },
+    {
+     "atSec": 345,
+     "text": "Follow the striker or stay: what the rest of the team does decides."
+    },
+    {
+     "atSec": 408,
+     "text": "Counter attack: where you stop falling back."
+    }
+   ],
+   "questions": [
+    "Why is it safest to push up while the ball is travelling?",
+    "What do you look at to know if the player on the ball can hit it in behind?",
+    "Your striker drops deep and your team presses high. What do you do?"
+   ],
+   "tryThis": "Say up or drop out loud every time the line should move, even when nobody answers.",
+   "caution": null,
+   "reviewed": "2026-12-23",
+   "verifiedAt": null
+  },
+  {
+   "id": "LP3",
+   "title": "The Ultimate 1v1 Defending Guide for Centre-Backs",
+   "by": "5AMFootball",
+   "platform": "youtube",
+   "url": "https://www.youtube.com/watch?v=FH9urlYmX3E",
+   "startSec": null,
+   "endSec": null,
+   "minutes": 14,
+   "area": "positioning",
+   "topics": [
+    "1v1",
+    "counter attack",
+    "striker with his back to goal"
+   ],
+   "player": null,
+   "level": 2,
+   "rating": "A",
+   "ratingReason": "Covers the three duels you meet most: the counter, the wide 1v1 and the striker with his back to you.",
+   "summary": "Why you delay instead of diving in, how to stand side-on and show him one way, and how the arm and the leg get you in front.",
+   "watchFor": [
+    {
+     "atSec": 44,
+     "text": "Delay: you win time for your team mates."
+    },
+    {
+     "atSec": 190,
+     "text": "Side-on stance, bent knees and one side closed."
+    },
+    {
+     "atSec": 300,
+     "text": "Small steps before he goes."
+    },
+    {
+     "atSec": 591,
+     "text": "A striker with his back to you: never let him turn."
+    },
+    {
+     "atSec": 691,
+     "text": "Arm first, then the leg."
+    }
+   ],
+   "questions": [
+    "When is waiting better than tackling?",
+    "What do you win by showing him one way?",
+    "You see that you will not get there first. Where do you run?"
+   ],
+   "tryThis": "In small-sided games, take three small steps before every duel instead of one long one.",
+   "caution": "He says that a free kick is better than letting the striker turn. That is true far from your goal. Near the box, or as the last man, it can cost a penalty or a red card.",
+   "reviewed": "2026-12-23",
+   "verifiedAt": null
+  },
+  {
+   "id": "LP4",
+   "title": "Centre-Back Positioning in Possession",
+   "by": "5AMFootball",
+   "platform": "youtube",
+   "url": "https://www.youtube.com/watch?v=8lv3oxq8nRk",
+   "startSec": null,
+   "endSec": null,
+   "minutes": 4,
+   "area": "positioning",
+   "topics": [
+    "build-up",
+    "support",
+    "depth"
+   ],
+   "player": null,
+   "level": 1,
+   "rating": "B",
+   "ratingReason": "Short and useful straight away: how to be free again after you have passed.",
+   "summary": "How far from the striker you should stand when your team has the ball, both to be free and to be ready if you lose it.",
+   "watchFor": [
+    {
+     "atSec": 89,
+     "text": "The steps back right after the pass."
+    },
+    {
+     "atSec": 157,
+     "text": "Too far forward: you gain speed but lose time."
+    },
+    {
+     "atSec": 236,
+     "text": "Ready to step up if the ball is lost."
+    }
+   ],
+   "questions": [
+    "Why do you move back after a forward pass?",
+    "What is the risk if you stand level with the striker?",
+    "And if you stand too far behind him?"
+   ],
+   "tryThis": "After every pass in training, take three quick steps back and offer yourself again.",
+   "caution": null,
+   "reviewed": "2026-12-23",
+   "verifiedAt": null
+  },
+  {
+   "id": "LP5",
+   "title": "Dropping Versus Stepping",
+   "by": "Modern Soccer Coach",
+   "platform": "youtube",
+   "url": "https://www.youtube.com/watch?v=rUi4MeIvauk",
+   "startSec": null,
+   "endSec": 583,
+   "minutes": 10,
+   "area": "positioning",
+   "topics": [
+    "defensive line",
+    "stepping up",
+    "compactness"
+   ],
+   "player": null,
+   "level": 3,
+   "rating": "B",
+   "ratingReason": "Adds the coach's view to Managing the Line. Speaks to coaches, so it is a bit harder to follow.",
+   "summary": "Why top teams no longer drop every time there is no pressure on the ball, and how you drop 10 to 15 metres and then step up again.",
+   "watchFor": [
+    {
+     "atSec": 144,
+     "text": "If you only drop, you give away the space in front of you."
+    },
+    {
+     "atSec": 232,
+     "text": "Drop a set distance and get narrow, not just straight back."
+    },
+    {
+     "atSec": 268,
+     "text": "What tells you to step up again."
+    },
+    {
+     "atSec": 515,
+     "text": "How you run back and still see ball, man and goal."
+    }
+   ],
+   "questions": [
+    "Which space opens when the line drops too early?",
+    "What has to happen in midfield before you can step up?",
+    "How do you run back without losing sight of the ball?"
+   ],
+   "tryThis": "Pick a line on the pitch as your stop when you drop, and step up from there.",
+   "caution": null,
+   "reviewed": "2026-12-23",
+   "verifiedAt": null
+  },
+  {
+   "id": "LG1",
+   "title": "Playmakers from the Back: CB Build-Up",
+   "by": "ForPro",
+   "platform": "youtube",
+   "url": "https://www.youtube.com/watch?v=hPoNd_XOqfg",
+   "startSec": null,
+   "endSec": 523,
+   "minutes": 9,
+   "area": "game_understanding",
+   "topics": [
+    "build-up",
+    "carrying",
+    "playing forward"
+   ],
+   "player": null,
+   "level": 2,
+   "rating": "B",
+   "ratingReason": "Exactly what you want more of: playing forward. Many short clips of centre backs who make the opponent move first.",
+   "summary": "How centre backs carry the ball to draw someone out, find the free man, switch the play or go long with a purpose.",
+   "watchFor": [
+    {
+     "atSec": 83,
+     "text": "He carries the ball to be pressed, and someone gets free."
+    },
+    {
+     "atSec": 173,
+     "text": "Giménez carries instead of taking the safe pass."
+    },
+    {
+     "atSec": 325,
+     "text": "Switching against a compact team."
+    },
+    {
+     "atSec": 423,
+     "text": "High press: why the long ball is a choice and not a panic ball."
+    }
+   ],
+   "questions": [
+    "What happens to the opponent when the centre back carries the ball?",
+    "When is the long ball the best choice?",
+    "Pick one clip. What did he see before he got the ball?"
+   ],
+   "tryThis": "Once per half: carry the ball until someone has to come, then pass.",
+   "caution": null,
+   "reviewed": "2026-12-23",
+   "verifiedAt": null
+  },
+  {
+   "id": "LG2",
+   "title": "The Art of Scanning",
+   "by": "Be Your Best",
+   "platform": "youtube",
+   "url": "https://www.youtube.com/watch?v=IH0Tub-jcN0",
+   "startSec": null,
+   "endSec": 670,
+   "minutes": 11,
+   "area": "game_understanding",
+   "topics": [
+    "scanning",
+    "body shape"
+   ],
+   "player": null,
+   "level": 1,
+   "rating": "B",
+   "ratingReason": "The best explanation here of when to look. Goes together with your scanning drills.",
+   "summary": "What scanning is, why the timing matters more than the number, and what the last look before the ball arrives gives you.",
+   "watchFor": [
+    {
+     "atSec": 146,
+     "text": "Eyes on the ball at the touch, away from it in between."
+    },
+    {
+     "atSec": 490,
+     "text": "The last look before the ball arrives."
+    },
+    {
+     "atSec": 517,
+     "text": "Van Dijk changes his mind because of that look."
+    },
+    {
+     "atSec": 654,
+     "text": "A simple way to build the habit."
+    }
+   ],
+   "questions": [
+    "When should you not look away from the ball?",
+    "What did Van Dijk see, and what did he change?",
+    "When do you forget to look most often?"
+   ],
+   "tryThis": "Look over your shoulder before and after every pass in the warm-up.",
+   "caution": "Made by a company that sells VR training, so the end is an advert and is cut here. The studies show that good players scan more. That does not prove that more scanning alone makes you better.",
+   "reviewed": "2026-12-23",
+   "verifiedAt": null
+  },
+  {
+   "id": "LG3",
+   "title": "Cesc Fàbregas: Building up to attack",
+   "by": "Coaches' Voice",
+   "platform": "youtube",
+   "url": "https://www.youtube.com/watch?v=qLmV-m0SxhI",
+   "startSec": null,
+   "endSec": 440,
+   "minutes": 8,
+   "area": "game_understanding",
+   "topics": [
+    "build-up",
+    "third man",
+    "baiting the press"
+   ],
+   "player": null,
+   "level": 3,
+   "rating": "B",
+   "ratingReason": "A top coach explains what he wants from his centre backs and why. Hard, but worth seeing twice.",
+   "summary": "Fàbregas shows on a board how his team invites pressure, plays past it and goes forward.",
+   "watchFor": [
+    {
+     "atSec": 118,
+     "text": "Goalkeeper to centre back, then past a line."
+    },
+    {
+     "atSec": 251,
+     "text": "Wait for the pressure, but let go in time."
+    },
+    {
+     "atSec": 296,
+     "text": "What the wingers do when the opponent presses hard."
+    },
+    {
+     "atSec": 410,
+     "text": "When they do not press: count the players."
+    }
+   ],
+   "questions": [
+    "Why does he want the opponent to press?",
+    "What should the centre back do while he waits?",
+    "What changes when the opponent stays deep?"
+   ],
+   "tryThis": "When you have time on the ball, wait one second longer than you want to and see who moves.",
+   "caution": "A pro team trains this every day. Do not try to draw pressure in your own box if your team has not agreed on it.",
+   "reviewed": "2026-12-23",
+   "verifiedAt": null
+  },
+  {
+   "id": "LG4",
+   "title": "Why the Third Man Is Impossible to Defend",
+   "by": "Football Meta",
+   "platform": "youtube",
+   "url": "https://www.youtube.com/watch?v=n8P2-sKLCSE",
+   "startSec": null,
+   "endSec": null,
+   "minutes": 15,
+   "area": "game_understanding",
+   "topics": [
+    "third man",
+    "build-up"
+   ],
+   "player": null,
+   "level": 3,
+   "rating": "C",
+   "ratingReason": "Good explanation, but more about the whole team than about you. The first nine minutes help you most.",
+   "summary": "How a pass to one player is really meant for the next one, in build-up, midfield and attack.",
+   "watchFor": [
+    {
+     "atSec": 135,
+     "text": "Why a defender can not cover both."
+    },
+    {
+     "atSec": 231,
+     "text": "Your job after you pass back to the goalkeeper."
+    },
+    {
+     "atSec": 307,
+     "text": "What goes wrong when the centre back stands still."
+    }
+   ],
+   "questions": [
+    "Who is the third man when your goalkeeper is pressed?",
+    "What do you do right after you pass back?"
+   ],
+   "tryThis": "After a pass back to the goalkeeper, move at once so that you can be the third man.",
+   "caution": null,
+   "reviewed": "2026-12-23",
+   "verifiedAt": null
+  },
+  {
+   "id": "LG5",
+   "title": "What actually is Rest Defence?",
+   "by": "Tifo Football",
+   "platform": "youtube",
+   "url": "https://www.youtube.com/watch?v=Ru3KcF6OCNc",
+   "startSec": null,
+   "endSec": null,
+   "minutes": 5,
+   "area": "game_understanding",
+   "topics": [
+    "rest defence",
+    "counter attack"
+   ],
+   "player": null,
+   "level": 1,
+   "rating": "C",
+   "ratingReason": "Explains the word well, but not where you should stand. Watch Centre-Back Positioning in Possession after it.",
+   "summary": "What the players who stay behind the attack are there for, and why teams with many attackers depend on them.",
+   "watchFor": [
+    {
+     "atSec": 156,
+     "text": "What the word means."
+    },
+    {
+     "atSec": 214,
+     "text": "Why it matters more when many go forward."
+    }
+   ],
+   "questions": [
+    "Who is left in your team when both full backs go forward?",
+    "What is your first job when the ball is lost?"
+   ],
+   "tryThis": "When your team attacks, check who your closest opponent is before the ball is lost.",
+   "caution": null,
+   "reviewed": "2026-12-23",
+   "verifiedAt": null
+  },
+  {
+   "id": "LM1",
+   "title": "The Forgotten Trick to Instantly Recover From Mistakes",
+   "by": "Football Insights",
+   "platform": "youtube",
+   "url": "https://www.youtube.com/watch?v=rkOXNnMgG_Q",
+   "startSec": null,
+   "endSec": null,
+   "minutes": 5,
+   "area": "psychology",
+   "topics": [
+    "mistakes",
+    "preparation"
+   ],
+   "player": null,
+   "level": 1,
+   "rating": "B",
+   "ratingReason": "Short and concrete: you prepare your next action before the mistake has happened.",
+   "summary": "Before the match you briefly picture a normal mistake and see yourself doing the right thing straight after.",
+   "watchFor": [
+    {
+     "atSec": 149,
+     "text": "How to do it."
+    },
+    {
+     "atSec": 194,
+     "text": "What it is not: replaying the mistake."
+    }
+   ],
+   "questions": [
+    "Which mistake costs you most afterwards?",
+    "What is your next action after it?",
+    "What do you do with your body in the first three seconds?"
+   ],
+   "tryThis": "Before the next match: picture one lost ball and your next action. Thirty seconds, then stop.",
+   "caution": "The word he uses is wrong. Procatalepsis is a way of arguing. The Stoic idea is usually called premeditatio malorum. Planning your response in advance is a common idea in sport psychology, but the video shows no research.",
+   "reviewed": "2026-12-23",
+   "verifiedAt": null
+  },
+  {
+   "id": "LM2",
+   "title": "How The Top 1% Deal With Performance Anxiety",
+   "by": "Sam Martin",
+   "platform": "youtube",
+   "url": "https://www.youtube.com/watch?v=grkPPLc40Fs",
+   "startSec": null,
+   "endSec": null,
+   "minutes": 6,
+   "area": "psychology",
+   "topics": [
+    "nerves",
+    "match preparation"
+   ],
+   "player": null,
+   "level": 1,
+   "rating": "B",
+   "ratingReason": "Gives you something to test: some things wake you up, others calm you down.",
+   "summary": "Being a bit nervous helps. The video shows how to find your level and what to do when you are too low or too high.",
+   "watchFor": [
+    {
+     "atSec": 105,
+     "text": "Too little, too much and just right."
+    },
+    {
+     "atSec": 182,
+     "text": "Things that wake you up and things that calm you down."
+    },
+    {
+     "atSec": 287,
+     "text": "Three steps to find your own."
+    }
+   ],
+   "questions": [
+    "How did your body feel before your best match this year?",
+    "Are you usually too calm or too wound up?",
+    "Name one thing that wakes you up and one that calms you down."
+   ],
+   "tryThis": "Give your energy a number from 1 to 10 before three matches and write down how you played.",
+   "caution": "The curve is a simplification of an old study. Use it as an idea and not as a fact about you.",
+   "reviewed": "2026-12-23",
+   "verifiedAt": null
+  },
+  {
+   "id": "LM3",
+   "title": "How to NOT be AFRAID of making mistakes",
+   "by": "Unisport",
+   "platform": "youtube",
+   "url": "https://www.youtube.com/watch?v=xpj6L8rQPUU",
+   "startSec": null,
+   "endSec": null,
+   "minutes": 8,
+   "area": "psychology",
+   "topics": [
+    "mistakes",
+    "courage"
+   ],
+   "player": null,
+   "level": 1,
+   "rating": "C",
+   "ratingReason": "Honest and easy to recognise yourself in, but long for what it says. Take The Forgotten Trick first.",
+   "summary": "Playing without risk makes you a passenger. You choose what to do with a mistake, both now and after the match.",
+   "watchFor": [
+    {
+     "atSec": 95,
+     "text": "What happens when you only avoid mistakes."
+    },
+    {
+     "atSec": 168,
+     "text": "Two choices: now and later."
+    }
+   ],
+   "questions": [
+    "When did you last choose the safe pass because you were afraid?",
+    "Which risks are fine for a centre back, and where on the pitch?"
+   ],
+   "tryThis": "Decide before the match on one brave thing that you will do at least twice.",
+   "caution": "His own experience, not research.",
+   "reviewed": "2026-12-23",
+   "verifiedAt": null
+  },
+  {
+   "id": "LA1",
+   "title": "Why Alessandro Bastoni Is a Top Defender",
+   "by": "Football from Above",
+   "platform": "youtube",
+   "url": "https://www.youtube.com/watch?v=3_XWF9cdmvo",
+   "startSec": null,
+   "endSec": null,
+   "minutes": 15,
+   "area": "analysis",
+   "topics": [
+    "ball-playing",
+    "1v1",
+    "defending the box"
+   ],
+   "player": "Alessandro Bastoni",
+   "level": 2,
+   "rating": "B",
+   "ratingReason": "He plays on the side you train for, and the video shows both his passing and his defending.",
+   "summary": "Goes through his long balls, how he carries the ball, when he steps out and how he defends in the box and 1v1.",
+   "watchFor": [
+    {
+     "atSec": 86,
+     "text": "First touch into space, head up, then the pass."
+    },
+    {
+     "atSec": 301,
+     "text": "Defending the run in behind, then stepping up."
+    },
+    {
+     "atSec": 546,
+     "text": "How he stands in the box on a cross."
+    },
+    {
+     "atSec": 600,
+     "text": "1v1: one way out, then arm and body."
+    }
+   ],
+   "questions": [
+    "What does he do before he hits the long ball?",
+    "He plays in a back three. What can you not copy in a back four?",
+    "Which one thing would help you most right now?"
+   ],
+   "tryThis": "Copy one thing: take the first touch forward when there is space, and look up before the second.",
+   "caution": "The ratings at the end are one person's opinion.",
+   "reviewed": "2026-12-23",
+   "verifiedAt": null
+  },
+  {
+   "id": "LA2",
+   "title": "Rio Ferdinand: How I Used To Defend",
+   "by": "Rio Ferdinand Presents",
+   "platform": "youtube",
+   "url": "https://www.youtube.com/watch?v=or0APlfQ-nE",
+   "startSec": null,
+   "endSec": null,
+   "minutes": 5,
+   "area": "analysis",
+   "topics": [
+    "communication",
+    "partnership"
+   ],
+   "player": "Rio Ferdinand",
+   "level": 1,
+   "rating": "B",
+   "ratingReason": "A top centre back on what is free to train: talking. No clips, only talk.",
+   "summary": "Why talking saves you running, keeps you awake and makes the game easier for the ones in front of you.",
+   "watchFor": [
+    {
+     "atSec": 87,
+     "text": "Shouting keeps him in the game himself."
+    },
+    {
+     "atSec": 106,
+     "text": "One word to the midfielder and the pass is closed."
+    },
+    {
+     "atSec": 221,
+     "text": "The one furthest from the ball sees the most."
+    }
+   ],
+   "questions": [
+    "Who do you help most by talking?",
+    "What do you say when a runner goes across to your partner?",
+    "How many times did you talk in the last match?"
+   ],
+   "tryThis": "Use three words in the next match: left, right and step. Use them early.",
+   "caution": "Automatic subtitles get many names wrong.",
+   "reviewed": "2026-12-23",
+   "verifiedAt": null
+  }
+ ],
+ "skipped": [
+  {
+   "url": "https://www.youtube.com/watch?v=BSxTsaOnGII",
+   "title": "Master CENTER BACK Positioning in Just 10 Minutes",
+   "by": "Football Fundamental",
+   "reason": "For beginners. LP1 to LP4 say the same things better."
+  },
+  {
+   "url": "https://www.youtube.com/watch?v=Gc7sH5JnfXE",
+   "title": "Centre-Backs: Stop Forcing the Pass Under Pressure",
+   "by": "Football Fundamental",
+   "reason": "The title is about passing, but most of it is about late tackles. Messy."
+  },
+  {
+   "url": "https://www.youtube.com/watch?v=u_qGiAdkz1U",
+   "title": "How GOOD is Van Dijk ACTUALLY?",
+   "by": "Pythagoras in Boots",
+   "reason": "Mostly a debate about who is the best ever. Little to learn from."
+  },
+  {
+   "url": "https://www.youtube.com/watch?v=UjF2X1tNweg",
+   "title": "5 mental hacks to beat nervousness",
+   "by": "Unisport",
+   "reason": "He says himself that there is no evidence. LM1 and LM2 are more useful."
+  }
+ ]
+}
