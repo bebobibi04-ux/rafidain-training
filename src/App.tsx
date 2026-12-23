@@ -1,14 +1,22 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { registerSW } from 'virtual:pwa-register'
 import { t } from './i18n'
+import { BackButton } from './components/BackButton'
+import { Rivers } from './components/Rivers'
+import { progressOf } from './lib/activePlan'
 import { allowSound } from './lib/alarm'
 import { exportIsDue } from './lib/backup'
 import { buildContent, hide } from './lib/content'
 import { saveRow } from './lib/db'
-import { buildLogs } from './lib/results'
+import type { Session, TodayAnswers } from './lib/model'
+import { buildActivities, buildLogs } from './lib/results'
 import { runExercise, runSession, toLog, type Run } from './lib/run'
+import { changeSettings, settingsOf } from './lib/settings'
+import { answersFromLogs, isComplete } from './lib/today'
 import { useRun } from './lib/useRun'
 import { useSync } from './lib/useSync'
+import { useToday } from './lib/useToday'
+import { ActivityPage } from './screens/ActivityPage'
 import { ExercisePage } from './screens/ExercisePage'
 import { FinishScreen } from './screens/FinishScreen'
 import { LogList, LogPage } from './screens/History'
@@ -18,7 +26,7 @@ import { PlanPage } from './screens/PlanPage'
 import { RunScreen } from './screens/RunScreen'
 import { SessionPage } from './screens/SessionPage'
 import { startSuggest, Suggest } from './screens/Suggest'
-import { BackButton } from './components/BackButton'
+import { Today } from './screens/Today'
 
 const TABS = ['today', 'library', 'progress', 'more'] as const
 
@@ -58,6 +66,15 @@ export function App() {
   const [libraryView, setLibraryView] = useState(startView)
   const [suggestView, setSuggestView] = useState(startSuggest)
   const logs = useMemo(() => buildLogs(sync.rows), [sync.rows])
+  const activities = useMemo(() => buildActivities(sync.rows), [sync.rows])
+  const settings = useMemo(() => settingsOf(sync.rows), [sync.rows])
+  const today = useToday()
+  const activePlan = settings.activePlan ? content.plan.get(settings.activePlan.code) : undefined
+  const progress = useMemo(
+    () => (activePlan ? progressOf(activePlan, settings.activePlan!.startedAt, logs, content) : null),
+    // The day decides when a new week in the plan begins.
+    [activePlan, settings, logs, content, today.day]
+  )
   const { run, start, act, clear } = useRun()
   const saved = () => void sync.syncNow()
   useScrollMemory(address)
@@ -67,6 +84,20 @@ export function App() {
     allowSound()
     if (!run) start(next)
     location.hash = 'run'
+  }
+
+  function startSession(session: Session, short: boolean, given?: TodayAnswers) {
+    const answers = given ?? { ...answersFromLogs(today.day, logs, activities), ...today.own }
+    begin({
+      ...runSession(session, content.exercise, short, crypto.randomUUID(), Date.now()),
+      today: isComplete(answers) ? answers : null
+    })
+  }
+
+  async function activitySaved() {
+    await sync.refresh()
+    history.back()
+    saved()
   }
 
   async function finish(done: Run) {
@@ -101,16 +132,35 @@ export function App() {
 
   function page() {
     if (tab === 'more') return <More sync={sync} content={content} />
-    if (tab === 'progress' && logs.length) {
-      const id = address.split('/')[2]
+    if (tab === 'today') {
+      if (address === 'today/activity') return <ActivityPage today={today.day} onSaved={activitySaved} />
+      if (!content.exercise.size || !today.ready) return null
+      return (
+        <Today
+          today={today}
+          content={content}
+          logs={logs}
+          activities={activities}
+          settings={settings}
+          progress={progress}
+          exportDue={exportIsDue(sync.rows)}
+          onStart={({ session, short }, answers) => startSession(session, short, answers)}
+        />
+      )
+    }
+    if (tab === 'progress') {
+      const [, kind, id] = address.split('/')
+      if (!logs.length && !activities.length) return <Empty />
       if (!id) {
         return (
           <>
             <h1>{t.tabs.progress}</h1>
-            <LogList logs={logs} content={content} />
+            <LogList logs={logs} activities={activities} content={content} />
           </>
         )
       }
+      const activity = kind === 'activity' && activities.find((a) => a.id === id)
+      if (activity) return <ActivityPage key={id} activity={activity} today={today.day} onSaved={activitySaved} />
       const log = logs.find((l) => l.id === id)
       if (log) {
         const waiting = sync.rows.some((r) => r.id === id && r.waiting)
@@ -123,7 +173,6 @@ export function App() {
         </>
       )
     }
-    if (tab !== 'library') return <Empty tab={tab} exportDue={exportIsDue(sync.rows)} />
     const [, kind, code] = address.split('/')
     if (!kind) return <Library content={content} view={libraryView} onView={setLibraryView} />
     if (kind === 'suggest') return <Suggest content={content} view={suggestView} onView={setSuggestView} />
@@ -135,11 +184,14 @@ export function App() {
     }
     const session = kind === 'session' && content.session.get(code)
     if (session) {
-      const go = (short: boolean) => begin(runSession(session, content.exercise, short, crypto.randomUUID(), Date.now()))
-      return <SessionPage key={code} session={session} logs={logs} onStart={go} onSaved={saved} />
+      return <SessionPage key={code} session={session} logs={logs} onStart={(short) => startSession(session, short)} onSaved={saved} />
     }
     const plan = kind === 'plan' && content.plan.get(code)
-    if (plan) return <PlanPage key={code} plan={plan} content={content} />
+    if (plan) {
+      const setActive = (active: boolean) =>
+        void changeSettings((old) => ({ ...old, activePlan: active ? { code, startedAt: new Date().toISOString() } : null })).then(saved)
+      return <PlanPage key={code} plan={plan} content={content} progress={progress} onActive={setActive} />
+    }
     return (
       <>
         <BackButton />
@@ -195,30 +247,12 @@ function useUpdate() {
   return update
 }
 
-function Empty({ tab, exportDue }: { tab: 'today' | 'progress'; exportDue: boolean }) {
+function Empty() {
   return (
     <div className="empty">
       <Rivers />
-      <h1>{tab === 'today' ? t.appName : t.tabs[tab]}</h1>
-      <p>{t.empty[tab]}</p>
-      {tab === 'today' && exportDue && (
-        <>
-          <p>{t.backup.due}</p>
-          <a className="button" href="#more">
-            {t.backup.open}
-          </a>
-        </>
-      )}
+      <h1>{t.tabs.progress}</h1>
+      <p>{t.empty.progress}</p>
     </div>
-  )
-}
-
-/** The two rivers that the name comes from, drawn like chalk lines on a pitch. */
-function Rivers() {
-  return (
-    <svg className="rivers" viewBox="0 0 400 160" aria-hidden="true">
-      <path d="M-10 30 C70 0 110 70 190 58 S320 40 410 104" />
-      <path d="M-10 118 C60 150 120 84 196 96 S330 142 410 126" />
-    </svg>
   )
 }

@@ -702,3 +702,80 @@ article ul:not(.rows) {
   justify-content: space-between;
   gap: 12px;
 }
+
+/* Today */
+
+.advice {
+  margin: 16px 0;
+  padding: 16px;
+  border-top: 4px solid var(--cone);
+  border-radius: 0 0 14px 14px;
+  background: var(--turf);
+}
+
+.advice h2 {
+  font-size: 38px;
+}
+
+.warning {
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--cone-yellow);
+  color: #241a00;
+}
+
+.today-session {
+  display: block;
+  margin: 16px 0;
+  padding: 12px 0;
+  border-block: 1px solid var(--line);
+  color: inherit;
+  text-decoration: none;
+}
+
+.today-session > * {
+  display: block;
+}
+
+.today-session strong {
+  font: 700 28px/1.1 var(--head);
+}
+
+.today-session small {
+  margin-top: 6px;
+  color: var(--chalk-soft);
+  font-size: 15px;
+}
+
+.questions .chips button {
+  min-height: 56px;
+}
+
+.pips {
+  display: flex;
+  gap: 6px;
+}
+
+.pips span {
+  flex: 1;
+  max-width: 72px;
+  height: 12px;
+  border-radius: 6px;
+  background: var(--line);
+}
+
+.pips .filled {
+  background: var(--cone);
+}
+
+.plan-now {
+  margin: 28px 0;
+}
+
+.row.plain {
+  grid-template-columns: 1fr;
+}
+
+.pair label {
+  flex: 1;
+}

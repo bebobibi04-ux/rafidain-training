@@ -1,6 +1,6 @@
 // A session while it is being done. Pure functions: the screen shows a Run and sends actions to it.
 // Every timer is counted from a moment in time, so it is still right after the app has been closed.
-import type { Dosage, Exercise, Foot, MeasureKind, Session, SessionLog, SetResult } from './model'
+import type { Dosage, Exercise, Foot, MeasureKind, Session, SessionLog, SetResult, TodayAnswers } from './model'
 
 export interface RunSet {
   blockIndex: number
@@ -38,6 +38,8 @@ export interface Run {
   surface: 'wall' | 'turf'
   shortVersion: boolean
   plannedMinutes: number | null
+  /** What was answered on the Today tab that day. */
+  today?: TodayAnswers | null
   startedAt: number
   finishedAt: number | null
   sets: RunSet[]
@@ -280,7 +282,7 @@ export function toLog(run: Run, exercises: Map<string, Exercise>, savedOffline: 
     feeling: f.feeling,
     note: f.note.trim() || null,
     pains: f.pains.trim() || null,
-    today: null,
+    today: run.today ?? null,
     verdict: f.choice && { choice: f.choice, why: (f.choice !== 'keep' && f.why.trim()) || null },
     savedOffline
   }

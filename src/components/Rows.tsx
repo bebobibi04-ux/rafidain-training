@@ -39,7 +39,7 @@ export function ExerciseRow({ exercise: e }: { exercise: Item<Exercise> }) {
   )
 }
 
-export function SessionRow({ session: s, extra }: { session: Item<Session>; extra?: string }) {
+export function SessionRow({ session: s, extra }: { session: Item<Session>; extra?: string | null }) {
   return (
     <Row
       to="session"
