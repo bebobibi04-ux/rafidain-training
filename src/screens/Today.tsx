@@ -1,4 +1,4 @@
-import { useMemo } from 'react'
+import { useMemo, useState } from 'react'
 import { Chips } from '../components/Chips'
 import { SessionRow } from '../components/Rows'
 import { t } from '../i18n'
@@ -44,6 +44,7 @@ export function Today({ today, content, logs, activities, settings, progress, ex
   const { day } = today
   const known = useMemo(() => answersFromLogs(day, logs, activities), [day, logs, activities])
   const answers = { ...known, ...today.own }
+  const [changing, setChanging] = useState(false)
   const doneToday = logs.filter((l) => !l.removed && dayOf(l.startedAt) === day)
   const questions = <Questions answers={answers} known={known} own={today.own} onAnswer={today.answer} />
 
@@ -55,18 +56,20 @@ export function Today({ today, content, logs, activities, settings, progress, ex
           <a href={`#progress/log/${l.id}`}>{t.today.done(logName(l, content))}</a>
         </p>
       ))}
-      {isComplete(answers) ? (
+      {isComplete(answers) && !changing ? (
         <>
           <Advice {...{ today, answers, content, logs, progress, onStart }} />
-          <details>
-            <summary>{t.today.change}</summary>
-            {questions}
-          </details>
+          <button onClick={() => setChanging(true)}>{t.today.change}</button>
         </>
       ) : (
         <>
-          <p className="muted">{t.today.intro}</p>
+          <p className="muted">{changing ? t.today.changing : t.today.intro}</p>
           {questions}
+          {changing && isComplete(answers) && (
+            <button className="primary" onClick={() => setChanging(false)}>
+              {t.today.show}
+            </button>
+          )}
         </>
       )}
       <WeekPanel day={day} logs={logs} settings={settings} />

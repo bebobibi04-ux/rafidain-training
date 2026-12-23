@@ -1,0 +1,42 @@
+{
+  "receiving": {
+    "covers": "Taking the ball down, a first touch in the right direction and turning.",
+    "alone": "Works well against the wall."
+  },
+  "passing": {
+    "covers": "Short and medium passes, and playing out from the back.",
+    "alone": "The technique works well alone. Real pressure does not."
+  },
+  "long_balls": {
+    "covers": "Driven, curled and lifted long balls.",
+    "alone": "Works partly. With few balls a lot of the time goes to fetching them."
+  },
+  "carrying": {
+    "covers": "Bringing the ball forward, beating a press and getting past with a feint or a fake pass.",
+    "alone": "Works well on the pitch."
+  },
+  "ball_control": {
+    "covers": "Juggling and feel for the ball.",
+    "alone": "Works well alone."
+  },
+  "heading": {
+    "covers": "Clearing, flicking on and getting distance with the head.",
+    "alone": "The technique works with your own throws. Duels in the air do not."
+  },
+  "defensive_footwork": {
+    "covers": "The footwork of defending: jockeying, body shape, turning and recovery runs.",
+    "alone": "The footwork works well alone. Defending against an opponent does not, and this level does not measure it either."
+  },
+  "scanning": {
+    "covers": "Looking over both shoulders before the ball comes.",
+    "alone": "Works badly alone. Without real signals it only measures that you look."
+  },
+  "left_foot": {
+    "covers": "Everything you do with the left foot. It is counted from all sets with the left, and is not added to your total.",
+    "alone": "Works well alone."
+  },
+  "game_understanding": {
+    "covers": "Reading the game: positioning, scanning and decisions, seen on video.",
+    "alone": "Works well with video. It trains the understanding, not doing it on the pitch."
+  }
+}

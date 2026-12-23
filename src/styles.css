@@ -779,3 +779,276 @@ article ul:not(.rows) {
 .pair label {
   flex: 1;
 }
+
+/* Progress */
+
+:root {
+  --left: #d96a14;
+  --right: #3f8fe0;
+}
+
+.hero {
+  margin: 0 0 8px;
+  font: 700 56px/1 var(--head);
+}
+
+.meter {
+  display: block;
+  height: 8px;
+  margin: 8px 0;
+  overflow: hidden;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--cone) 22%, var(--turf));
+}
+
+.meter span {
+  display: block;
+  height: 100%;
+  border-radius: 4px;
+  background: var(--cone);
+}
+
+.skill {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font: 600 22px/1.15 var(--head);
+}
+
+.row small.muted {
+  font-size: 15px;
+}
+
+.badges {
+  padding: 0;
+  list-style: none;
+}
+
+.badges li {
+  display: flex;
+  gap: 14px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+  color: var(--chalk-soft);
+}
+
+.badges li > :first-child {
+  font-size: 28px;
+  line-height: 1;
+}
+
+.badges .earned {
+  color: var(--chalk);
+}
+
+.badges .earned > :first-child {
+  color: var(--cone-yellow);
+}
+
+.badges strong,
+.badges small {
+  display: block;
+}
+
+.badge.first {
+  margin-left: 0;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 6px 0;
+  border-top: 1px solid var(--line);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+th {
+  color: var(--chalk-soft);
+  font-weight: 400;
+}
+
+th:first-child,
+td:first-child {
+  text-align: left;
+}
+
+.trend {
+  max-width: 520px;
+  margin: 8px 0 24px;
+  padding: 14px;
+  border-radius: 14px;
+  background: var(--turf);
+}
+
+.trend figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 16px;
+}
+
+.trend svg {
+  display: block;
+  width: 100%;
+  margin-top: 8px;
+  touch-action: pan-y;
+}
+
+.trend text {
+  fill: var(--chalk-soft);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.trend .end {
+  fill: var(--chalk);
+  font-weight: 600;
+}
+
+.trend .grid {
+  stroke: var(--line);
+}
+
+.trend .cross {
+  stroke: var(--chalk-soft);
+}
+
+.trend polyline {
+  fill: none;
+  stroke: var(--foot, var(--chalk));
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.trend circle {
+  fill: var(--foot, var(--chalk));
+  stroke: var(--turf);
+  stroke-width: 2;
+}
+
+.foot-left {
+  --foot: var(--left);
+}
+
+.foot-right {
+  --foot: var(--right);
+}
+
+.key {
+  display: inline-block;
+  width: 16px;
+  height: 3px;
+  margin-right: 6px;
+  border-radius: 2px;
+  background: var(--foot, var(--chalk));
+  vertical-align: middle;
+}
+
+.month {
+  display: grid;
+  grid-template-columns: 56px 1fr 56px;
+  align-items: center;
+  text-align: center;
+}
+
+.month h3 {
+  margin: 0;
+}
+
+.month button {
+  min-height: 48px;
+  margin: 0;
+  font-size: 30px;
+}
+
+.days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  margin-top: 12px;
+  font-size: 15px;
+  text-align: center;
+}
+
+.days button {
+  flex-direction: column;
+  gap: 4px;
+  min-height: 48px;
+  margin: 0;
+  padding: 2px;
+  border-color: transparent;
+  background: var(--turf);
+  font-size: 19px;
+}
+
+.days button:disabled {
+  background: transparent;
+  color: var(--chalk-soft);
+  opacity: 1;
+}
+
+.days .now {
+  border-color: var(--chalk-soft);
+}
+
+.days [aria-pressed='true'] {
+  border-color: var(--cone-yellow);
+}
+
+.marks {
+  display: flex;
+  gap: 3px;
+  height: 8px;
+}
+
+i.session,
+i.activity {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--cone);
+}
+
+i.activity {
+  border: 2px solid var(--chalk);
+  background: none;
+}
+
+.legend i + i,
+.legend .activity {
+  margin-left: 14px;
+}
+
+.set-edit {
+  display: grid;
+  grid-template-columns: 1fr 96px 110px;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 0;
+  border-top: 1px solid var(--line);
+}
+
+.set-edit input {
+  margin: 0;
+  text-align: center;
+}
+
+.set-edit button {
+  grid-column: 3;
+  min-height: 56px;
+  margin: 0;
+  font-size: 19px;
+  color: var(--chalk-soft);
+}
+
+.set-edit [aria-pressed='true'] {
+  border-color: var(--cone-yellow);
+  background: var(--cone-yellow);
+  color: #241a00;
+}

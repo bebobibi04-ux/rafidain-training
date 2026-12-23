@@ -1,5 +1,9 @@
+import { buildContent } from './content'
+import { dayOf } from './dates'
 import { allRows, db, laterThan, same, type Row } from './db'
+import { buildLogs } from './results'
 import { changeSettings, settingsOf } from './settings'
+import { countXp, levelOf } from './xp'
 
 type BackupRow = Omit<Row, 'waiting'>
 
@@ -8,6 +12,8 @@ export interface Backup {
   version: 1
   exportedAt: string
   rows: BackupRow[]
+  /** How it looked on that day, to read. An import never uses it: XP is counted from the logs again. */
+  snapshot?: { totalXp: number; totalLevel: number; skills: Record<string, { xp: number; level: number }> }
 }
 
 export type BackupProblem = 'notJson' | 'notBackup' | 'tooNew' | 'damaged'
@@ -23,13 +29,20 @@ export function buildBackup(rows: Row[], now = new Date()): Backup {
 }
 
 export async function downloadBackup() {
-  const backup = buildBackup(await allRows())
+  const rows = await allRows()
+  const backup = { ...buildBackup(rows), snapshot: snapshotOf(rows) }
   const url = URL.createObjectURL(new Blob([JSON.stringify(backup, null, 1)], { type: 'application/json' }))
   const link = document.createElement('a')
   link.href = url
   link.download = `rafidain-backup-${backup.exportedAt.slice(0, 10)}.json`
   link.click()
   setTimeout(() => URL.revokeObjectURL(url), 60_000)
+}
+
+function snapshotOf(rows: Row[]): Backup['snapshot'] {
+  const xp = countXp(buildLogs(rows), buildContent(rows), settingsOf(rows), dayOf(Date.now()))
+  const skills = [...xp.skills].map(([code, n]) => [code, { xp: Math.round(n), level: levelOf(n, 'skill').level }])
+  return { totalXp: xp.total, totalLevel: levelOf(xp.total, 'total').level, skills: Object.fromEntries(skills) }
 }
 
 export async function rememberExport() {

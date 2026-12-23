@@ -128,5 +128,11 @@ Learn är namnet på videoavdelningen i specen. Den är för hela videor, inte k
 - **Resultat efter ett set:** appen frågar bara i block med `score`. I andra block går det att lägga till ett resultat under vilan. Körs en övning ensam frågar den alltid, om övningen går att mäta.
 - **Första resultatet är aldrig ett rekord,** eftersom det inte finns något att slå. Bara resultat av samma sort jämförs, till exempel av 15 med av 15.
 - **Ett pass som pågår** sparas bara på den enhet det körs på. Loggen synkas när passet är sparat.
-- **XP efter passet** visas först i steg 6, där formeln byggs.
+- **Ett pass som trycks igenom:** specen vill att det ger under 15 XP. Därför ger seten tillsammans högst 10 XP per bekräftad minut. Ett riktigt pass kommer inte i närheten av den gränsen.
+- **Kvalitet utan mål** (flest i rad, tid, antal, steg, meter) räknas mot det bästa hittills, dagens pass inräknat. Första gången är alltså det bästa setet värt full kvalitet.
+- **Rekord-XP** delas på färdigheterna som set-XP, men ger inget extra till Vänsterfoten. 50 XP för veckomålet går till passet som nådde målet och räknas bara i totalen.
+- **Trender:** resultat av ett antal visas i procent för veckan, så att 8 av 10 går att jämföra med 14 av 20. Övriga visar veckans bästa. Rekord jämför fortfarande bara samma sorts resultat.
+- **Vänster i kapp** kräver att alla block i passet där övningen körs med båda fötterna når 80 procent.
+- **Att ändra en logg** gäller resultat, överhoppade set, tid, RPE, känsla, anteckning och känningar. Datum och vilket pass det var går inte att ändra.
+- **Texterna om färdigheterna** (vad de täcker och vad som går dåligt ensam) ligger i `data/skills.json`, översatta från tabellen i specen. De ligger för sig, så att en ny `library.json` inte tar bort dem.
 - **När vilan är slut** ska telefonen vibrera länge och spela ett kort ljud (steg 4). Testet på S26 visade att vibrationen är svag, och en webbapp kan inte göra den starkare.

@@ -259,12 +259,17 @@ const skippedSet = (set: RunSet) => resultOf(set, { skipped: true })
 
 // The log -----------------------------------------------------------------
 
+/** How many headers and long balls some sets had. */
+export function loadOf(sets: SetResult[], exercises: Map<string, Exercise>): Pick<SessionLog, 'headers' | 'longBalls'> {
+  const inReps = (what: 'headersPerRep' | 'longBallsPerRep') =>
+    sets.reduce((sum, s) => sum + (s.skipped ? 0 : (s.reps ?? 0) * (exercises.get(s.exerciseCode)?.limits[what] ?? 0)), 0)
+  return { headers: inReps('headersPerRep'), longBalls: inReps('longBallsPerRep') }
+}
+
 export function toLog(run: Run, exercises: Map<string, Exercise>, savedOffline: boolean): SessionLog {
   const { finish: f } = run
   const finishedAt = run.finishedAt ?? run.since
   const sets = [...run.results, ...run.sets.slice(run.results.length).map(skippedSet)].filter((s) => s !== null)
-  const inReps = (what: 'headersPerRep' | 'longBallsPerRep') =>
-    sets.reduce((sum, s) => sum + (s.skipped ? 0 : (s.reps ?? 0) * (exercises.get(s.exerciseCode)?.limits[what] ?? 0)), 0)
   return {
     sessionCode: run.sessionCode,
     type: run.type,
@@ -276,8 +281,7 @@ export function toLog(run: Run, exercises: Map<string, Exercise>, savedOffline: 
     measuredMinutes: Math.round((finishedAt - run.startedAt) / 60_000),
     confirmedMinutes: f.minutes,
     sets,
-    headers: inReps('headersPerRep'),
-    longBalls: inReps('longBallsPerRep'),
+    ...loadOf(sets, exercises),
     rpe: f.rpe,
     feeling: f.feeling,
     note: f.note.trim() || null,

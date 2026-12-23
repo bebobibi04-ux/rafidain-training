@@ -6,7 +6,13 @@ export type Difficulty = 1 | 2 | 3
 /** count: how many in the time of the set. steps and metres: how far. For time, less is better. */
 export type MeasureKind = 'clean_of' | 'hits_of' | 'max_in_row' | 'time' | 'count' | 'steps' | 'metres' | 'none'
 
-export interface Skill {
+export interface SkillInfo {
+  covers: string
+  /** What can and can not be trained alone, so that a high level is not taken for more than it is. */
+  alone: string
+}
+
+export interface Skill extends Partial<SkillInfo> {
   code: string
   name: string
   /** main: trained with exercises. support: counted from sets. learn: trained with videos. */
