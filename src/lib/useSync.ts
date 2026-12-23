@@ -24,7 +24,11 @@ export function useSync() {
   const running = useRef(false)
   const again = useRef(false)
 
-  const refresh = useCallback(async () => setRows(await allRows()), [])
+  const refresh = useCallback(async () => {
+    const next = await allRows()
+    // The same list is kept when nothing has changed, so that the screen is not drawn again for nothing.
+    setRows((old) => (sameRows(old, next) ? old : next))
+  }, [])
 
   const syncNow = useCallback(async () => {
     await refresh()
@@ -102,6 +106,10 @@ export function useSync() {
 }
 
 export type SyncState = ReturnType<typeof useSync>
+
+function sameRows(a: Row[], b: Row[]): boolean {
+  return a.length === b.length && a.every((row, i) => row.id === b[i].id && row.changedAt === b[i].changedAt && row.waiting === b[i].waiting)
+}
 
 export function messageOf(e: unknown): string {
   return e && typeof e === 'object' && 'message' in e ? String(e.message) : String(e)

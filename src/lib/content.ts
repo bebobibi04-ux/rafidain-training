@@ -1,4 +1,4 @@
-import type { Row } from './db'
+import { db, saveRow, type Row } from './db'
 import type { Exercise, OwnChange, Plan, Session, Skill } from './model'
 
 /** Something from the library or made by the user, with the user's own changes on top. */
@@ -35,4 +35,11 @@ export const changeId = (kind: string, code: string) => `change/${kind}/${code}`
 
 export function visible<T>(items: Map<string, Item<T>>): Item<T>[] {
   return [...items.values()].filter((item) => !item.hidden && !item.removed)
+}
+
+/** Changes some fields on top of the library. The library itself is never touched. */
+export async function changeOwn(kind: 'exercise' | 'session' | 'plan', code: string, fields: Record<string, unknown>) {
+  const id = changeId(kind, code)
+  const old = (await (await db()).get('rows', id))?.data as OwnChange | undefined
+  await saveRow(id, 'own_change', { ...old, fields: { ...old?.fields, ...fields } })
 }

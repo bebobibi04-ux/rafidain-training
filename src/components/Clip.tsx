@@ -1,52 +1,32 @@
 import { useEffect, useRef, useState } from 'react'
 import { t } from '../i18n'
-import { playTikTok, playYouTube, type ClipState } from '../lib/players'
-
-export interface ClipSource {
-  code: string
-  videoId: string
-  url: string
-  startSec: number
-  endSec: number
-}
-
-interface Props {
-  platform: 'youtube' | 'tiktok'
-  clip: ClipSource
-  onChange?: (state: ClipState, loops: number) => void
-}
+import type { VideoPart } from '../lib/model'
+import { playTikTok, playYouTube, videoIdOf, type ClipState } from '../lib/players'
 
 /** Plays only the part between start and end, over and over. The video is streamed, never downloaded. */
-export function Clip({ platform, clip, onChange }: Props) {
+export function Clip({ video }: { video: VideoPart }) {
   const box = useRef<HTMLDivElement>(null)
   const [state, setState] = useState<ClipState>('loading')
-  const [loops, setLoops] = useState(0)
+  const { platform, url, endSec } = video
+  const startSec = video.startSec ?? 0
 
   useEffect(() => {
+    const videoId = videoIdOf(url)
+    if (!videoId) return setState('error')
     setState('loading')
-    setLoops(0)
     const play = platform === 'youtube' ? playYouTube : playTikTok
-    return play(box.current!, clip, { onState: setState, onLoop: () => setLoops((n) => n + 1) })
-  }, [platform, clip])
-
-  useEffect(() => onChange?.(state, loops), [state, loops, onChange])
+    return play(box.current!, { videoId, startSec, endSec }, { onState: setState })
+  }, [platform, url, startSec, endSec])
 
   return (
     <figure className="clip">
-      <div className={`clip-frame ${platform}`} ref={box} />
+      <div className={`clip-frame ${platform}`} ref={box} hidden={state === 'error'} />
       <figcaption>
-        <span className="code">{clip.code}</span>
-        <span>
-          {t.clip[platform]}, {t.clip.part(clock(clip.startSec), clock(clip.endSec))}
-        </span>
-        <span className="muted">
-          {t.clip.state[state]}. {t.clip.loops(loops)}
-        </span>
-        {state === 'error' && (
-          <a href={clip.url} target="_blank" rel="noreferrer">
-            {t.clip.openInstead}
-          </a>
-        )}
+        <a href={url} target="_blank" rel="noreferrer">
+          {t.clip[platform]}
+        </a>
+        , {endSec === null ? t.clip.whole : t.clip.part(clock(startSec), clock(endSec))}
+        {state === 'error' && `. ${t.clip.error}`}
       </figcaption>
     </figure>
   )

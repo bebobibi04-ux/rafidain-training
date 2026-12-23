@@ -18,7 +18,7 @@ export interface Dosage {
   seconds: number | null
   restSeconds: number | null
   /** Total reps per foot. */
-  perFoot: { left: number; right: number } | null
+  perFoot: { left: number | null; right: number | null } | null
 }
 
 export interface VideoPart {
