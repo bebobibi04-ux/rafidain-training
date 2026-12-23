@@ -1,6 +1,7 @@
 import { t } from '../i18n'
 import type { Content } from './content'
-import type { Dosage, Exercise, Foot } from './model'
+import type { Dosage, Exercise, Foot, MeasureKind } from './model'
+import type { Score } from './results'
 
 /** 3 sets of 10 reps, 45 s rest, 20 left and 10 right in total */
 export function describeDose(dose: Dosage): string {
@@ -41,5 +42,18 @@ export function describeSkills(exercise: Exercise, content: Content): string {
   const first = primary ? name(primary) : t.exercise.finishing
   return secondary.length ? `${first}, ${t.exercise.also(secondary.map(name).join(', ').toLowerCase())}` : first
 }
+
+const number = (n: number) => String(Math.round(n * 10) / 10)
+
+export const describeResult = (measure: MeasureKind, value: number) => t.result[measure](number(value))
+
+export function describeScore({ measure, value, target, seconds }: Score): string {
+  const plain = number(value)
+  const text = target !== null ? t.result.outOf(plain, target) : seconds !== null ? t.result.inTime(plain, seconds) : plain
+  return t.result[measure](text)
+}
+
+export const describeDate = (at: string) =>
+  new Date(at).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' })
 
 export const describeFeet = (feet: Foot[]) => t.setPlan(feet.map((foot) => t.setFoot[foot]).join(', '))

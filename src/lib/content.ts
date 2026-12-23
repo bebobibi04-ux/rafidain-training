@@ -37,9 +37,20 @@ export function visible<T>(items: Map<string, Item<T>>): Item<T>[] {
   return [...items.values()].filter((item) => !item.hidden && !item.removed)
 }
 
-/** Changes some fields on top of the library. The library itself is never touched. */
-export async function changeOwn(kind: 'exercise' | 'session' | 'plan', code: string, fields: Record<string, unknown>) {
+type Changeable = 'exercise' | 'session' | 'plan'
+
+async function change(kind: Changeable, code: string, edit: (old: OwnChange) => OwnChange) {
   const id = changeId(kind, code)
   const old = (await (await db()).get('rows', id))?.data as OwnChange | undefined
-  await saveRow(id, 'own_change', { ...old, fields: { ...old?.fields, ...fields } })
+  await saveRow(id, 'own_change', edit(old ?? {}))
 }
+
+/** Changes some fields on top of the library. The library itself is never touched. */
+export const changeOwn = (kind: Changeable, code: string, fields: Record<string, unknown>) =>
+  change(kind, code, (old) => ({ ...old, fields: { ...old.fields, ...fields } }))
+
+/** Hidden things leave the lists and suggestions. They are never deleted. */
+export const hide = (kind: Changeable, code: string, why: string | null) =>
+  change(kind, code, (old) => ({ ...old, hidden: { at: new Date().toISOString(), why } }))
+
+export const show = (kind: Changeable, code: string) => change(kind, code, ({ hidden: _, ...old }) => old)

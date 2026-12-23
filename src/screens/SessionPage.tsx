@@ -1,13 +1,22 @@
 import { BackButton } from '../components/BackButton'
 import { Clip } from '../components/Clip'
 import { t } from '../i18n'
-import type { Item } from '../lib/content'
-import { describeDose, describeEquipment, describeFeet } from '../lib/describe'
+import { show, type Item } from '../lib/content'
+import { describeDate, describeDose, describeEquipment, describeFeet } from '../lib/describe'
 import type { Block, Session } from '../lib/model'
+import type { Log } from '../lib/results'
 import { Fact } from './ExercisePage'
 
-export function SessionPage({ session: s }: { session: Item<Session> }) {
+interface Props {
+  session: Item<Session>
+  logs: Log[]
+  onStart(short: boolean): void
+  onSaved(): void
+}
+
+export function SessionPage({ session: s, logs, onStart, onSaved }: Props) {
   const text = t.session
+  const said = logs.filter((l) => !l.removed && l.sessionCode === s.code && l.verdict?.why)
   return (
     <article>
       <BackButton />
@@ -16,6 +25,14 @@ export function SessionPage({ session: s }: { session: Item<Session> }) {
       <p>{s.focus}</p>
       <p>{s.situation}</p>
       <p className="muted">{[s.theme, t.minutes(s.minutes), t.place[s.surface], t.level[s.difficulty]].join('  ·  ')}</p>
+      {s.hidden && (
+        <section className="panel">
+          <p>
+            {text.hidden(describeDate(s.hidden.at))} {s.hidden.why}
+          </p>
+          <button onClick={() => void show('session', s.code).then(onSaved)}>{text.show}</button>
+        </section>
+      )}
       <dl className="facts">
         <Fact name={t.exercise.equipment}>{describeEquipment(s.equipment)}</Fact>
         <Fact name={text.setup}>{s.setup}</Fact>
@@ -45,7 +62,25 @@ export function SessionPage({ session: s }: { session: Item<Session> }) {
           </ul>
         </section>
       )}
+      {said.length > 0 && (
+        <>
+          <h2>{text.said}</h2>
+          <ul>
+            {said.map((l) => (
+              <li key={l.id}>
+                {describeDate(l.startedAt)}: {t.finish.choices[l.verdict!.choice]}. {l.verdict!.why}
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
       <Draft notes={s.reviewNotes} />
+      <div className="start">
+        <button className="primary" onClick={() => onStart(false)}>
+          {text.start}
+        </button>
+        {s.shortVersion && <button onClick={() => onStart(true)}>{text.startShort(s.shortVersion.minutes)}</button>}
+      </div>
     </article>
   )
 }

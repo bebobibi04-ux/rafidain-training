@@ -115,6 +115,7 @@ export function Library({ content, view, onView }: Props) {
         </ul>
       )}
       {tab === 'session' && <ByTheme sessions={found.session} />}
+      {tab === 'session' && <HiddenSessions content={content} />}
       {tab === 'plan' && (
         <ul className="rows">
           {found.plan.map((p) => (
@@ -123,6 +124,21 @@ export function Library({ content, view, onView }: Props) {
         </ul>
       )}
     </>
+  )
+}
+
+function HiddenSessions({ content }: { content: Content }) {
+  const hidden = [...content.session.values()].filter((s) => s.hidden && !s.removed)
+  if (!hidden.length) return null
+  return (
+    <details>
+      <summary>{t.session.hiddenList(hidden.length)}</summary>
+      <ul className="rows">
+        {hidden.map((s) => (
+          <SessionRow key={s.code} session={s} />
+        ))}
+      </ul>
+    </details>
   )
 }
 
