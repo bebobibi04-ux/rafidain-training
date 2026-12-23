@@ -1,5 +1,6 @@
 import { t } from '../i18n'
 import type { Content } from './content'
+import { startOf, type Day } from './dates'
 import type { Dosage, Exercise, Foot, MeasureKind } from './model'
 import type { Score } from './results'
 
@@ -55,5 +56,8 @@ export function describeScore({ measure, value, target, seconds }: Score): strin
 
 export const describeDate = (at: string) =>
   new Date(at).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' })
+
+/** 21 Dec */
+export const describeDay = (day: Day) => startOf(day).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })
 
 export const describeFeet = (feet: Foot[]) => t.setPlan(feet.map((foot) => t.setFoot[foot]).join(', '))

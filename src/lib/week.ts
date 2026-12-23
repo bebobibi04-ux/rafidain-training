@@ -23,31 +23,37 @@ export function setPeriod(settings: Settings, period: Period, today: Day): Setti
 }
 
 export interface Week {
+  monday: Day
+  /** Oldest first. */
   done: Log[]
   goal: number
-  period: Period
+  reached: boolean
+  frozen: boolean
   /** Weeks in a row with the goal reached. This week counts when it is reached, and breaks nothing before it is over. */
   streak: number
-  frozen: boolean
 }
 
-export function weekOf(today: Day, logs: Log[], settings: Settings): Week {
-  const done = logs.filter(isDone)
-  const byWeek = Map.groupBy(done, (l) => mondayOf(dayOf(l.startedAt)))
-  const frozen = new Set(settings.frozenWeeks)
-  const reached = (monday: Day) => (byWeek.get(monday)?.length ?? 0) >= GOALS[periodOf(monday, settings)]
+/** Every week from the first session until now, oldest first. This week is always the last one. */
+export function weeksOf(today: Day, logs: Log[], settings: Settings): Week[] {
+  const oldest = logs.filter(isDone).sort((a, b) => a.startedAt.localeCompare(b.startedAt))
+  const byWeek = Map.groupBy(oldest, (l) => mondayOf(dayOf(l.startedAt)))
   const now = mondayOf(today)
-  let streak = reached(now) ? 1 : 0
-  const first = [...byWeek.keys()].sort()[0]
-  for (let monday = addDays(now, -7); first && monday >= first; monday = addDays(monday, -7)) {
+  const weeks: Week[] = []
+  let streak = 0
+  for (let monday = [...byWeek.keys(), now].sort()[0]; monday <= now; monday = addDays(monday, 7)) {
+    const done = byWeek.get(monday) ?? []
+    const goal = GOALS[periodOf(monday, settings)]
+    const reached = done.length >= goal
+    const frozen = settings.frozenWeeks?.includes(monday) ?? false
     // A frozen week neither breaks the streak nor makes it longer.
-    if (frozen.has(monday)) continue
-    if (!reached(monday)) break
-    streak++
+    if (!frozen && reached) streak++
+    else if (!frozen && monday < now) streak = 0
+    weeks.push({ monday, done, goal, reached, frozen, streak })
   }
-  const period = periodOf(now, settings)
-  return { done: byWeek.get(now) ?? [], goal: GOALS[period], period, streak, frozen: frozen.has(now) }
+  return weeks
 }
+
+export const weekOf = (today: Day, logs: Log[], settings: Settings): Week => weeksOf(today, logs, settings).at(-1)!
 
 /** One frozen week in a calendar month, set in the same week or the one after. */
 export function canFreeze(monday: Day, today: Day, settings: Settings): boolean {

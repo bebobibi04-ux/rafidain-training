@@ -69,19 +69,35 @@ const isBetter = (a: Score, b: Score) => (lowerIsBetter(a.measure) ? a.value < b
 
 export interface Compared extends Score {
   last: Score | null
+  /** The best value before this log. */
+  best: number | null
   /** Better than every time before. The first time is not a record, because there is nothing to beat. */
   record: boolean
 }
 
-export function compare(log: Log, logs: Log[]): Compared[] {
-  const before = logs
-    .filter((l) => !l.removed && l.id !== log.id && l.startedAt < log.startedAt)
-    .flatMap(scoresOf)
-  return scoresOf(log).map((score) => {
-    const same = before.filter((s) => wayOf(s) === wayOf(score))
-    return { ...score, last: same[0] ?? null, record: same.length > 0 && same.every((s) => isBetter(score, s)) }
-  })
+/** Every log compared with the ones before it. Logs that were taken out are compared too, but nothing is compared with them. */
+export function compareAll(logs: Log[]): Map<string, Compared[]> {
+  const known = new Map<string, { last: Score; best: Score }>()
+  const all = new Map<string, Compared[]>()
+  for (const log of [...logs].sort((a, b) => a.startedAt.localeCompare(b.startedAt))) {
+    const scores = scoresOf(log)
+    all.set(
+      log.id,
+      scores.map((score) => {
+        const before = known.get(wayOf(score))
+        return { ...score, last: before?.last ?? null, best: before?.best.value ?? null, record: !!before && isBetter(score, before.best) }
+      })
+    )
+    if (log.removed) continue
+    for (const score of scores) {
+      const best = known.get(wayOf(score))?.best
+      known.set(wayOf(score), { last: score, best: best && !isBetter(score, best) ? best : score })
+    }
+  }
+  return all
 }
+
+export const compare = (log: Log, logs: Log[]): Compared[] => compareAll(logs).get(log.id) ?? []
 
 export interface Line {
   foot: Foot | null

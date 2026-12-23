@@ -1,13 +1,14 @@
 import { useMemo } from 'react'
 import { BackButton } from '../components/BackButton'
 import { Clip } from '../components/Clip'
+import { Results } from '../components/Results'
 import { SessionRow } from '../components/Rows'
 import { t } from '../i18n'
 import { changeOwn, visible, type Content, type Item } from '../lib/content'
-import { describeDate, describeDose, describeEquipment, describeMeasure, describeScore, describeSkills } from '../lib/describe'
+import { describeDose, describeEquipment, describeMeasure, describeSkills } from '../lib/describe'
 import { placesOf } from '../lib/filters'
 import type { Exercise } from '../lib/model'
-import { linesOf, type Log } from '../lib/results'
+import type { Log } from '../lib/results'
 
 interface Props {
   exercise: Item<Exercise>
@@ -104,45 +105,6 @@ export function ExercisePage({ exercise: e, content, logs, onStart, onSaved }: P
         ))}
       </div>
     </article>
-  )
-}
-
-const LATEST = 4
-
-function Results({ code, logs }: { code: string; logs: Log[] }) {
-  const lines = useMemo(() => linesOf(code, logs), [code, logs])
-  const notes = logs.filter((l) => !l.removed && l.note && l.sets.some((s) => s.exerciseCode === code && !s.skipped)).slice(0, LATEST)
-  return (
-    <>
-      {lines.length > 0 && <h2>{t.exercise.results}</h2>}
-      {lines.map(({ foot, latest, best }, i) => (
-        <section className="line" key={i}>
-          <h3>
-            {foot ? t.run.foot[foot] : t.measure[best.measure]}
-            <span className="code">{t.exercise.best(describeScore(best))}</span>
-          </h3>
-          <ul>
-            {latest.slice(0, LATEST).map(({ at, score }, n) => (
-              <li key={n}>
-                {describeDate(at)}: {describeScore(score)}
-              </li>
-            ))}
-          </ul>
-        </section>
-      ))}
-      {notes.length > 0 && (
-        <>
-          <h2>{t.exercise.notes}</h2>
-          <ul>
-            {notes.map((l) => (
-              <li key={l.id}>
-                {describeDate(l.startedAt)}: {l.note}
-              </li>
-            ))}
-          </ul>
-        </>
-      )}
-    </>
   )
 }
 

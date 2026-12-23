@@ -1,6 +1,7 @@
 import libraryUrl from '../../data/library.json?url'
+import about from '../../data/skills.json'
 import { db, getMeta, same, setMeta, type Row } from './db'
-import type { Exercise, Plan, Session, Skill } from './model'
+import type { Exercise, Plan, Session, Skill, SkillInfo } from './model'
 
 export interface LibraryFile {
   format: string
@@ -50,7 +51,7 @@ const LIBRARY_ROWS = () => IDBKeyRange.bound('library/', 'library/\uffff')
 export function libraryItems(file: LibraryFile): Pick<Row, 'id' | 'kind' | 'data'>[] {
   if (file.format !== 'rafidain-library') throw new Error('This is not a library file')
   const skills = (['main', 'support', 'learn'] as const).flatMap((group) =>
-    file.skillModel[group].map((code): Skill => ({ code, name: readable(code), group }))
+    file.skillModel[group].map((code): Skill => ({ code, name: readable(code), group, ...(about as Partial<Record<string, SkillInfo>>)[code] }))
   )
   const rows = (kind: string, list: { code: string }[]) =>
     list.map((data) => ({ id: `library/${kind}/${data.code}`, kind, data }))

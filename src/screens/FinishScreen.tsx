@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Stepper } from '../components/Stepper'
+import { HowItWent } from '../components/HowItWent'
 import { t } from '../i18n'
 import type { Content } from '../lib/content'
 import type { Action, Finish, Run } from '../lib/run'
@@ -39,40 +39,16 @@ export function FinishScreen({ run, content, act, onSave, onDiscard }: Props) {
       <p>{session?.name ?? run.sets[0].label}</p>
       {missing > 0 && <p className="muted">{text.early(missing)}</p>}
 
-      <h2>{text.time}</h2>
-      <p className="muted">
-        {text.measured(Math.round(((run.finishedAt ?? run.since) - run.startedAt) / 60_000))}{' '}
-        {run.plannedMinutes !== null && text.planned(run.plannedMinutes)}
-      </p>
-      <Stepper value={f.minutes} onChange={(minutes) => fill({ minutes })} min={1} max={300} unit="min" />
-
-      <h2>{text.rpe}</h2>
-      <p className="muted">{text.rpeEnds}</p>
-      <div className="choices ten">
-        {Array.from({ length: 10 }, (_, i) => i + 1).map((n) => (
-          <button key={n} aria-pressed={f.rpe === n} onClick={() => fill({ rpe: f.rpe === n ? null : n })}>
-            {n}
-          </button>
-        ))}
-      </div>
-
-      <h2>{text.feeling}</h2>
-      <div className="choices five">
-        {([1, 2, 3, 4, 5] as const).map((n) => (
-          <button key={n} aria-pressed={f.feeling === n} onClick={() => fill({ feeling: f.feeling === n ? null : n })}>
-            {text.feelings[n]}
-          </button>
-        ))}
-      </div>
-
-      <label>
-        {text.note}
-        <textarea rows={3} value={f.note} onChange={(e) => fill({ note: e.target.value })} />
-      </label>
-      <label>
-        {text.pains}
-        <input value={f.pains} onChange={(e) => fill({ pains: e.target.value })} />
-      </label>
+      <HowItWent
+        value={f}
+        onChange={fill}
+        clock={
+          <>
+            {text.measured(Math.round(((run.finishedAt ?? run.since) - run.startedAt) / 60_000))}{' '}
+            {run.plannedMinutes !== null && text.planned(run.plannedMinutes)}
+          </>
+        }
+      />
 
       {session && (
         <>

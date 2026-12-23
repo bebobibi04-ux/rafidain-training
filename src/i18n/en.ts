@@ -3,7 +3,7 @@ export const en = {
   appName: 'Rafidain Training',
   tabs: { today: 'Today', library: 'Library', progress: 'Progress', more: 'More' },
   empty: {
-    progress: 'Your sessions will show up here. Levels and trends come later.'
+    progress: 'Your levels, results and history show up here after your first session.'
   },
   today: {
     intro: 'Answer five questions, and the app suggests what to do.',
@@ -48,6 +48,8 @@ export const en = {
     benchmarkNever: 'You have not done it yet. It gives you your first numbers.',
     benchmarkWeeks: (weeks: number) => `It has been ${weeks} weeks.`,
     change: 'Change your answers',
+    changing: 'Tap the answers that are different now.',
+    show: 'Show the suggestion',
     done: (name: string) => `Done today: ${name}`
   },
   week: {
@@ -350,12 +352,85 @@ export const en = {
     setsDone: (done: number, all: number) => `${done} of ${all} sets done`,
     eachSet: (values: string) => `Set by set: ${values}`,
     skipped: 'skipped',
+    edit: 'Change this log',
+    editHint: 'Correct what is wrong. XP and records are counted again.',
+    set: (n: number) => `Set ${n}`,
+    resultOf: (set: string) => `Result, ${set}`,
+    skip: 'Skipped',
+    saveChanges: 'Save the changes',
     waiting: 'Saved on this device. It is sent when there is a network.',
     remove: 'Take it out of the history',
     removeHint: 'It no longer counts, but it is kept and can be put back.',
     putBack: 'Put it back',
     removed: 'This session is taken out of the history.',
     removedList: (n: number) => `Taken out (${n})`
+  },
+  xp: {
+    gained: (n: number) => `+${n} XP`,
+    part: {
+      time: (n: number) => `Time ${n}`,
+      sets: (n: number) => `Sets ${n}`,
+      quality: (n: number) => `Quality ${n}`,
+      records: (n: number) => `Records ${n}`,
+      weekGoal: (n: number) => `Goal of the week ${n}`
+    },
+    inTotal: 'reached in total',
+    leftHint: 'Left foot is counted on the side and is not added to the total.'
+  },
+  progress: {
+    views: { levels: 'Levels', results: 'Results', history: 'History' },
+    level: (n: number) => `Level ${n}`,
+    xp: (n: number) => `${n} XP in total`,
+    toNext: (n: number, level: number) => `${n} XP to level ${level}`,
+    skills: 'Skills',
+    minutes: (n: number) => `${n} min in the last 4 weeks`,
+    badges: 'Badges',
+    badge: {
+      weekGoal: ['First goal of the week', 'Reach the goal of the week once.'],
+      streak4: ['4 weeks in a row', 'Reach the goal 4 weeks in a row.'],
+      streak8: ['8 weeks in a row', 'Reach the goal 8 weeks in a row.'],
+      streak12: ['12 weeks in a row', 'Reach the goal 12 weeks in a row.'],
+      record: ['First record', 'Beat one of your own results.'],
+      leftCaughtUp: ['Left has caught up', 'The left foot reaches 80% of the right in the same exercise, 3 sessions in a row.']
+    },
+    records: 'Latest records',
+    exercises: 'Exercises with results',
+    noResults: 'Results from your sets show up here.',
+    times: (n: number) => (n === 1 ? 'Once' : `${n} times`),
+    ratings: 'Matches and team training',
+    ratingsHint: 'Your own marks from 1 to 5, as an average for each week.',
+    openExercise: 'Open the exercise',
+    alone: 'Training this alone',
+    trainedBy: 'Exercises for this'
+  },
+  trend: {
+    title: (measure: string, seconds: number | null, foot: string | null) =>
+      [measure, seconds && `${seconds} s`, foot].filter(Boolean).join(', '),
+    measure: {
+      clean_of: 'Clean reps',
+      hits_of: 'Hits',
+      max_in_row: 'Most in a row',
+      time: 'Best time, lower is better',
+      count: 'Most in the time',
+      steps: 'Most steps',
+      metres: 'Longest',
+      none: 'Result'
+    },
+    chart: 'Results week by week. Use the arrow keys to move between weeks.',
+    week: (day: string) => `Week of ${day}`,
+    weekOf: 'Week',
+    value: 'Result',
+    nothing: 'not done',
+    oneWeek: 'A curve shows up when you have done it in two different weeks.',
+    table: 'Show as a table'
+  },
+  calendar: {
+    weekdays: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+    before: 'The month before',
+    after: 'The month after',
+    day: (day: string, n: number) => (n === 0 ? day : n === 1 ? `${day}, 1 thing` : `${day}, ${n} things`),
+    session: 'Your session',
+    activity: 'Match, training or gym'
   },
   update: { ready: 'A new version is ready.', button: 'Update' },
   account: {

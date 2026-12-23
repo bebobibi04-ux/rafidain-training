@@ -16,13 +16,16 @@ import { answersFromLogs, isComplete } from './lib/today'
 import { useRun } from './lib/useRun'
 import { useSync } from './lib/useSync'
 import { useToday } from './lib/useToday'
+import { countXp } from './lib/xp'
 import { ActivityPage } from './screens/ActivityPage'
 import { ExercisePage } from './screens/ExercisePage'
 import { FinishScreen } from './screens/FinishScreen'
-import { LogList, LogPage } from './screens/History'
+import { LogPage } from './screens/History'
 import { Library, startView } from './screens/Library'
+import { LogEdit } from './screens/LogEdit'
 import { More } from './screens/More'
 import { PlanPage } from './screens/PlanPage'
+import { Progress, ResultsPage, SkillPage, type ProgressView } from './screens/Progress'
 import { RunScreen } from './screens/RunScreen'
 import { SessionPage } from './screens/SessionPage'
 import { startSuggest, Suggest } from './screens/Suggest'
@@ -65,6 +68,7 @@ export function App() {
   const content = useMemo(() => buildContent(sync.rows), [sync.rows])
   const [libraryView, setLibraryView] = useState(startView)
   const [suggestView, setSuggestView] = useState(startSuggest)
+  const [progressView, setProgressView] = useState<ProgressView>('levels')
   const logs = useMemo(() => buildLogs(sync.rows), [sync.rows])
   const activities = useMemo(() => buildActivities(sync.rows), [sync.rows])
   const settings = useMemo(() => settingsOf(sync.rows), [sync.rows])
@@ -75,6 +79,7 @@ export function App() {
     // The day decides when a new week in the plan begins.
     [activePlan, settings, logs, content, today.day]
   )
+  const xp = useMemo(() => countXp(logs, content, settings, today.day), [logs, content, settings, today.day])
   const { run, start, act, clear } = useRun()
   const saved = () => void sync.syncNow()
   useScrollMemory(address)
@@ -94,7 +99,7 @@ export function App() {
     })
   }
 
-  async function activitySaved() {
+  async function goBackSaved() {
     await sync.refresh()
     history.back()
     saved()
@@ -133,7 +138,7 @@ export function App() {
   function page() {
     if (tab === 'more') return <More sync={sync} content={content} />
     if (tab === 'today') {
-      if (address === 'today/activity') return <ActivityPage today={today.day} onSaved={activitySaved} />
+      if (address === 'today/activity') return <ActivityPage today={today.day} onSaved={goBackSaved} />
       if (!content.exercise.size || !today.ready) return null
       return (
         <Today
@@ -151,20 +156,31 @@ export function App() {
     if (tab === 'progress') {
       const [, kind, id] = address.split('/')
       if (!logs.length && !activities.length) return <Empty />
+      const skill = kind === 'skill' && content.skill.get(id)
+      if (skill) return <SkillPage skill={skill} today={today.day} logs={logs} content={content} xp={xp} />
+      const exercise = kind === 'exercise' && content.exercise.get(id)
+      if (exercise) return <ResultsPage exercise={exercise} logs={logs} />
       if (!id) {
         return (
-          <>
-            <h1>{t.tabs.progress}</h1>
-            <LogList logs={logs} activities={activities} content={content} />
-          </>
+          <Progress
+            view={progressView}
+            onView={setProgressView}
+            today={today.day}
+            logs={logs}
+            activities={activities}
+            content={content}
+            settings={settings}
+            xp={xp}
+          />
         )
       }
       const activity = kind === 'activity' && activities.find((a) => a.id === id)
-      if (activity) return <ActivityPage key={id} activity={activity} today={today.day} onSaved={activitySaved} />
+      if (activity) return <ActivityPage key={id} activity={activity} today={today.day} onSaved={goBackSaved} />
       const log = logs.find((l) => l.id === id)
+      if (log && kind === 'edit') return <LogEdit key={id} log={log} content={content} onSaved={goBackSaved} />
       if (log) {
         const waiting = sync.rows.some((r) => r.id === id && r.waiting)
-        return <LogPage key={id} log={log} logs={logs} waiting={waiting} content={content} onSaved={saved} />
+        return <LogPage key={id} log={log} logs={logs} xp={xp.byLog.get(id) ?? null} waiting={waiting} content={content} onSaved={saved} />
       }
       return (
         <>

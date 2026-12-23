@@ -1,16 +1,18 @@
 import { useMemo } from 'react'
 import { BackButton } from '../components/BackButton'
+import { Calendar } from '../components/Calendar'
 import { t } from '../i18n'
 import type { Content } from '../lib/content'
-import { dayOf } from '../lib/dates'
+import { dayOf, type Day } from '../lib/dates'
 import { saveRow } from '../lib/db'
 import { describeDate, describeResult, describeScore } from '../lib/describe'
 import type { SessionLog } from '../lib/model'
 import { compare, type Activity, type Log } from '../lib/results'
+import type { LogXp } from '../lib/xp'
 import { activityName } from './ActivityPage'
 import { Fact } from './ExercisePage'
 
-const exerciseName = (code: string, content: Content) => content.exercise.get(code)?.name ?? code
+export const exerciseName = (code: string, content: Content) => content.exercise.get(code)?.name ?? code
 
 export function logName(log: Log, content: Content): string {
   if (log.sessionCode) return content.session.get(log.sessionCode)?.name ?? log.sessionCode
@@ -19,6 +21,7 @@ export function logName(log: Log, content: Content): string {
 
 interface Entry {
   id: string
+  day: Day
   at: string
   removed: boolean
   to: string
@@ -27,11 +30,11 @@ interface Entry {
   facts: (string | number | false | null)[]
 }
 
-export function LogList({ logs, activities, content }: { logs: Log[]; activities: Activity[]; content: Content }) {
-  const today = dayOf(Date.now())
+export function LogList({ today, logs, activities, content }: { today: Day; logs: Log[]; activities: Activity[]; content: Content }) {
   const entries: Entry[] = [
     ...logs.map((l) => ({
       id: l.id,
+      day: dayOf(l.startedAt),
       at: `${dayOf(l.startedAt)} ${l.startedAt}`,
       removed: l.removed,
       to: `log/${l.id}`,
@@ -41,6 +44,7 @@ export function LogList({ logs, activities, content }: { logs: Log[]; activities
     })),
     ...activities.map((a) => ({
       id: a.id,
+      day: a.date,
       at: a.date,
       removed: a.removed,
       to: `activity/${a.id}`,
@@ -50,10 +54,14 @@ export function LogList({ logs, activities, content }: { logs: Log[]; activities
     }))
   ].sort((a, b) => b.at.localeCompare(a.at))
   const removed = entries.filter((e) => e.removed)
+  const kept = entries.filter((e) => !e.removed)
   return (
     <>
+      <Calendar today={today} marks={kept.map((e) => ({ day: e.day, kind: e.to.startsWith('log/') ? 'session' : 'activity' }))}>
+        {(day) => <Entries entries={kept.filter((e) => e.day === day)} />}
+      </Calendar>
       <h2 className="theme">{t.log.list}</h2>
-      <Entries entries={entries.filter((e) => !e.removed)} />
+      <Entries entries={kept} />
       {removed.length > 0 && (
         <details>
           <summary>{t.log.removedList(removed.length)}</summary>
@@ -82,7 +90,17 @@ function Entries({ entries }: { entries: Entry[] }) {
   )
 }
 
-export function LogPage({ log, logs, waiting, content, onSaved }: { log: Log; logs: Log[]; waiting: boolean; content: Content; onSaved(): void }) {
+interface LogPageProps {
+  log: Log
+  logs: Log[]
+  /** Null when the log is taken out, because then it gives nothing. */
+  xp: LogXp | null
+  waiting: boolean
+  content: Content
+  onSaved(): void
+}
+
+export function LogPage({ log, logs, xp, waiting, content, onSaved }: LogPageProps) {
   const text = t.log
   const scores = useMemo(() => compare(log, logs), [log, logs])
   const blocks = [...Map.groupBy(log.sets, (s) => s.blockIndex).values()]
@@ -106,6 +124,8 @@ export function LogPage({ log, logs, waiting, content, onSaved }: { log: Log; lo
           <button onClick={() => setRemoved(false)}>{text.putBack}</button>
         </section>
       )}
+
+      {xp && <Earned xp={xp} content={content} />}
 
       <ol className="blocks">
         {blocks.map((sets) => {
@@ -156,6 +176,9 @@ export function LogPage({ log, logs, waiting, content, onSaved }: { log: Log; lo
       </dl>
       {!log.removed && (
         <>
+          <a className="button" href={`#progress/edit/${log.id}`}>
+            {text.edit}
+          </a>
           <button className="quiet" onClick={() => setRemoved(true)}>
             {text.remove}
           </button>
@@ -163,5 +186,38 @@ export function LogPage({ log, logs, waiting, content, onSaved }: { log: Log; lo
         </>
       )}
     </article>
+  )
+}
+
+/** What the session gave, and where it went. */
+function Earned({ xp, content }: { xp: LogXp; content: Content }) {
+  const text = t.xp
+  const name = (code: string) => content.skill.get(code)?.name ?? code
+  const parts = (['time', 'sets', 'quality', 'records', 'weekGoal'] as const).filter((part) => xp[part] > 0)
+  return (
+    <section className="panel">
+      <p className="hero">{text.gained(xp.total)}</p>
+      <p className="muted">{parts.map((part) => text.part[part](xp[part])).join('  ·  ')}</p>
+      {xp.levelUps.map(({ code, level }) => (
+        <p key={String(code)}>
+          <span className="badge first">{t.progress.level(level)}</span> {code ? name(code) : text.inTotal}
+        </p>
+      ))}
+      {xp.skills.size > 0 && (
+        <table>
+          <tbody>
+            {[...xp.skills]
+              .sort((a, b) => b[1] - a[1])
+              .map(([code, gained]) => (
+                <tr key={code}>
+                  <td>{name(code)}</td>
+                  <td>{text.gained(Math.round(gained))}</td>
+                </tr>
+              ))}
+          </tbody>
+        </table>
+      )}
+      {xp.skills.has('left_foot') && <p className="muted">{text.leftHint}</p>}
+    </section>
   )
 }
