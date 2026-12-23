@@ -1,14 +1,18 @@
 export type ClipState = 'loading' | 'ready' | 'playing' | 'error'
 
-interface Part {
+export interface Part {
   videoId: string
   startSec: number
-  endSec: number
+  /** Null plays to the end of the video. */
+  endSec: number | null
+}
+
+export function videoIdOf(url: string): string | null {
+  return /[?&]v=([\w-]{11})/.exec(url)?.[1] ?? /tiktok\.com\/.*\/video\/(\d+)/.exec(url)?.[1] ?? null
 }
 
 interface Events {
   onState(state: ClipState): void
-  onLoop(): void
 }
 
 // YouTube -----------------------------------------------------------------
@@ -65,7 +69,6 @@ export function playYouTube(box: HTMLElement, part: Part, events: Events): () =>
   const restart = () => {
     player!.seekTo(part.startSec, true)
     player!.playVideo()
-    events.onLoop()
   }
 
   loadYouTube().then(
@@ -85,7 +88,7 @@ export function playYouTube(box: HTMLElement, part: Part, events: Events): () =>
             if (data !== PLAYING) return
             events.onState('playing')
             timer = setInterval(() => {
-              if (player!.getCurrentTime() >= part.endSec) restart()
+              if (part.endSec !== null && player!.getCurrentTime() >= part.endSec) restart()
             }, 200)
           }
         }
@@ -122,7 +125,6 @@ export function playTikTok(box: HTMLElement, part: Part, events: Events): () => 
   const restart = () => {
     send('seekTo', part.startSec)
     send('play')
-    events.onLoop()
   }
 
   // Set after a jump, so that late messages about the old position do not count as another loop.
@@ -141,7 +143,7 @@ export function playTikTok(box: HTMLElement, part: Part, events: Events): () => 
         events.onState('playing')
         if (!atStart) {
           atStart = true
-          send('seekTo', part.startSec)
+          if (part.startSec) send('seekTo', part.startSec)
         }
       } else if (value === ENDED && !jumping) {
         jumping = true
@@ -149,7 +151,7 @@ export function playTikTok(box: HTMLElement, part: Part, events: Events): () => 
       }
     } else if (type === 'onCurrentTime') {
       const now = (value as { currentTime: number }).currentTime
-      if (now < part.endSec) jumping = false
+      if (part.endSec === null || now < part.endSec) jumping = false
       else if (!jumping) {
         jumping = true
         restart()

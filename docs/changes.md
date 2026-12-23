@@ -60,4 +60,5 @@ Learn är namnet på videoavdelningen i specen. Den är för hela videor, inte k
 - **Rekord räknas per övning, fot och mätsätt**, eftersom samma övning kan räknas både på tid och i rad.
 - **Bibliotekets rader och egna ändringar sparas i skilda rader.** Importen skriver bara bibliotekets. Den jämför innehållet, så versionsnumret i filen behöver inte ändras.
 - **Inloggning med mejladress och lösenord** i stället för en länk i mejlet. Länken öppnas ofta i Samsungs webbläsare och inte i den installerade appen. Kontot skapas i Supabase, och registrering av nya konton är avstängd.
+- **Att bygga ett pass av förslagen** (cirka 15, 25 eller 40 minuter) görs i steg 7 tillsammans med passbyggaren, inte i steg 3.
 - **När vilan är slut** ska telefonen vibrera länge och spela ett kort ljud (steg 4). Testet på S26 visade att vibrationen är svag, och en webbapp kan inte göra den starkare.

@@ -2,12 +2,12 @@ import { useState } from 'react'
 import { Account } from '../components/Account'
 import { Backup } from '../components/Backup'
 import { t } from '../i18n'
-import { buildContent, visible } from '../lib/content'
+import { visible, type Content } from '../lib/content'
 import { install, useInstallOffer } from '../lib/install'
 import { enableNotifications, pushSupported } from '../lib/push'
 import { messageOf, type SyncState } from '../lib/useSync'
 
-export function More({ sync }: { sync: SyncState }) {
+export function More({ sync, content }: { sync: SyncState; content: Content }) {
   const offer = useInstallOffer()
   return (
     <>
@@ -18,15 +18,14 @@ export function More({ sync }: { sync: SyncState }) {
         </button>
       )}
       <Account sync={sync} />
-      <Contents sync={sync} />
+      <Contents sync={sync} content={content} />
       <Backup sync={sync} />
       <Notifications sync={sync} />
     </>
   )
 }
 
-function Contents({ sync }: { sync: SyncState }) {
-  const content = buildContent(sync.rows)
+function Contents({ sync, content }: { sync: SyncState; content: Content }) {
   const counts = {
     exercise: visible(content.exercise).length,
     session: visible(content.session).length,

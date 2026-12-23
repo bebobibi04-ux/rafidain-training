@@ -1,26 +1,99 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { registerSW } from 'virtual:pwa-register'
 import { t } from './i18n'
 import { exportIsDue } from './lib/backup'
+import { buildContent } from './lib/content'
 import { useSync } from './lib/useSync'
+import { ExercisePage } from './screens/ExercisePage'
+import { Library, startView } from './screens/Library'
 import { More } from './screens/More'
+import { PlanPage } from './screens/PlanPage'
+import { SessionPage } from './screens/SessionPage'
+import { startSuggest, Suggest } from './screens/Suggest'
+import { BackButton } from './components/BackButton'
 
 const TABS = ['today', 'library', 'progress', 'more'] as const
-type Tab = (typeof TABS)[number]
 
-const tabFromAddress = (): Tab => TABS.find((tab) => location.hash === `#${tab}`) ?? 'today'
-
-export function App() {
-  const [tab, setTab] = useState(tabFromAddress)
-  const [update, setUpdate] = useState<(() => void) | null>(null)
-  const sync = useSync()
-
+/** The address after #, for example library/exercise/M1. The back button of the phone then works by itself. */
+function useAddress(): string {
+  const read = () => location.hash.slice(1) || 'today'
+  const [address, setAddress] = useState(read)
   useEffect(() => {
-    const change = () => setTab(tabFromAddress())
+    const change = () => setAddress(read())
     window.addEventListener('hashchange', change)
     return () => window.removeEventListener('hashchange', change)
   }, [])
+  return address
+}
 
+/** Comes back to the same place in a list, and starts at the top of a page that is opened. */
+function useScrollMemory(address: string) {
+  const places = useRef(new Map<string, number>())
+  useEffect(() => {
+    history.scrollRestoration = 'manual'
+    const remember = () => places.current.set(location.hash.slice(1) || 'today', window.scrollY)
+    window.addEventListener('scrollend', remember)
+    return () => window.removeEventListener('scrollend', remember)
+  }, [])
+  useLayoutEffect(() => {
+    const isList = address.split('/').length === 1 || address === 'library/suggest'
+    window.scrollTo(0, isList ? (places.current.get(address) ?? 0) : 0)
+  }, [address])
+}
+
+export function App() {
+  const address = useAddress()
+  const tab = TABS.find((name) => name === address.split('/')[0]) ?? 'today'
+  const update = useUpdate()
+  const sync = useSync()
+  const content = useMemo(() => buildContent(sync.rows), [sync.rows])
+  const [libraryView, setLibraryView] = useState(startView)
+  const [suggestView, setSuggestView] = useState(startSuggest)
+  useScrollMemory(address)
+
+  function page() {
+    if (tab === 'more') return <More sync={sync} content={content} />
+    if (tab !== 'library') return <Empty tab={tab} exportDue={exportIsDue(sync.rows)} />
+    const [, kind, code] = address.split('/')
+    if (!kind) return <Library content={content} view={libraryView} onView={setLibraryView} />
+    if (kind === 'suggest') return <Suggest content={content} view={suggestView} onView={setSuggestView} />
+    if (!content.exercise.size) return null
+    const exercise = kind === 'exercise' && content.exercise.get(code)
+    if (exercise) return <ExercisePage key={code} exercise={exercise} content={content} onSaved={() => void sync.syncNow()} />
+    const session = kind === 'session' && content.session.get(code)
+    if (session) return <SessionPage key={code} session={session} />
+    const plan = kind === 'plan' && content.plan.get(code)
+    if (plan) return <PlanPage key={code} plan={plan} content={content} />
+    return (
+      <>
+        <BackButton />
+        <p>{t.library.notFound}</p>
+      </>
+    )
+  }
+
+  return (
+    <>
+      {update && (
+        <div className="update" role="status">
+          {t.update.ready}
+          <button onClick={update}>{t.update.button}</button>
+        </div>
+      )}
+      <main>{page()}</main>
+      <nav>
+        {TABS.map((name) => (
+          <a key={name} href={`#${name}`} aria-current={name === tab ? 'page' : undefined}>
+            {t.tabs[name]}
+          </a>
+        ))}
+      </nav>
+    </>
+  )
+}
+
+function useUpdate() {
+  const [update, setUpdate] = useState<(() => void) | null>(null)
   useEffect(() => {
     let registration: ServiceWorkerRegistration | undefined
     const apply = registerSW({
@@ -35,28 +108,10 @@ export function App() {
     void navigator.storage?.persist?.()
     return () => document.removeEventListener('visibilitychange', check)
   }, [])
-
-  return (
-    <>
-      {update && (
-        <div className="update" role="status">
-          {t.update.ready}
-          <button onClick={update}>{t.update.button}</button>
-        </div>
-      )}
-      <main>{tab === 'more' ? <More sync={sync} /> : <Empty tab={tab} exportDue={exportIsDue(sync.rows)} />}</main>
-      <nav>
-        {TABS.map((name) => (
-          <a key={name} href={`#${name}`} aria-current={name === tab ? 'page' : undefined}>
-            {t.tabs[name]}
-          </a>
-        ))}
-      </nav>
-    </>
-  )
+  return update
 }
 
-function Empty({ tab, exportDue }: { tab: Exclude<Tab, 'more'>; exportDue: boolean }) {
+function Empty({ tab, exportDue }: { tab: 'today' | 'progress'; exportDue: boolean }) {
   return (
     <div className="empty">
       <Rivers />
