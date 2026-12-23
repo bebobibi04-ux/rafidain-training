@@ -6,6 +6,9 @@ import './lib/install'
 import './styles.css'
 import { App } from './App'
 
+// Held the test logs of step 1.
+indexedDB.deleteDatabase('rafidain-training')
+
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <App />

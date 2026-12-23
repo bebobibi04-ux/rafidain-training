@@ -1,45 +1,38 @@
 import { openDB, type DBSchema, type IDBPDatabase } from 'idb'
+import type { Kind, Kinds } from './model'
 
-/** One saved log. The id is made on the phone, so sending it twice can never make two logs. */
-export interface LogRow {
+/**
+ * One saved object. The id says which layer it belongs to:
+ *   library/exercise/M1       from library.json, written only by the library import
+ *   change/exercise/M1        what the user has changed on it, never touched by the import
+ *   own/exercise/...          made by the user
+ *   settings, or a random id  settings and logs
+ */
+export interface Row<K extends string = string> {
   id: string
-  data: LogData
+  kind: K
+  data: K extends Kind ? Kinds[K] : unknown
+  /** Taken out of the app, but kept: nothing is ever deleted. */
+  removed: boolean
   /** When it was last changed, by the clock of the device that changed it. */
   changedAt: string
   /** 1 = still waiting to be sent. */
   waiting: 0 | 1
 }
 
-export interface LogData {
-  kind: 'message' | 'session'
-  device: string
-  sets?: SetLog[]
-  startedAt?: string
-}
-
-export interface SetLog {
-  number: number
-  at: string
-  online: boolean
-}
-
-export interface ActiveSession {
-  id: string
-  startedAt: string
-  sets: SetLog[]
-}
-
 interface Schema extends DBSchema {
-  logs: { key: string; value: LogRow; indexes: { waiting: number } }
+  rows: { key: string; value: Row; indexes: { waiting: number; kind: string } }
   meta: { key: string; value: unknown }
 }
 
 let opened: Promise<IDBPDatabase<Schema>> | undefined
 
 export function db() {
-  opened ??= openDB<Schema>('rafidain-training', 1, {
+  opened ??= openDB<Schema>('rafidain', 1, {
     upgrade(d) {
-      d.createObjectStore('logs', { keyPath: 'id' }).createIndex('waiting', 'waiting')
+      const rows = d.createObjectStore('rows', { keyPath: 'id' })
+      rows.createIndex('waiting', 'waiting')
+      rows.createIndex('kind', 'kind')
       d.createObjectStore('meta')
     }
   })
@@ -54,45 +47,30 @@ export async function setMeta(key: string, value: unknown) {
   await (await db()).put('meta', value, key)
 }
 
-export async function allLogs(): Promise<LogRow[]> {
-  const rows = await (await db()).getAll('logs')
-  return rows.sort((a, b) => b.changedAt.localeCompare(a.changedAt))
+export async function allRows(): Promise<Row[]> {
+  return (await db()).getAll('rows')
 }
 
-export async function addLog(data: LogData, id: string = crypto.randomUUID()) {
-  await (await db()).put('logs', { id, data, changedAt: new Date().toISOString(), waiting: 1 })
+/** Saves on the device first. Sync sends it when there is a network. */
+export async function saveRow<K extends Kind>(id: string, kind: K, data: Kinds[K], removed = false) {
+  const tx = (await db()).transaction('rows', 'readwrite')
+  const old = await tx.store.get(id)
+  await tx.store.put({ id, kind, data, removed, changedAt: laterThan(old), waiting: 1 })
+  await tx.done
 }
 
-// A session in progress is written to the phone after every set.
-
-const ACTIVE = 'activeSession'
-
-export const getActiveSession = () => getMeta<ActiveSession>(ACTIVE)
-
-export async function startSession(): Promise<ActiveSession> {
-  const session = { id: crypto.randomUUID(), startedAt: new Date().toISOString(), sets: [] }
-  await setMeta(ACTIVE, session)
-  return session
+/** Now, or just after the row's last change if the clock of the device is behind. */
+export function laterThan(row: Row | undefined): string {
+  return new Date(Math.max(Date.now(), row ? Date.parse(row.changedAt) + 1 : 0)).toISOString()
 }
 
-export async function saveSet(session: ActiveSession, online: boolean): Promise<ActiveSession> {
-  const set = { number: session.sets.length + 1, at: new Date().toISOString(), online }
-  const next = { ...session, sets: [...session.sets, set] }
-  await setMeta(ACTIVE, next)
-  return next
-}
-
-/** Moves the session into the logs in one transaction: it is never in both places, and never in neither. */
-export async function finishSession(session: ActiveSession, device: string) {
-  const tx = (await db()).transaction(['logs', 'meta'], 'readwrite')
-  await Promise.all([
-    tx.objectStore('logs').put({
-      id: session.id,
-      data: { kind: 'session', device, startedAt: session.startedAt, sets: session.sets },
-      changedAt: new Date().toISOString(),
-      waiting: 1
-    }),
-    tx.objectStore('meta').delete(ACTIVE),
-    tx.done
-  ])
+/** Same content. The database does not keep the order of the fields, so the order is ignored. */
+export function same(a: unknown, b: unknown): boolean {
+  if (a === b) return true
+  if (!a || !b || typeof a !== 'object' || typeof b !== 'object' || Array.isArray(a) !== Array.isArray(b)) return false
+  const keys = Object.keys(a)
+  return (
+    keys.length === Object.keys(b).length &&
+    keys.every((k) => k in b && same((a as Record<string, unknown>)[k], (b as Record<string, unknown>)[k]))
+  )
 }

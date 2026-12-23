@@ -37,14 +37,14 @@ export function Clip({ platform, clip, onChange }: Props) {
       <figcaption>
         <span className="code">{clip.code}</span>
         <span>
-          {t.tests.video[platform]}, {t.tests.video.part(clock(clip.startSec), clock(clip.endSec))}
+          {t.clip[platform]}, {t.clip.part(clock(clip.startSec), clock(clip.endSec))}
         </span>
         <span className="muted">
-          {t.tests.video.state[state]}. {t.tests.video.loops(loops)}
+          {t.clip.state[state]}. {t.clip.loops(loops)}
         </span>
         {state === 'error' && (
           <a href={clip.url} target="_blank" rel="noreferrer">
-            {t.tests.video.openInstead}
+            {t.clip.openInstead}
           </a>
         )}
       </figcaption>

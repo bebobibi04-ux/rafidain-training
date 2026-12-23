@@ -4,5 +4,3 @@ export function deviceName(): string {
   if (/Windows/.test(ua)) return 'Windows computer'
   return 'Other device'
 }
-
-export const isInstalled = () => window.matchMedia('(display-mode: standalone)').matches

@@ -1,0 +1,38 @@
+import type { Row } from './db'
+import type { Exercise, OwnChange, Plan, Session, Skill } from './model'
+
+/** Something from the library or made by the user, with the user's own changes on top. */
+export type Item<T> = T & {
+  hidden: OwnChange['hidden'] | null
+  /** Gone from the library. Not shown in lists, but old logs can still look it up. */
+  removed: boolean
+}
+
+export interface Content {
+  skill: Map<string, Item<Skill>>
+  exercise: Map<string, Item<Exercise>>
+  session: Map<string, Item<Session>>
+  plan: Map<string, Item<Plan>>
+}
+
+export function buildContent(rows: Row[]): Content {
+  const content: Content = { skill: new Map(), exercise: new Map(), session: new Map(), plan: new Map() }
+  const changes = new Map<string, OwnChange>()
+  for (const row of rows) {
+    if (row.kind === 'own_change' && !row.removed) changes.set(row.id, row.data as OwnChange)
+  }
+  for (const row of rows) {
+    if (!(row.kind in content)) continue
+    const data = row.data as { code: string }
+    const change = changes.get(changeId(row.kind, data.code))
+    const list = content[row.kind as keyof Content] as Map<string, unknown>
+    list.set(data.code, { ...data, ...change?.fields, code: data.code, hidden: change?.hidden ?? null, removed: row.removed })
+  }
+  return content
+}
+
+export const changeId = (kind: string, code: string) => `change/${kind}/${code}`
+
+export function visible<T>(items: Map<string, Item<T>>): Item<T>[] {
+  return [...items.values()].filter((item) => !item.hidden && !item.removed)
+}

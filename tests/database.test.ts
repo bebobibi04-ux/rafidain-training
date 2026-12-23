@@ -4,7 +4,6 @@ import { beforeAll, expect, test } from 'vitest'
 
 const ME = '00000000-0000-4000-8000-000000000001'
 const OTHER = '00000000-0000-4000-8000-000000000002'
-const LOG = '10000000-0000-4000-8000-000000000001'
 
 let pg: PGlite
 
@@ -21,9 +20,10 @@ beforeAll(async () => {
     insert into auth.users values ('${ME}'), ('${OTHER}');
     create publication supabase_realtime;
   `)
-  const script = readFileSync('supabase/001_step1.sql', 'utf8')
-  await pg.exec(script)
-  await pg.exec(script)
+  // Twice, because running a script again must be safe.
+  for (const file of ['001_step1.sql', '001_step1.sql', '002_step2.sql', '002_step2.sql']) {
+    await pg.exec(readFileSync(`supabase/${file}`, 'utf8'))
+  }
 })
 
 async function as<T>(role: string, uid: string, sql: string) {
@@ -35,10 +35,12 @@ async function as<T>(role: string, uid: string, sql: string) {
   }
 }
 
-const save = (device: string, at: string) => `
-  insert into public.test_logs (id, data, changed_at) values ('${LOG}', '{"device":"${device}"}', '${at}')
-  on conflict (id) do update set data = excluded.data, changed_at = excluded.changed_at`
-const read = `select data->>'device' as device from public.test_logs`
+const save = (name: string, at: string) => `
+  insert into public.items (id, kind, data, removed, changed_at)
+  values ('library/exercise/M1', 'exercise', '{"name":"${name}"}', false, '${at}')
+  on conflict (user_id, id) do update
+    set kind = excluded.kind, data = excluded.data, removed = excluded.removed, changed_at = excluded.changed_at`
+const read = `select data->>'name' as name from public.items`
 
 test('every table has row level security', async () => {
   const { rows } = await pg.query(`select relname from pg_class c join pg_namespace n on n.oid = relnamespace
@@ -50,18 +52,23 @@ test('one row per id, and the latest change wins', async () => {
   await as('authenticated', ME, save('first', '2026-12-23T10:00:00Z'))
   await as('authenticated', ME, save('first', '2026-12-23T10:00:00Z'))
   await as('authenticated', ME, save('older', '2026-12-23T09:00:00Z'))
-  expect(await as('authenticated', ME, read)).toEqual([{ device: 'first' }])
+  expect(await as('authenticated', ME, read)).toEqual([{ name: 'first' }])
   await as('authenticated', ME, save('newer', '2026-12-23T11:00:00Z'))
-  expect(await as('authenticated', ME, read)).toEqual([{ device: 'newer' }])
+  expect(await as('authenticated', ME, read)).toEqual([{ name: 'newer' }])
 })
 
-test('nobody else can read or change the logs', async () => {
+test('nobody else can read or change the rows', async () => {
   expect(await as('authenticated', OTHER, read)).toEqual([])
-  await expect(as('authenticated', OTHER, save('stolen', '2027-01-01T00:00:00Z'))).rejects.toThrow()
+  // Another account can have a row with the same id, but it is its own.
+  await as('authenticated', OTHER, save('someone else', '2027-01-01T00:00:00Z'))
+  await expect(
+    as('authenticated', OTHER, `insert into public.items (user_id, id, kind, data, changed_at) values ('${ME}', 'x', 'x', '{}', now())`)
+  ).rejects.toThrow(/row-level security/)
+  await as('authenticated', OTHER, `update public.items set data = '{"name":"stolen"}', changed_at = now() + interval '9 years' where user_id = '${ME}'`)
   await expect(as('anon', '', read)).rejects.toThrow(/permission denied/)
-  await expect(as('authenticated', ME, 'delete from public.test_logs')).rejects.toThrow(/permission denied/)
+  await expect(as('authenticated', ME, 'delete from public.items')).rejects.toThrow(/permission denied/)
   await expect(as('authenticated', ME, 'select * from public.heartbeat')).rejects.toThrow(/permission denied/)
-  expect(await as('authenticated', ME, read)).toEqual([{ device: 'newer' }])
+  expect(await as('authenticated', ME, read)).toEqual([{ name: 'newer' }])
 })
 
 test('the scheduled job can ping and read the devices', async () => {
