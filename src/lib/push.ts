@@ -3,7 +3,6 @@ import { supabase } from './supabase'
 import { deviceName } from './device'
 
 export const pushSupported = 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window
-export const pushConfigured = Boolean(config.vapidPublicKey)
 
 export async function enableNotifications(): Promise<'ok' | 'denied'> {
   if ((await Notification.requestPermission()) !== 'granted') return 'denied'
@@ -20,18 +19,6 @@ export async function enableNotifications(): Promise<'ok' | 'denied'> {
     .upsert({ endpoint: subscription.endpoint, subscription: subscription.toJSON(), device: deviceName() })
   if (error) throw error
   return 'ok'
-}
-
-/** Made in the browser so that the secret half never passes through the chat or the code. */
-export async function createNotificationKeys() {
-  const pair = await crypto.subtle.generateKey({ name: 'ECDSA', namedCurve: 'P-256' }, true, ['sign', 'verify'])
-  const raw = await crypto.subtle.exportKey('raw', pair.publicKey)
-  const jwk = await crypto.subtle.exportKey('jwk', pair.privateKey)
-  return { publicKey: toBase64Url(new Uint8Array(raw)), privateKey: jwk.d! }
-}
-
-function toBase64Url(bytes: Uint8Array): string {
-  return btoa(String.fromCharCode(...bytes)).replaceAll('+', '-').replaceAll('/', '_').replaceAll('=', '')
 }
 
 function fromBase64Url(text: string): Uint8Array<ArrayBuffer> {

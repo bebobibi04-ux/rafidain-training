@@ -56,5 +56,8 @@ Learn är namnet på videoavdelningen i specen. Den är för hela videor, inte k
 | caution | Något i videon som är osäkert, fel eller inte passar honom. Visas tydligt. Annars null. |
 
 ## Teknik
+- **Loggar raderas aldrig.** Det som specen kallar "tas bort" i historiken betyder att loggen döljs, och den kan tas tillbaka. Samma sak gäller "ersätta allt" vid import.
+- **Rekord räknas per övning, fot och mätsätt**, eftersom samma övning kan räknas både på tid och i rad.
+- **Bibliotekets rader och egna ändringar sparas i skilda rader.** Importen skriver bara bibliotekets. Den jämför innehållet, så versionsnumret i filen behöver inte ändras.
 - **Inloggning med mejladress och lösenord** i stället för en länk i mejlet. Länken öppnas ofta i Samsungs webbläsare och inte i den installerade appen. Kontot skapas i Supabase, och registrering av nya konton är avstängd.
 - **När vilan är slut** ska telefonen vibrera länge och spela ett kort ljud (steg 4). Testet på S26 visade att vibrationen är svag, och en webbapp kan inte göra den starkare.

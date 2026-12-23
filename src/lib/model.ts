@@ -1,0 +1,208 @@
+// The shape of everything the app saves. XP, levels and streaks are not here: they are counted from the logs.
+
+export type Foot = 'left' | 'right' | 'both' | 'free'
+export type Surface = 'wall' | 'turf' | 'both'
+export type Difficulty = 1 | 2 | 3
+export type MeasureKind = 'clean_of' | 'hits_of' | 'max_in_row' | 'time' | 'none'
+
+export interface Skill {
+  code: string
+  name: string
+  /** main: trained with exercises. support: counted from sets. learn: trained with videos. */
+  group: 'main' | 'support' | 'learn'
+}
+
+export interface Dosage {
+  sets: number | null
+  reps: number | null
+  seconds: number | null
+  restSeconds: number | null
+  /** Total reps per foot. */
+  perFoot: { left: number; right: number } | null
+}
+
+export interface VideoPart {
+  platform: 'youtube' | 'tiktok'
+  url: string
+  startSec: number | null
+  endSec: number | null
+  startText: string | null
+}
+
+export interface Exercise {
+  code: string
+  name: string
+  situation: string
+  skills: { primary: string | null; secondary: string[] }
+  type: string
+  foot: 'both_separate' | 'left_only' | 'any' | 'none'
+  surface: Surface
+  equipment: { balls: number; cones: number; wall: boolean; signalApp: boolean }
+  steps: string[]
+  coachingPoints: string[]
+  commonMistakes: string[]
+  easier: string | null
+  harder: string | null
+  difficulty: Difficulty
+  /** Only for when the exercise is done on its own. In a session the block decides. */
+  dosage: Dosage
+  measure: { kind: MeasureKind; target: unknown }
+  limits: { headersPerRep: number; longBallsPerRep: number }
+  rating: 'A' | 'B' | 'C'
+  ratingReason: string
+  basedOn: string
+  videos: VideoPart[]
+  verifiedAt: string | null
+  tags: string[]
+  source: string
+}
+
+export interface Block {
+  group: string | null
+  label: string
+  minutes: number
+  /** Null for the warm-up, which is always the first block. */
+  exerciseCode: string | null
+  note: string | null
+  why: string | null
+  dosage: Dosage | null
+  /** The foot of each set. */
+  setPlan: Foot[] | null
+  distance: string | null
+  score: string | null
+  moreBalls: string | null
+}
+
+export interface Session {
+  code: string
+  name: string
+  nameSv: string
+  theme: string
+  type: 'pitch' | 'tunnel' | 'mini' | 'benchmark'
+  difficulty: Difficulty
+  focus: string
+  situation: string
+  surface: 'wall' | 'turf'
+  foot: string
+  minutes: number
+  equipment: { balls: number; cones: number; wall: boolean }
+  setup: string
+  blocks: Block[]
+  shortVersion: {
+    minutes: number
+    warmUpMinutes: number
+    blocks: { exerciseCode: string; sets: number; blockIndex: number }[]
+  } | null
+  videos: VideoPart[]
+  verifiedAt: string | null
+  status: string
+  source: string
+  reviewNotes: string
+}
+
+export interface Plan {
+  code: string
+  name: string
+  nameSv: string
+  difficulty: Difficulty
+  lengthWeeks: number
+  goal: string
+  measurableGoal: string
+  test: { when: string[]; exerciseCodes: string[]; protocol: string; metric: string }
+  progressionRule: string
+  weeks: {
+    week: number
+    focus: string
+    change: string
+    must: string[]
+    bonus: string[]
+    mustMinutes: number
+    headersMust: number
+    headersAll: number
+  }[]
+  missing: string | null
+  status: string
+  source: string
+  reviewNotes: string
+}
+
+/** What the user has changed on something in the library. Kept apart, so a new library never overwrites it. */
+export interface OwnChange {
+  /** Fields that replace the ones in the library. */
+  fields?: Record<string, unknown>
+  hidden?: { at: string; why: string | null }
+}
+
+export interface SetResult {
+  /** Position in the session. The same exercise can fill two blocks, so results belong to the block. */
+  blockIndex: number
+  exerciseCode: string
+  setNumber: number
+  foot: Foot | null
+  measure: MeasureKind
+  result: number | null
+  target: number | null
+  skipped: boolean
+}
+
+export interface SessionLog {
+  /** Null for a free session. */
+  sessionCode: string | null
+  type: Session['type'] | 'free'
+  surface: 'wall' | 'turf'
+  shortVersion: boolean
+  startedAt: string
+  finishedAt: string
+  plannedMinutes: number | null
+  measuredMinutes: number
+  confirmedMinutes: number
+  sets: SetResult[]
+  headers: number
+  longBalls: number
+  rpe: number | null
+  feeling: number | null
+  note: string | null
+  pains: string | null
+  /** The answers on the Today tab that day. */
+  today: { body: string; matchTomorrow: boolean; heavyYesterday: boolean; pitchCleared: boolean; minutes: number } | null
+  verdict: { choice: 'keep' | 'change' | 'hide'; why: string | null } | null
+  savedOffline: boolean
+}
+
+export interface ActivityLog {
+  type: 'match' | 'team_training' | 'gym' | 'other'
+  date: string
+  minutes: number | null
+  heavy: boolean
+  position: string | null
+  /** 1 to 5. */
+  ratings: Partial<
+    Record<'aerial' | 'ground_duels' | 'positioning' | 'build_up' | 'scanning' | 'communication', number>
+  >
+  headersWon: number | null
+  headersLost: number | null
+  mistakes: string | null
+  bestToday: string | null
+  toImprove: string | null
+  coachSaid: string | null
+  rpe: number | null
+  pains: string | null
+  note: string | null
+}
+
+export interface Settings {
+  lastExportAt?: string
+}
+
+/** Every kind of row, and what its data looks like. */
+export interface Kinds {
+  skill: Skill
+  exercise: Exercise
+  session: Session
+  plan: Plan
+  own_change: OwnChange
+  session_log: SessionLog
+  activity_log: ActivityLog
+  settings: Settings
+}
+export type Kind = keyof Kinds

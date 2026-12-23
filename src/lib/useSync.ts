@@ -1,12 +1,16 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { allLogs, type LogRow } from './db'
-import { countInDatabase, remote, supabase } from './supabase'
+import { allRows, type Row } from './db'
+import { importShippedLibrary } from './library'
+import { remote, supabase } from './supabase'
 import { sync } from './sync'
 
 export type Account = 'notConnected' | 'signedOut' | 'signedIn'
 
 const ACCOUNT_KEY = 'rafidain.signedIn'
 const POLL_MS = 15_000
+// Saving many rows sends many live messages. They are answered with one sync.
+const LIVE_WAIT_MS = 300
+const FIRST_SYNC_MS = 8_000
 
 /** Signing in, sending what waits, and reading what other devices saved. */
 export function useSync() {
@@ -14,14 +18,13 @@ export function useSync() {
   const [account, setAccount] = useState<Account>(() =>
     !supabase ? 'notConnected' : localStorage.getItem(ACCOUNT_KEY) ? 'signedIn' : 'signedOut'
   )
-  const [logs, setLogs] = useState<LogRow[]>([])
-  const [inDatabase, setInDatabase] = useState<number | null>(null)
+  const [rows, setRows] = useState<Row[]>([])
   const [lastSynced, setLastSynced] = useState<Date | null>(null)
   const [error, setError] = useState<string | null>(null)
   const running = useRef(false)
   const again = useRef(false)
 
-  const refresh = useCallback(async () => setLogs(await allLogs()), [])
+  const refresh = useCallback(async () => setRows(await allRows()), [])
 
   const syncNow = useCallback(async () => {
     await refresh()
@@ -36,7 +39,6 @@ export function useSync() {
         again.current = false
         await sync(remote)
       } while (again.current)
-      setInDatabase(await countInDatabase())
       setLastSynced(new Date())
       setError(null)
     } catch (e) {
@@ -62,29 +64,41 @@ export function useSync() {
   }, [])
 
   useEffect(() => {
-    void syncNow()
+    const start = async () => {
+      // What other devices have saved comes first, so that a new device does not send the library again.
+      // A slow network must not keep the library away.
+      await Promise.race([syncNow(), new Promise((done) => setTimeout(done, FIRST_SYNC_MS))])
+      await importShippedLibrary()
+      await syncNow()
+    }
+    start().catch((e) => setError(messageOf(e)))
     if (!supabase || account !== 'signedIn') return
     const wake = () => {
       if (document.visibilityState === 'visible') void syncNow()
     }
     // Live messages bring changes at once. The timer is the safety net if they do not arrive.
     const client = supabase
+    let live: ReturnType<typeof setTimeout> | undefined
     const channel = client
-      .channel('test_logs')
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'test_logs' }, () => void syncNow())
+      .channel('items')
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'items' }, () => {
+        clearTimeout(live)
+        live = setTimeout(wake, LIVE_WAIT_MS)
+      })
       .subscribe()
     const timer = setInterval(wake, POLL_MS)
     window.addEventListener('online', wake)
     document.addEventListener('visibilitychange', wake)
     return () => {
       void client.removeChannel(channel)
+      clearTimeout(live)
       clearInterval(timer)
       window.removeEventListener('online', wake)
       document.removeEventListener('visibilitychange', wake)
     }
   }, [account, syncNow])
 
-  return { account, logs, inDatabase, lastSynced, error, syncNow }
+  return { account, rows, lastSynced, error, syncNow }
 }
 
 export type SyncState = ReturnType<typeof useSync>

@@ -10,19 +10,14 @@ export const supabase =
 
 export const remote: Remote = {
   async push(rows) {
-    const { error } = await supabase!.from('test_logs').upsert(rows, { onConflict: 'id' })
+    const { error } = await supabase!.from('items').upsert(rows, { onConflict: 'user_id,id' })
     if (error) throw error
   },
   async pull(since, from, limit) {
-    let query = supabase!.from('test_logs').select('id, data, changed_at, synced_at')
+    let query = supabase!.from('items').select('id, kind, data, removed, changed_at, synced_at')
     if (since) query = query.gte('synced_at', since)
     const { data, error } = await query.order('synced_at').order('id').range(from, from + limit - 1)
     if (error) throw error
     return data as RemoteRow[]
   }
-}
-
-export async function countInDatabase(): Promise<number | null> {
-  const { count, error } = await supabase!.from('test_logs').select('id', { count: 'exact', head: true })
-  return error ? null : count
 }

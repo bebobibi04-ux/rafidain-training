@@ -53,7 +53,7 @@ export function Account({ sync }: { sync: SyncState }) {
 }
 
 function SyncStatus({ sync }: { sync: SyncState }) {
-  const waiting = sync.logs.filter((l) => l.waiting).length
+  const waiting = sync.rows.filter((r) => r.waiting).length
   return (
     <p className="muted">
       {waiting ? t.sync.waiting(waiting) : t.sync.allSent}.{' '}

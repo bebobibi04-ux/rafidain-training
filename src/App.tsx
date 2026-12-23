@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react'
 import { registerSW } from 'virtual:pwa-register'
 import { t } from './i18n'
+import { exportIsDue } from './lib/backup'
 import { useSync } from './lib/useSync'
-import { Tests } from './screens/Tests'
+import { More } from './screens/More'
 
 const TABS = ['today', 'library', 'progress', 'more'] as const
 type Tab = (typeof TABS)[number]
@@ -43,7 +44,7 @@ export function App() {
           <button onClick={update}>{t.update.button}</button>
         </div>
       )}
-      <main>{tab === 'more' ? <Tests sync={sync} /> : <Empty tab={tab} />}</main>
+      <main>{tab === 'more' ? <More sync={sync} /> : <Empty tab={tab} exportDue={exportIsDue(sync.rows)} />}</main>
       <nav>
         {TABS.map((name) => (
           <a key={name} href={`#${name}`} aria-current={name === tab ? 'page' : undefined}>
@@ -55,16 +56,19 @@ export function App() {
   )
 }
 
-function Empty({ tab }: { tab: Exclude<Tab, 'more'> }) {
+function Empty({ tab, exportDue }: { tab: Exclude<Tab, 'more'>; exportDue: boolean }) {
   return (
     <div className="empty">
       <Rivers />
       <h1>{tab === 'today' ? t.appName : t.tabs[tab]}</h1>
       <p>{t.empty[tab]}</p>
-      {tab === 'today' && (
-        <a className="button primary" href="#more">
-          {t.empty.openTests}
-        </a>
+      {tab === 'today' && exportDue && (
+        <>
+          <p>{t.backup.due}</p>
+          <a className="button" href="#more">
+            {t.backup.open}
+          </a>
+        </>
       )}
     </div>
   )

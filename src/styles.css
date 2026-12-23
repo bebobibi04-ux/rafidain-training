@@ -214,59 +214,38 @@ nav a[aria-current] {
   background: var(--turf);
 }
 
-.test h2 {
-  display: flex;
-  align-items: baseline;
-  gap: 12px;
-}
-
-.number,
 .code {
   color: var(--cone-yellow);
   font-family: var(--head);
   font-weight: 700;
 }
 
-.verdict {
+.counts {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(4, 1fr);
   gap: 8px;
+  margin: 12px 0;
+}
+
+.counts dt {
+  color: var(--chalk-soft);
+  font-size: 15px;
+}
+
+.counts dd {
+  margin: 0;
+  font: 700 38px/1 var(--head);
+}
+
+.counts div {
+  display: flex;
+  flex-direction: column-reverse;
+}
+
+.choice {
   margin-top: 16px;
   padding-top: 4px;
   border-top: 2px solid var(--line);
-}
-
-.verdict button {
-  min-height: 52px;
-  margin-bottom: 0;
-  font-size: 20px;
-}
-
-.verdict [aria-pressed='true'] {
-  background: var(--good);
-  border-color: var(--good);
-  color: #06210f;
-}
-
-.verdict [aria-pressed='true']:last-child {
-  background: var(--bad);
-  border-color: var(--bad);
-  color: #2d0800;
-}
-
-.logs {
-  margin: 12px 0;
-  padding: 0;
-  list-style: none;
-  font-variant-numeric: tabular-nums;
-}
-
-.logs li {
-  display: grid;
-  grid-template-columns: auto 1fr auto;
-  gap: 12px;
-  padding: 8px 0;
-  border-bottom: 1px solid var(--line);
 }
 
 .big {
@@ -275,10 +254,6 @@ nav a[aria-current] {
 
 .muted {
   color: var(--chalk-soft);
-}
-
-.waiting {
-  color: var(--cone-yellow);
 }
 
 .good {
@@ -321,4 +296,23 @@ nav a[aria-current] {
   flex-wrap: wrap;
   gap: 4px 12px;
   margin-top: 8px;
+}
+
+.danger {
+  border-color: var(--bad);
+  color: var(--bad);
+}
+
+/* The label is the button. The field itself is only hidden from sight, so the keyboard still reaches it. */
+.file {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  min-height: 0;
+  opacity: 0;
+}
+
+.button:focus-within {
+  outline: 3px solid var(--cone-yellow);
+  outline-offset: 2px;
 }
