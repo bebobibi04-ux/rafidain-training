@@ -1,9 +1,11 @@
+import { Fragment } from 'react'
 import { BackButton } from '../components/BackButton'
 import { SessionRow } from '../components/Rows'
 import { t } from '../i18n'
 import type { Content, Item } from '../lib/content'
 import { placeOfPlan } from '../lib/filters'
 import type { Plan } from '../lib/model'
+import { similar } from '../lib/suggest'
 import { Fact } from './ExercisePage'
 import { Draft } from './SessionPage'
 
@@ -46,7 +48,17 @@ function Sessions({ title, codes, content }: { title: string; codes: string[]; c
       <ul className="rows">
         {codes.map((code, i) => {
           const session = content.session.get(code)
-          return session && <SessionRow key={`${code}${i}`} session={session} />
+          if (!session) return null
+          if (!session.hidden) return <SessionRow key={`${code}${i}`} session={session} />
+          const others = similar(session, content)
+          return (
+            <Fragment key={`${code}${i}`}>
+              <li className="muted gap">{(others.length ? t.plan.hidden : t.plan.noSimilar)(session.name)}</li>
+              {others.map((s) => (
+                <SessionRow key={s.code} session={s} />
+              ))}
+            </Fragment>
+          )
         })}
       </ul>
     </>

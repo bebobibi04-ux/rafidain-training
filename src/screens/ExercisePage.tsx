@@ -4,10 +4,20 @@ import { Clip } from '../components/Clip'
 import { SessionRow } from '../components/Rows'
 import { t } from '../i18n'
 import { changeOwn, visible, type Content, type Item } from '../lib/content'
-import { describeDose, describeEquipment, describeMeasure, describeSkills } from '../lib/describe'
+import { describeDate, describeDose, describeEquipment, describeMeasure, describeScore, describeSkills } from '../lib/describe'
+import { placesOf } from '../lib/filters'
 import type { Exercise } from '../lib/model'
+import { linesOf, type Log } from '../lib/results'
 
-export function ExercisePage({ exercise: e, content, onSaved }: { exercise: Item<Exercise>; content: Content; onSaved(): void }) {
+interface Props {
+  exercise: Item<Exercise>
+  content: Content
+  logs: Log[]
+  onStart(surface: 'wall' | 'turf'): void
+  onSaved(): void
+}
+
+export function ExercisePage({ exercise: e, content, logs, onStart, onSaved }: Props) {
   const text = t.exercise
   const usedIn = useMemo(
     () => visible(content.session).filter((s) => s.blocks.some((b) => b.exerciseCode === e.code)),
@@ -20,6 +30,8 @@ export function ExercisePage({ exercise: e, content, onSaved }: { exercise: Item
     !e.easier && text.easier,
     !e.harder && text.harder
   ].filter((what) => what !== false)
+
+  const places = placesOf(e.surface)
 
   const check = (verifiedAt: string | null) => void changeOwn('exercise', e.code, { verifiedAt }).then(onSaved)
 
@@ -59,6 +71,7 @@ export function ExercisePage({ exercise: e, content, onSaved }: { exercise: Item
           <span lang="sv">{e.ratingReason}</span>
         </Fact>
       </dl>
+      <Results code={e.code} logs={logs} />
       {missing.length > 0 && <p className="muted">{text.missing(missing.join(', ').toLowerCase())}</p>}
 
       <section className="panel">
@@ -83,7 +96,53 @@ export function ExercisePage({ exercise: e, content, onSaved }: { exercise: Item
           </ul>
         </>
       )}
+      <div className="start">
+        {places.map((place) => (
+          <button key={place} className="primary" onClick={() => onStart(place)}>
+            {places.length > 1 ? text.runAt[place] : text.run}
+          </button>
+        ))}
+      </div>
     </article>
+  )
+}
+
+const LATEST = 4
+
+function Results({ code, logs }: { code: string; logs: Log[] }) {
+  const lines = useMemo(() => linesOf(code, logs), [code, logs])
+  const notes = logs.filter((l) => !l.removed && l.note && l.sets.some((s) => s.exerciseCode === code && !s.skipped)).slice(0, LATEST)
+  return (
+    <>
+      {lines.length > 0 && <h2>{t.exercise.results}</h2>}
+      {lines.map(({ foot, latest, best }, i) => (
+        <section className="line" key={i}>
+          <h3>
+            {foot ? t.run.foot[foot] : t.measure[best.measure]}
+            <span className="code">{t.exercise.best(describeScore(best))}</span>
+          </h3>
+          <ul>
+            {latest.slice(0, LATEST).map(({ at, score }, n) => (
+              <li key={n}>
+                {describeDate(at)}: {describeScore(score)}
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+      {notes.length > 0 && (
+        <>
+          <h2>{t.exercise.notes}</h2>
+          <ul>
+            {notes.map((l) => (
+              <li key={l.id}>
+                {describeDate(l.startedAt)}: {l.note}
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
+    </>
   )
 }
 

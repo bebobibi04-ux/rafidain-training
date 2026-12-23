@@ -26,6 +26,23 @@ export function suggest(content: Content, skills: string[], place: 'wall' | 'tur
   return { exercises, sessions }
 }
 
+/** What could replace a session: the same place, and the most of what it trains. */
+export function similar(session: Session, content: Content, most = 2): Item<Session>[] {
+  const skills = [...content.skill.keys()]
+  const profile = (s: Session) => skills.map((skill) => shareOf(s, [skill], content))
+  const wanted = profile(session)
+  const distance = (s: Session) =>
+    profile(s).reduce((sum, share, i) => sum + Math.abs(share - wanted[i]), 0) +
+    (s.theme === session.theme ? 0 : 0.5) +
+    Math.abs(s.difficulty - session.difficulty) * 0.25
+  return visible(content.session)
+    .filter((s) => s.code !== session.code && s.surface === session.surface && s.type === session.type)
+    .map((s) => ({ s, far: distance(s) }))
+    .sort((a, b) => a.far - b.far || byCode(a.s, b.s))
+    .slice(0, most)
+    .map(({ s }) => s)
+}
+
 /** How much of the time after the warm-up trains the skills. A secondary skill counts half. */
 export function shareOf(session: Session, skills: string[], content: Content): number {
   let total = 0

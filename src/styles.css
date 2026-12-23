@@ -111,7 +111,8 @@ label {
   margin: 12px 0;
 }
 
-input {
+input,
+textarea {
   display: block;
   width: 100%;
   min-height: 56px;
@@ -168,7 +169,8 @@ nav a[aria-current] {
   color: #241a00;
 }
 
-.update button {
+.update button,
+.update .button {
   width: auto;
   min-height: 48px;
   margin: 0;
@@ -503,4 +505,200 @@ article ul:not(.rows) {
 
 .blocks p {
   margin: 4px 0;
+}
+
+/* The start button stays above the tabs while the page is read. */
+.start {
+  position: sticky;
+  bottom: calc(var(--nav) + env(safe-area-inset-bottom));
+  display: flex;
+  gap: 8px;
+  margin: 24px -16px 0;
+  padding: 12px 16px;
+  border-top: 1px solid var(--line);
+  background: var(--pitch);
+}
+
+.start button {
+  margin: 0;
+}
+
+.gap {
+  margin-top: 16px;
+}
+
+/* A session that is running */
+
+.run {
+  display: flex;
+  flex-direction: column;
+  max-width: 640px;
+  height: 100dvh;
+  margin: 0 auto;
+  padding-top: env(safe-area-inset-top);
+}
+
+.run header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+}
+
+.run header > * {
+  flex: none;
+  width: auto;
+  margin: 0;
+}
+
+.run header span {
+  flex: 1;
+  color: var(--chalk-soft);
+  font: 600 19px/1.1 var(--head);
+  text-align: center;
+}
+
+.run-text {
+  flex: 1;
+  min-height: 0;
+  padding: 4px 16px 24px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.run-text h1 {
+  font-size: 32px;
+}
+
+.run-text .code {
+  font-size: 22px;
+}
+
+.run-text .clip {
+  margin: 10px 0;
+}
+
+.run-text .clip-frame.tiktok {
+  max-height: 42dvh;
+}
+
+.cues summary {
+  min-height: 56px;
+  padding: 14px 0;
+  color: var(--cone-yellow);
+  font: 600 22px/1.2 var(--head);
+}
+
+.deck {
+  flex: none;
+  padding: 14px 16px calc(14px + env(safe-area-inset-bottom));
+  border-top: 4px solid var(--cone);
+  background: var(--turf);
+}
+
+.deck p {
+  margin: 0;
+  text-align: center;
+}
+
+.which {
+  color: var(--chalk-soft);
+  font: 600 22px/1.2 var(--head);
+  white-space: pre-wrap;
+}
+
+.clock {
+  font: 700 92px/1 var(--head);
+  font-variant-numeric: tabular-nums;
+}
+
+.ask {
+  font: 600 26px/1.2 var(--head);
+}
+
+.deck button {
+  margin: 8px 0 0;
+}
+
+.deck .primary {
+  min-height: 76px;
+  font-size: 30px;
+}
+
+.pair {
+  display: flex;
+  gap: 8px;
+}
+
+.stepper output {
+  display: block;
+  font: 700 84px/1.05 var(--head);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.stepper small {
+  color: var(--chalk-soft);
+  font-size: 26px;
+}
+
+.stepper div {
+  display: flex;
+  gap: 8px;
+}
+
+.stepper button {
+  min-height: 72px;
+  margin: 8px 0 0;
+  font-size: 34px;
+  user-select: none;
+}
+
+.finish h2 {
+  margin-top: 36px;
+}
+
+.choices {
+  display: grid;
+  gap: 8px;
+  margin: 12px 0;
+}
+
+.choices.ten,
+.choices.five {
+  grid-template-columns: repeat(5, 1fr);
+}
+
+.choices.three {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.choices button {
+  margin: 0;
+  padding: 4px;
+}
+
+.choices.five button {
+  font-size: 19px;
+}
+
+.choices [aria-pressed='true'] {
+  border-color: var(--cone-yellow);
+  background: var(--cone-yellow);
+  color: #241a00;
+}
+
+.badge {
+  margin-left: 8px;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: var(--cone);
+  color: #1d0d00;
+  font: 600 17px var(--head);
+}
+
+.line h3 {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
 }

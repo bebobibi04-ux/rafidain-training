@@ -102,7 +102,7 @@ export function useSync() {
     }
   }, [account, syncNow])
 
-  return { account, rows, lastSynced, error, syncNow }
+  return { account, rows, lastSynced, error, refresh, syncNow }
 }
 
 export type SyncState = ReturnType<typeof useSync>

@@ -30,7 +30,7 @@ export function skillsOf(exercise: Exercise): string[] {
   return [...(primary ? [primary] : []), ...secondary, ...(exercise.foot === 'left_only' ? ['left_foot'] : [])]
 }
 
-export const placesOf = (surface: Exercise['surface']) => (surface === 'both' ? ['wall', 'turf'] : [surface])
+export const placesOf = (surface: Exercise['surface']): ('wall' | 'turf')[] => (surface === 'both' ? ['wall', 'turf'] : [surface])
 
 export function exerciseFilters(content: Content): Filter<Item<Exercise>>[] {
   return [

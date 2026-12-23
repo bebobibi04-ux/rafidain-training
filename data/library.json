@@ -337,7 +337,7 @@
    },
    "type": "technique",
    "foot": "any",
-   "surface": "both",
+   "surface": "turf",
    "equipment": {
     "balls": 1,
     "cones": 8,
@@ -346,7 +346,7 @@
    },
    "steps": [
     "Mix all your orange and yellow cones. Take 8 of them without counting the colours.",
-    "Stand 2 to 3 m from the wall and throw the cones out behind you and to the sides without looking. In the tunnel, spread them to your left and right.",
+    "Stand 2 to 3 m from the wall and throw the cones out behind you and to the sides without looking.",
     "Pass against the wall. While the ball rolls, look over your shoulder at a cone you have not looked at yet.",
     "Say its colour out loud before you touch the ball. Use the other shoulder next time.",
     "After eight passes, say how many were orange. Then turn around and count.",
@@ -1265,7 +1265,7 @@
    },
    "type": "technique",
    "foot": "both_separate",
-   "surface": "both",
+   "surface": "turf",
    "equipment": {
     "balls": 1,
     "cones": 0,
@@ -5948,7 +5948,7 @@
    },
    "type": "technique",
    "foot": "left_only",
-   "surface": "both",
+   "surface": "turf",
    "equipment": {
     "balls": 1,
     "cones": 2,
@@ -6080,7 +6080,7 @@
    },
    "type": "technique",
    "foot": "both_separate",
-   "surface": "both",
+   "surface": "turf",
    "equipment": {
     "balls": 1,
     "cones": 2,
@@ -6266,76 +6266,6 @@
    ],
    "verifiedAt": null,
    "tags": [],
-   "source": "research-2026-12"
-  },
-  {
-   "code": "M5",
-   "name": "Receive, Pass Across, Move",
-   "situation": "Technique: first touch and weighted passes while you move your feet.",
-   "skills": {
-    "primary": "receiving",
-    "secondary": [
-     "passing"
-    ]
-   },
-   "type": "technique",
-   "foot": "any",
-   "surface": "both",
-   "equipment": {
-    "balls": 1,
-    "cones": 3,
-    "wall": true,
-    "signalApp": false
-   },
-   "steps": [
-    "Place two cones one behind the other on one side and one cone 4 to 5 m to the side, in front of the wall.",
-    "Pass against the wall and take a clean first touch.",
-    "Play a weighted pass across, parallel to the wall, towards the other side.",
-    "Backpedal around the back cone and meet the ball while it is still rolling.",
-    "Repeat from the other side."
-   ],
-   "coachingPoints": [
-    "Clean first touch.",
-    "Weight the pass so that you can meet it on the move.",
-    "Sharp movements when you backpedal."
-   ],
-   "commonMistakes": [],
-   "easier": null,
-   "harder": null,
-   "difficulty": 2,
-   "dosage": {
-    "sets": 3,
-    "reps": 10,
-    "seconds": null,
-    "restSeconds": 60,
-    "perFoot": null
-   },
-   "measure": {
-    "kind": "max_in_row",
-    "target": {
-     "total": 10
-    }
-   },
-   "limits": {
-    "headersPerRep": 0,
-    "longBallsPerRep": 0
-   },
-   "rating": "B",
-   "ratingReason": "Delarna finns i match, men du passar aldrig till dig själv. Den är teknik, inte en matchsituation. Många bollkontakter, tydligt mål och fungerar i tunneln. Kör halva tiden med bara vänster.",
-   "basedOn": "speech",
-   "videos": [
-    {
-     "platform": "youtube",
-     "url": "https://www.youtube.com/watch?v=WBQsqKk8KPs",
-     "startSec": 6.5,
-     "endSec": 61.4,
-     "startText": null
-    }
-   ],
-   "verifiedAt": null,
-   "tags": [
-    "adapted"
-   ],
    "source": "research-2026-12"
   },
   {
@@ -8426,7 +8356,7 @@
     "longBallsPerRep": 0
    },
    "rating": "B",
-   "ratingReason": "Flytta dig bakåt och ta emot igen. Händer många gånger per match. Som M5 men får plats i tunneln (2,1 m djup). M5 är bättre vid planen.",
+   "ratingReason": "Flytta dig bakåt och ta emot igen. Händer många gånger per match. Får plats i tunneln (2,1 m djup).",
    "basedOn": "speech",
    "videos": [
     {
@@ -8861,6 +8791,7 @@
      "setPlan": null,
      "distance": null,
      "score": null,
+     "scoreKind": null,
      "moreBalls": null
     },
     {
@@ -8880,6 +8811,7 @@
      "setPlan": null,
      "distance": null,
      "score": null,
+     "scoreKind": null,
      "moreBalls": null
     },
     {
@@ -8906,6 +8838,7 @@
      ],
      "distance": null,
      "score": null,
+     "scoreKind": null,
      "moreBalls": null
     },
     {
@@ -8925,6 +8858,7 @@
      "setPlan": null,
      "distance": null,
      "score": null,
+     "scoreKind": null,
      "moreBalls": null
     },
     {
@@ -8944,6 +8878,7 @@
      "setPlan": null,
      "distance": null,
      "score": null,
+     "scoreKind": null,
      "moreBalls": null
     },
     {
@@ -8963,6 +8898,7 @@
      "setPlan": null,
      "distance": null,
      "score": "Longest run of the full pattern without a miss",
+     "scoreKind": "max_in_row",
      "moreBalls": null
     }
    ],
@@ -9018,6 +8954,7 @@
      "setPlan": null,
      "distance": null,
      "score": null,
+     "scoreKind": null,
      "moreBalls": null
     },
     {
@@ -9037,6 +8974,7 @@
      "setPlan": null,
      "distance": null,
      "score": null,
+     "scoreKind": null,
      "moreBalls": null
     },
     {
@@ -9064,6 +9002,7 @@
      ],
      "distance": null,
      "score": null,
+     "scoreKind": null,
      "moreBalls": null
     },
     {
@@ -9083,6 +9022,7 @@
      "setPlan": null,
      "distance": null,
      "score": null,
+     "scoreKind": null,
      "moreBalls": null
     },
     {
@@ -9102,6 +9042,7 @@
      "setPlan": null,
      "distance": null,
      "score": null,
+     "scoreKind": null,
      "moreBalls": null
     },
     {
@@ -9127,6 +9068,7 @@
      ],
      "distance": null,
      "score": "Longest left foot run below the knee",
+     "scoreKind": "max_in_row",
      "moreBalls": null
     }
    ],
@@ -9182,6 +9124,7 @@
      "setPlan": null,
      "distance": null,
      "score": null,
+     "scoreKind": null,
      "moreBalls": null
     },
     {
@@ -9201,6 +9144,7 @@
      "setPlan": null,
      "distance": null,
      "score": null,
+     "scoreKind": null,
      "moreBalls": null
     },
     {
@@ -9220,6 +9164,7 @@
      "setPlan": null,
      "distance": null,
      "score": null,
+     "scoreKind": null,
      "moreBalls": null
     },
     {
@@ -9239,6 +9184,7 @@
      "setPlan": null,
      "distance": null,
      "score": null,
+     "scoreKind": null,
      "moreBalls": null
     },
     {
@@ -9258,6 +9204,7 @@
      "setPlan": null,
      "distance": null,
      "score": null,
+     "scoreKind": null,
      "moreBalls": null
     },
     {
@@ -9277,6 +9224,7 @@
      "setPlan": null,
      "distance": null,
      "score": "Longest run of laces and thigh without a miss",
+     "scoreKind": "max_in_row",
      "moreBalls": null
     }
    ],
@@ -9332,6 +9280,7 @@
      "setPlan": null,
      "distance": null,
      "score": null,
+     "scoreKind": null,
      "moreBalls": null
     },
     {
@@ -9351,6 +9300,7 @@
      "setPlan": null,
      "distance": null,
      "score": null,
+     "scoreKind": null,
      "moreBalls": null
     },
     {
@@ -9370,6 +9320,7 @@
      "setPlan": null,
      "distance": null,
      "score": null,
+     "scoreKind": null,
      "moreBalls": null
     },
     {
@@ -9389,6 +9340,7 @@
      "setPlan": null,
      "distance": null,
      "score": null,
+     "scoreKind": null,
      "moreBalls": null
     },
     {
@@ -9413,6 +9365,7 @@
      ],
      "distance": null,
      "score": "Longest left foot run below the knee",
+     "scoreKind": "max_in_row",
      "moreBalls": null
     }
    ],
@@ -9453,6 +9406,7 @@
      "setPlan": null,
      "distance": null,
      "score": null,
+     "scoreKind": null,
      "moreBalls": null
     },
     {
@@ -9477,6 +9431,7 @@
      ],
      "distance": null,
      "score": null,
+     "scoreKind": null,
      "moreBalls": null
     },
     {
@@ -9496,6 +9451,7 @@
      "setPlan": null,
      "distance": null,
      "score": null,
+     "scoreKind": null,
      "moreBalls": null
     },
     {
@@ -9521,6 +9477,7 @@
      ],
      "distance": null,
      "score": "Longest run in the air with the left foot",
+     "scoreKind": "max_in_row",
      "moreBalls": null
     }
    ],
@@ -9561,6 +9518,7 @@
      "setPlan": null,
      "distance": null,
      "score": null,
+     "scoreKind": null,
      "moreBalls": null
     },
     {
@@ -9585,6 +9543,7 @@
      ],
      "distance": null,
      "score": null,
+     "scoreKind": null,
      "moreBalls": null
     },
     {
@@ -9612,6 +9571,7 @@
      ],
      "distance": null,
      "score": null,
+     "scoreKind": null,
      "moreBalls": null
     },
     {
@@ -9636,6 +9596,7 @@
      ],
      "distance": null,
      "score": null,
+     "scoreKind": null,
      "moreBalls": null
     },
     {
@@ -9655,6 +9616,7 @@
      "setPlan": null,
      "distance": null,
      "score": "Longest run left and right without the ball touching the ground",
+     "scoreKind": "max_in_row",
      "moreBalls": null
     }
    ],
@@ -9710,6 +9672,7 @@
      "setPlan": null,
      "distance": null,
      "score": null,
+     "scoreKind": null,
      "moreBalls": null
     },
     {
@@ -9729,6 +9692,7 @@
      "setPlan": null,
      "distance": null,
      "score": null,
+     "scoreKind": null,
      "moreBalls": null
     },
     {
@@ -9756,6 +9720,7 @@
      ],
      "distance": null,
      "score": null,
+     "scoreKind": null,
      "moreBalls": null
     },
     {
@@ -9782,6 +9747,7 @@
      ],
      "distance": null,
      "score": null,
+     "scoreKind": null,
      "moreBalls": null
     },
     {
@@ -9811,6 +9777,7 @@
      ],
      "distance": null,
      "score": "Fastest clean run with the left foot, in seconds",
+     "scoreKind": "time",
      "moreBalls": null
     }
    ],
@@ -9866,6 +9833,7 @@
      "setPlan": null,
      "distance": null,
      "score": null,
+     "scoreKind": null,
      "moreBalls": null
     },
     {
@@ -9893,6 +9861,7 @@
      ],
      "distance": null,
      "score": null,
+     "scoreKind": null,
      "moreBalls": null
     },
     {
@@ -9920,6 +9889,7 @@
      ],
      "distance": null,
      "score": null,
+     "scoreKind": null,
      "moreBalls": null
     },
     {
@@ -9946,6 +9916,7 @@
      ],
      "distance": null,
      "score": null,
+     "scoreKind": null,
      "moreBalls": null
     },
     {
@@ -9972,6 +9943,7 @@
      ],
      "distance": null,
      "score": "Clean passes through the gate you chose, out of 15",
+     "scoreKind": "clean_of",
      "moreBalls": null
     }
    ],
@@ -10027,6 +9999,7 @@
      "setPlan": null,
      "distance": null,
      "score": null,
+     "scoreKind": null,
      "moreBalls": null
     },
     {
@@ -10054,6 +10027,7 @@
      ],
      "distance": null,
      "score": null,
+     "scoreKind": null,
      "moreBalls": null
     },
     {
@@ -10073,6 +10047,7 @@
      "setPlan": null,
      "distance": null,
      "score": null,
+     "scoreKind": null,
      "moreBalls": null
     },
     {
@@ -10099,6 +10074,7 @@
      ],
      "distance": null,
      "score": null,
+     "scoreKind": null,
      "moreBalls": null
     },
     {
@@ -10118,6 +10094,7 @@
      "setPlan": null,
      "distance": null,
      "score": "Clean runs out of 8: no cone touched and the ball under control",
+     "scoreKind": "clean_of",
      "moreBalls": null
     }
    ],
@@ -10173,6 +10150,7 @@
      "setPlan": null,
      "distance": null,
      "score": null,
+     "scoreKind": null,
      "moreBalls": null
     },
     {
@@ -10200,6 +10178,7 @@
      ],
      "distance": null,
      "score": null,
+     "scoreKind": null,
      "moreBalls": null
     },
     {
@@ -10219,6 +10198,7 @@
      "setPlan": null,
      "distance": null,
      "score": null,
+     "scoreKind": null,
      "moreBalls": null
     },
     {
@@ -10245,6 +10225,7 @@
      ],
      "distance": null,
      "score": null,
+     "scoreKind": null,
      "moreBalls": null
     },
     {
@@ -10264,6 +10245,7 @@
      "setPlan": null,
      "distance": null,
      "score": "Fastest clean run, in seconds",
+     "scoreKind": "time",
      "moreBalls": null
     }
    ],
@@ -10319,6 +10301,7 @@
      "setPlan": null,
      "distance": null,
      "score": null,
+     "scoreKind": null,
      "moreBalls": null
     },
     {
@@ -10344,6 +10327,7 @@
      ],
      "distance": null,
      "score": null,
+     "scoreKind": null,
      "moreBalls": null
     },
     {
@@ -10363,6 +10347,7 @@
      "setPlan": null,
      "distance": null,
      "score": null,
+     "scoreKind": null,
      "moreBalls": null
     },
     {
@@ -10390,6 +10375,7 @@
      ],
      "distance": null,
      "score": "Fastest clean round with the left foot, in seconds",
+     "scoreKind": "time",
      "moreBalls": null
     }
    ],
@@ -10430,6 +10416,7 @@
      "setPlan": null,
      "distance": null,
      "score": null,
+     "scoreKind": null,
      "moreBalls": null
     },
     {
@@ -10460,6 +10447,7 @@
      ],
      "distance": null,
      "score": null,
+     "scoreKind": null,
      "moreBalls": null
     },
     {
@@ -10487,6 +10475,7 @@
      ],
      "distance": null,
      "score": null,
+     "scoreKind": null,
      "moreBalls": null
     },
     {
@@ -10512,23 +10501,24 @@
      ],
      "distance": null,
      "score": null,
+     "scoreKind": null,
      "moreBalls": null
     },
     {
      "group": null,
-     "label": "One Touch, Look Up the Pitch",
+     "label": "One Touch Against the Wall",
      "minutes": 5,
-     "exerciseCode": "P8",
+     "exerciseCode": "V1",
      "note": null,
-     "why": "A light finish that adds the look.",
+     "why": "A light finish. One touch, clean and along the ground.",
      "dosage": {
       "sets": 5,
-      "reps": 16,
+      "reps": 30,
       "seconds": null,
       "restSeconds": 20,
       "perFoot": {
-       "left": 48,
-       "right": 32
+       "left": 90,
+       "right": 60
       }
      },
      "setPlan": [
@@ -10539,7 +10529,8 @@
       "left"
      ],
      "distance": null,
-     "score": "Longest one touch run where you looked away after every pass",
+     "score": "Longest one touch run without a miss",
+     "scoreKind": "max_in_row",
      "moreBalls": null
     }
    ],
@@ -10572,17 +10563,17 @@
    "theme": "First touch",
    "type": "tunnel",
    "difficulty": 2,
-   "focus": "Turn with the first touch while your eyes are busy.",
+   "focus": "Turn with the first touch, both ways.",
    "situation": "You receive with little space, turn the right way and know what is around you.",
    "surface": "wall",
    "foot": "both_separate",
    "minutes": 31,
    "equipment": {
     "balls": 1,
-    "cones": 12,
+    "cones": 2,
     "wall": true
    },
-   "setup": "Two cones one step apart, about 2 m from one wall, for the first two drills. Then pick them up, mix them with the other ten and use eight for Find the Colour.",
+   "setup": "Two cones one step apart, about 2 m from one wall, for the first two drills. Then put them away.",
    "blocks": [
     {
      "group": null,
@@ -10595,6 +10586,7 @@
      "setPlan": null,
      "distance": null,
      "score": null,
+     "scoreKind": null,
      "moreBalls": null
     },
     {
@@ -10624,6 +10616,7 @@
      ],
      "distance": null,
      "score": null,
+     "scoreKind": null,
      "moreBalls": null
     },
     {
@@ -10650,25 +10643,37 @@
      ],
      "distance": null,
      "score": null,
+     "scoreKind": null,
      "moreBalls": null
     },
     {
      "group": null,
-     "label": "Find the Colour",
+     "label": "Snap Back",
      "minutes": 7,
-     "exerciseCode": "P10",
-     "note": "Spread the cones to your left and right.",
-     "why": "Now your eyes are needed for something else than the ball. The wall is close, so use two touches and soft passes.",
+     "exerciseCode": "M2",
+     "note": null,
+     "why": "The forward closes the way you were opening up towards, so you go back the other way.",
      "dosage": {
-      "sets": 4,
-      "reps": 8,
+      "sets": 6,
+      "reps": 10,
       "seconds": null,
-      "restSeconds": 50,
-      "perFoot": null
+      "restSeconds": 30,
+      "perFoot": {
+       "left": 40,
+       "right": 20
+      }
      },
-     "setPlan": null,
+     "setPlan": [
+      "left",
+      "right",
+      "left",
+      "left",
+      "right",
+      "left"
+     ],
      "distance": null,
      "score": null,
+     "scoreKind": null,
      "moreBalls": null
     },
     {
@@ -10688,6 +10693,7 @@
      "setPlan": null,
      "distance": null,
      "score": "Clean turns in the best set of 45 seconds",
+     "scoreKind": "count",
      "moreBalls": null
     }
    ],
@@ -10711,7 +10717,7 @@
    "verifiedAt": null,
    "status": "draft",
    "source": "claude-2026-12",
-   "reviewNotes": "Draft by Claude, not tested yet. Sets, reps, rest and minutes are Claude's starting values. Unsure: if there is enough time to find a cone in the tunnel, because the ball comes back fast."
+   "reviewNotes": "Draft by Claude, not tested yet. Sets, reps, rest and minutes are Claude's starting values."
   },
   {
    "code": "FT5",
@@ -10743,6 +10749,7 @@
      "setPlan": null,
      "distance": null,
      "score": null,
+     "scoreKind": null,
      "moreBalls": null
     },
     {
@@ -10773,6 +10780,7 @@
      ],
      "distance": null,
      "score": null,
+     "scoreKind": null,
      "moreBalls": null
     },
     {
@@ -10801,6 +10809,7 @@
      ],
      "distance": null,
      "score": null,
+     "scoreKind": null,
      "moreBalls": null
     },
     {
@@ -10828,6 +10837,7 @@
      ],
      "distance": null,
      "score": null,
+     "scoreKind": null,
      "moreBalls": null
     },
     {
@@ -10847,6 +10857,7 @@
      "setPlan": null,
      "distance": null,
      "score": "Longest run left and right without a miss",
+     "scoreKind": "max_in_row",
      "moreBalls": null
     }
    ],
@@ -10883,13 +10894,13 @@
    "situation": "You have looked, you know where the space is, and the touch takes you there.",
    "surface": "turf",
    "foot": "both_separate",
-   "minutes": 32,
+   "minutes": 27,
    "equipment": {
     "balls": 1,
-    "cones": 5,
+    "cones": 2,
     "wall": true
    },
-   "setup": "Stand 4 to 5 m from the low wall. One cone behind you as the forward. Two cones one behind the other on one side, one cone 4 to 5 m to the other side and one cone 5 m along the wall.",
+   "setup": "Stand 4 to 5 m from the low wall. One cone behind you as the forward and one cone 5 m along the wall.",
    "blocks": [
     {
      "group": null,
@@ -10902,6 +10913,7 @@
      "setPlan": null,
      "distance": null,
      "score": null,
+     "scoreKind": null,
      "moreBalls": null
     },
     {
@@ -10928,6 +10940,7 @@
      ],
      "distance": null,
      "score": null,
+     "scoreKind": null,
      "moreBalls": null
     },
     {
@@ -10955,25 +10968,7 @@
      ],
      "distance": null,
      "score": null,
-     "moreBalls": null
-    },
-    {
-     "group": null,
-     "label": "Receive, Pass Across, Move",
-     "minutes": 5,
-     "exerciseCode": "M5",
-     "note": null,
-     "why": "Touch, pass and move, so that your feet never stop.",
-     "dosage": {
-      "sets": 3,
-      "reps": 8,
-      "seconds": null,
-      "restSeconds": 45,
-      "perFoot": null
-     },
-     "setPlan": null,
-     "distance": null,
-     "score": null,
+     "scoreKind": null,
      "moreBalls": null
     },
     {
@@ -11002,6 +10997,7 @@
      ],
      "distance": null,
      "score": "Clean left foot touches that you catch up with within two steps, out of 24",
+     "scoreKind": "clean_of",
      "moreBalls": null
     }
    ],
@@ -11017,7 +11013,7 @@
      {
       "exerciseCode": "V5",
       "sets": 5,
-      "blockIndex": 4
+      "blockIndex": 3
      }
     ]
    },
@@ -11057,6 +11053,7 @@
      "setPlan": null,
      "distance": null,
      "score": null,
+     "scoreKind": null,
      "moreBalls": null
     },
     {
@@ -11084,6 +11081,7 @@
      ],
      "distance": null,
      "score": null,
+     "scoreKind": null,
      "moreBalls": null
     },
     {
@@ -11111,6 +11109,7 @@
      ],
      "distance": null,
      "score": null,
+     "scoreKind": null,
      "moreBalls": null
     },
     {
@@ -11137,6 +11136,7 @@
      ],
      "distance": null,
      "score": null,
+     "scoreKind": null,
      "moreBalls": null
     },
     {
@@ -11165,6 +11165,7 @@
      ],
      "distance": null,
      "score": "Clean touches past the cone, out of 20",
+     "scoreKind": "clean_of",
      "moreBalls": null
     }
    ],
@@ -11220,6 +11221,7 @@
      "setPlan": null,
      "distance": null,
      "score": null,
+     "scoreKind": null,
      "moreBalls": null
     },
     {
@@ -11248,6 +11250,7 @@
      ],
      "distance": null,
      "score": null,
+     "scoreKind": null,
      "moreBalls": null
     },
     {
@@ -11276,6 +11279,7 @@
      ],
      "distance": null,
      "score": null,
+     "scoreKind": null,
      "moreBalls": null
     },
     {
@@ -11303,6 +11307,7 @@
      ],
      "distance": null,
      "score": null,
+     "scoreKind": null,
      "moreBalls": null
     },
     {
@@ -11331,6 +11336,7 @@
      ],
      "distance": null,
      "score": "Clean cycles out of 30, where the ball goes straight",
+     "scoreKind": "clean_of",
      "moreBalls": null
     }
    ],
@@ -11386,6 +11392,7 @@
      "setPlan": null,
      "distance": null,
      "score": null,
+     "scoreKind": null,
      "moreBalls": null
     },
     {
@@ -11413,6 +11420,7 @@
      ],
      "distance": null,
      "score": null,
+     "scoreKind": null,
      "moreBalls": null
     },
     {
@@ -11439,6 +11447,7 @@
      ],
      "distance": null,
      "score": null,
+     "scoreKind": null,
      "moreBalls": null
     },
     {
@@ -11467,6 +11476,7 @@
      ],
      "distance": null,
      "score": "Longest left foot run without a miss",
+     "scoreKind": "max_in_row",
      "moreBalls": null
     }
    ],
@@ -11494,7 +11504,7 @@
     "cones": 4,
     "wall": true
    },
-   "setup": "One narrow gate 5 to 7 m away along the tunnel. Stand with the wall on your right. Two more cones by the wall, about 1 and 1.5 m from it, for the outside touch.",
+   "setup": "Two cones one step apart, about 2 m from one wall, for the first drill. Two more cones by the wall, about 1 and 1.5 m from it, for the outside touch.",
    "blocks": [
     {
      "group": null,
@@ -11507,22 +11517,23 @@
      "setPlan": null,
      "distance": null,
      "score": null,
+     "scoreKind": null,
      "moreBalls": null
     },
     {
      "group": null,
-     "label": "Left Touch, Straight Pass Through",
+     "label": "Back Foot Touch",
      "minutes": 12,
-     "exerciseCode": "M7",
-     "note": null,
-     "why": "Touch and pass with the left in one flow. The best left foot drill you have, so it gets the most time.",
+     "exerciseCode": "M6",
+     "note": "Receive with the left every time, roll the ball back and start again.",
+     "why": "The left foot takes the ball on the way you want to go. The base of everything you receive, so it gets the most time.",
      "dosage": {
-      "sets": 6,
-      "reps": 8,
+      "sets": 8,
+      "reps": 16,
       "seconds": null,
       "restSeconds": 30,
       "perFoot": {
-       "left": 48,
+       "left": 128,
        "right": 0
       }
      },
@@ -11532,10 +11543,13 @@
       "left",
       "left",
       "left",
+      "left",
+      "left",
       "left"
      ],
-     "distance": "Gate 5 to 7 m away. On the pitch: 10 to 12 m.",
+     "distance": null,
      "score": null,
+     "scoreKind": null,
      "moreBalls": null
     },
     {
@@ -11563,6 +11577,7 @@
      ],
      "distance": null,
      "score": null,
+     "scoreKind": null,
      "moreBalls": null
     },
     {
@@ -11589,6 +11604,7 @@
      ],
      "distance": null,
      "score": null,
+     "scoreKind": null,
      "moreBalls": null
     },
     {
@@ -11613,6 +11629,7 @@
      ],
      "distance": null,
      "score": "Longest left foot run in the air",
+     "scoreKind": "max_in_row",
      "moreBalls": null
     }
    ],
@@ -11621,8 +11638,8 @@
     "warmUpMinutes": 4,
     "blocks": [
      {
-      "exerciseCode": "M7",
-      "sets": 6,
+      "exerciseCode": "M6",
+      "sets": 8,
       "blockIndex": 1
      },
      {
@@ -11668,6 +11685,7 @@
      "setPlan": null,
      "distance": null,
      "score": null,
+     "scoreKind": null,
      "moreBalls": null
     },
     {
@@ -11695,6 +11713,7 @@
      ],
      "distance": "Gate 10 m away.",
      "score": null,
+     "scoreKind": null,
      "moreBalls": null
     },
     {
@@ -11721,6 +11740,7 @@
      ],
      "distance": "Gate 10 m away.",
      "score": null,
+     "scoreKind": null,
      "moreBalls": null
     },
     {
@@ -11749,6 +11769,7 @@
      ],
      "distance": null,
      "score": null,
+     "scoreKind": null,
      "moreBalls": null
     },
     {
@@ -11774,6 +11795,7 @@
      ],
      "distance": "Start 16 m from the goal. Move back only when you hit it often.",
      "score": "Left foot hits on the crossbar, out of 10",
+     "scoreKind": "hits_of",
      "moreBalls": null
     }
    ],
@@ -11829,6 +11851,7 @@
      "setPlan": null,
      "distance": null,
      "score": null,
+     "scoreKind": null,
      "moreBalls": null
     },
     {
@@ -11855,6 +11878,7 @@
      ],
      "distance": null,
      "score": null,
+     "scoreKind": null,
      "moreBalls": null
     },
     {
@@ -11883,6 +11907,7 @@
      ],
      "distance": "Gate 10 m away.",
      "score": null,
+     "scoreKind": null,
      "moreBalls": null
     },
     {
@@ -11902,6 +11927,7 @@
      "setPlan": null,
      "distance": null,
      "score": null,
+     "scoreKind": null,
      "moreBalls": null
     },
     {
@@ -11928,6 +11954,7 @@
      ],
      "distance": "Gate 10 m away.",
      "score": "Clean passes through the gate, out of 18",
+     "scoreKind": "hits_of",
      "moreBalls": null
     }
    ],
@@ -11983,6 +12010,7 @@
      "setPlan": null,
      "distance": null,
      "score": null,
+     "scoreKind": null,
      "moreBalls": null
     },
     {
@@ -12008,6 +12036,7 @@
      ],
      "distance": null,
      "score": null,
+     "scoreKind": null,
      "moreBalls": null
     },
     {
@@ -12036,6 +12065,7 @@
      ],
      "distance": "Gate 10 m away. Move it to 12 m when you hit 8 of 10.",
      "score": null,
+     "scoreKind": null,
      "moreBalls": null
     },
     {
@@ -12062,6 +12092,7 @@
      ],
      "distance": null,
      "score": null,
+     "scoreKind": null,
      "moreBalls": null
     },
     {
@@ -12087,6 +12118,7 @@
      ],
      "distance": null,
      "score": null,
+     "scoreKind": null,
      "moreBalls": null
     },
     {
@@ -12114,6 +12146,7 @@
      ],
      "distance": null,
      "score": "One point for every clean pass, out of 16. At least half of them must go forward, and never the same gate twice in a row",
+     "scoreKind": "hits_of",
      "moreBalls": null
     }
    ],
@@ -12169,6 +12202,7 @@
      "setPlan": null,
      "distance": null,
      "score": null,
+     "scoreKind": null,
      "moreBalls": null
     },
     {
@@ -12188,6 +12222,7 @@
      "setPlan": null,
      "distance": null,
      "score": null,
+     "scoreKind": null,
      "moreBalls": null
     },
     {
@@ -12214,6 +12249,7 @@
      ],
      "distance": null,
      "score": null,
+     "scoreKind": null,
      "moreBalls": null
     },
     {
@@ -12240,6 +12276,7 @@
      ],
      "distance": null,
      "score": null,
+     "scoreKind": null,
      "moreBalls": null
     },
     {
@@ -12268,6 +12305,7 @@
      ],
      "distance": null,
      "score": "One point for every clean pass after a fake, out of 25. At least half of them forward",
+     "scoreKind": "hits_of",
      "moreBalls": null
     }
    ],
@@ -12323,6 +12361,7 @@
      "setPlan": null,
      "distance": null,
      "score": null,
+     "scoreKind": null,
      "moreBalls": null
     },
     {
@@ -12349,6 +12388,7 @@
      ],
      "distance": null,
      "score": null,
+     "scoreKind": null,
      "moreBalls": null
     },
     {
@@ -12376,6 +12416,7 @@
      ],
      "distance": null,
      "score": null,
+     "scoreKind": null,
      "moreBalls": null
     },
     {
@@ -12395,6 +12436,7 @@
      "setPlan": null,
      "distance": null,
      "score": null,
+     "scoreKind": null,
      "moreBalls": null
     },
     {
@@ -12423,6 +12465,7 @@
      ],
      "distance": null,
      "score": "One point for every clean pass, out of 20. At least half of them forward, and never the same gate twice in a row",
+     "scoreKind": "hits_of",
      "moreBalls": null
     }
    ],
@@ -12478,6 +12521,7 @@
      "setPlan": null,
      "distance": null,
      "score": null,
+     "scoreKind": null,
      "moreBalls": null
     },
     {
@@ -12506,6 +12550,7 @@
      ],
      "distance": null,
      "score": null,
+     "scoreKind": null,
      "moreBalls": null
     },
     {
@@ -12529,6 +12574,7 @@
      ],
      "distance": null,
      "score": null,
+     "scoreKind": null,
      "moreBalls": null
     },
     {
@@ -12553,6 +12599,7 @@
      ],
      "distance": null,
      "score": "Longest run in the air with the left foot",
+     "scoreKind": "max_in_row",
      "moreBalls": null
     }
    ],
@@ -12601,6 +12648,7 @@
      "setPlan": null,
      "distance": null,
      "score": null,
+     "scoreKind": null,
      "moreBalls": null
     },
     {
@@ -12627,6 +12675,7 @@
      ],
      "distance": null,
      "score": null,
+     "scoreKind": null,
      "moreBalls": null
     },
     {
@@ -12654,6 +12703,7 @@
      ],
      "distance": "Left foot 15 to 18 m, right foot 25 m.",
      "score": null,
+     "scoreKind": null,
      "moreBalls": "With 3 to 5 balls: same sets, 20 s between the strikes."
     },
     {
@@ -12680,6 +12730,7 @@
      ],
      "distance": "Left foot 15 to 18 m, right foot 23 m.",
      "score": null,
+     "scoreKind": null,
      "moreBalls": null
     },
     {
@@ -12705,6 +12756,7 @@
      ],
      "distance": "Left foot 14 to 16 m, right foot 18 to 20 m.",
      "score": "Clean strikes on goal, out of 10",
+     "scoreKind": "hits_of",
      "moreBalls": null
     }
    ],
@@ -12760,6 +12812,7 @@
      "setPlan": null,
      "distance": null,
      "score": null,
+     "scoreKind": null,
      "moreBalls": null
     },
     {
@@ -12787,6 +12840,7 @@
      ],
      "distance": "Left foot 15 to 20 m, right foot 25 to 28 m.",
      "score": null,
+     "scoreKind": null,
      "moreBalls": "With 3 to 5 balls: same sets, 20 s between the strikes."
     },
     {
@@ -12812,6 +12866,7 @@
      ],
      "distance": "Left foot 15 to 20 m.",
      "score": null,
+     "scoreKind": null,
      "moreBalls": null
     },
     {
@@ -12837,6 +12892,7 @@
      ],
      "distance": "Where the left foot just reaches the crossbar, about 16 m. Closer is fine.",
      "score": null,
+     "scoreKind": null,
      "moreBalls": null
     },
     {
@@ -12863,6 +12919,7 @@
      ],
      "distance": "Left foot starts at 15 to 20 m, right foot at 30 m. Move back 2 m when you hit 4 of 5.",
      "score": "Hits without a bounce, left and right, and the distance",
+     "scoreKind": "hits_of",
      "moreBalls": null
     }
    ],
@@ -12918,6 +12975,7 @@
      "setPlan": null,
      "distance": null,
      "score": null,
+     "scoreKind": null,
      "moreBalls": null
     },
     {
@@ -12944,6 +13002,7 @@
      ],
      "distance": null,
      "score": null,
+     "scoreKind": null,
      "moreBalls": null
     },
     {
@@ -12970,6 +13029,7 @@
      ],
      "distance": "Left foot 15 to 20 m, right foot 25 to 28 m.",
      "score": null,
+     "scoreKind": null,
      "moreBalls": "With 3 to 5 balls: 4 sets of 5 (left, right, left, right), about the same time in total. Hit all balls, fetch them and rest for 30 seconds."
     },
     {
@@ -12989,6 +13049,7 @@
      "setPlan": null,
      "distance": null,
      "score": null,
+     "scoreKind": null,
      "moreBalls": null
     },
     {
@@ -13015,6 +13076,7 @@
      ],
      "distance": null,
      "score": "Clean receptions and passes, out of 15",
+     "scoreKind": "clean_of",
      "moreBalls": null
     }
    ],
@@ -13070,6 +13132,7 @@
      "setPlan": null,
      "distance": null,
      "score": null,
+     "scoreKind": null,
      "moreBalls": null
     },
     {
@@ -13095,6 +13158,7 @@
      ],
      "distance": "Left foot 18 to 20 m, right foot 25 to 28 m. Start closer to the line with the left.",
      "score": null,
+     "scoreKind": null,
      "moreBalls": null
     },
     {
@@ -13120,6 +13184,7 @@
      ],
      "distance": "Same as the drill before.",
      "score": null,
+     "scoreKind": null,
      "moreBalls": null
     },
     {
@@ -13145,6 +13210,7 @@
      ],
      "distance": "Left foot 15 to 18 m, right foot 20 to 25 m.",
      "score": null,
+     "scoreKind": null,
      "moreBalls": null
     },
     {
@@ -13172,6 +13238,7 @@
      ],
      "distance": "Left foot 18 to 20 m, right foot 30 to 32 m.",
      "score": "Balls that land in the box, left and right, out of 12",
+     "scoreKind": "hits_of",
      "moreBalls": "With 3 to 5 balls: 4 sets of 5, 30 s between the sets."
     }
    ],
@@ -13227,6 +13294,7 @@
      "setPlan": null,
      "distance": null,
      "score": null,
+     "scoreKind": null,
      "moreBalls": null
     },
     {
@@ -13246,6 +13314,7 @@
      "setPlan": null,
      "distance": null,
      "score": null,
+     "scoreKind": null,
      "moreBalls": null
     },
     {
@@ -13265,6 +13334,7 @@
      "setPlan": null,
      "distance": null,
      "score": null,
+     "scoreKind": null,
      "moreBalls": null
     },
     {
@@ -13284,6 +13354,7 @@
      "setPlan": null,
      "distance": null,
      "score": null,
+     "scoreKind": null,
      "moreBalls": null
     },
     {
@@ -13303,6 +13374,7 @@
      "setPlan": null,
      "distance": null,
      "score": "Reps out of 30 where the ball never got past you",
+     "scoreKind": "clean_of",
      "moreBalls": null
     }
    ],
@@ -13358,6 +13430,7 @@
      "setPlan": null,
      "distance": null,
      "score": null,
+     "scoreKind": null,
      "moreBalls": null
     },
     {
@@ -13377,6 +13450,7 @@
      "setPlan": null,
      "distance": null,
      "score": null,
+     "scoreKind": null,
      "moreBalls": null
     },
     {
@@ -13405,6 +13479,7 @@
      ],
      "distance": null,
      "score": null,
+     "scoreKind": null,
      "moreBalls": null
     },
     {
@@ -13424,6 +13499,7 @@
      "setPlan": null,
      "distance": null,
      "score": null,
+     "scoreKind": null,
      "moreBalls": null
     },
     {
@@ -13443,6 +13519,7 @@
      "setPlan": null,
      "distance": null,
      "score": "Clean passes through the gate at full speed, out of 15",
+     "scoreKind": "hits_of",
      "moreBalls": null
     }
    ],
@@ -13498,6 +13575,7 @@
      "setPlan": null,
      "distance": null,
      "score": null,
+     "scoreKind": null,
      "moreBalls": null
     },
     {
@@ -13517,6 +13595,7 @@
      "setPlan": null,
      "distance": null,
      "score": null,
+     "scoreKind": null,
      "moreBalls": null
     },
     {
@@ -13544,6 +13623,7 @@
      ],
      "distance": null,
      "score": null,
+     "scoreKind": null,
      "moreBalls": null
     },
     {
@@ -13570,6 +13650,7 @@
      ],
      "distance": null,
      "score": null,
+     "scoreKind": null,
      "moreBalls": null
     },
     {
@@ -13589,6 +13670,7 @@
      "setPlan": null,
      "distance": null,
      "score": "Clean passes through the gate at full speed, out of 18",
+     "scoreKind": "hits_of",
      "moreBalls": null
     }
    ],
@@ -13644,6 +13726,7 @@
      "setPlan": null,
      "distance": null,
      "score": null,
+     "scoreKind": null,
      "moreBalls": null
     },
     {
@@ -13663,6 +13746,7 @@
      "setPlan": null,
      "distance": null,
      "score": null,
+     "scoreKind": null,
      "moreBalls": null
     },
     {
@@ -13682,6 +13766,7 @@
      "setPlan": null,
      "distance": null,
      "score": null,
+     "scoreKind": null,
      "moreBalls": null
     },
     {
@@ -13708,6 +13793,7 @@
      ],
      "distance": null,
      "score": null,
+     "scoreKind": null,
      "moreBalls": null
     },
     {
@@ -13727,6 +13813,7 @@
      "setPlan": null,
      "distance": null,
      "score": "Rounds in 20 seconds without touching a cone",
+     "scoreKind": "count",
      "moreBalls": null
     }
    ],
@@ -13767,6 +13854,7 @@
      "setPlan": null,
      "distance": null,
      "score": null,
+     "scoreKind": null,
      "moreBalls": null
     },
     {
@@ -13786,6 +13874,7 @@
      "setPlan": null,
      "distance": null,
      "score": null,
+     "scoreKind": null,
      "moreBalls": null
     },
     {
@@ -13805,6 +13894,7 @@
      "setPlan": null,
      "distance": null,
      "score": "Distance to the first bounce, in steps",
+     "scoreKind": "steps",
      "moreBalls": null
     },
     {
@@ -13824,6 +13914,7 @@
      "setPlan": null,
      "distance": null,
      "score": null,
+     "scoreKind": null,
      "moreBalls": null
     },
     {
@@ -13851,6 +13942,7 @@
      ],
      "distance": null,
      "score": "Clean passes through the gates, out of 20",
+     "scoreKind": "hits_of",
      "moreBalls": null
     }
    ],
@@ -13906,6 +13998,7 @@
      "setPlan": null,
      "distance": null,
      "score": null,
+     "scoreKind": null,
      "moreBalls": null
     },
     {
@@ -13925,6 +14018,7 @@
      "setPlan": null,
      "distance": null,
      "score": null,
+     "scoreKind": null,
      "moreBalls": null
     },
     {
@@ -13944,6 +14038,7 @@
      "setPlan": null,
      "distance": null,
      "score": "Longest clearance in steps",
+     "scoreKind": "steps",
      "moreBalls": null
     },
     {
@@ -13963,6 +14058,7 @@
      "setPlan": null,
      "distance": null,
      "score": null,
+     "scoreKind": null,
      "moreBalls": null
     },
     {
@@ -13989,6 +14085,7 @@
      ],
      "distance": "12 to 14 m from the goal.",
      "score": null,
+     "scoreKind": null,
      "moreBalls": null
     },
     {
@@ -14018,6 +14115,7 @@
      ],
      "distance": null,
      "score": "Clean one touch controls, out of 30",
+     "scoreKind": "clean_of",
      "moreBalls": null
     }
    ],
@@ -14073,6 +14171,7 @@
      "setPlan": null,
      "distance": null,
      "score": null,
+     "scoreKind": null,
      "moreBalls": null
     },
     {
@@ -14092,6 +14191,7 @@
      "setPlan": null,
      "distance": null,
      "score": null,
+     "scoreKind": null,
      "moreBalls": null
     },
     {
@@ -14111,6 +14211,7 @@
      "setPlan": null,
      "distance": null,
      "score": null,
+     "scoreKind": null,
      "moreBalls": null
     },
     {
@@ -14138,6 +14239,7 @@
      ],
      "distance": null,
      "score": null,
+     "scoreKind": null,
      "moreBalls": null
     },
     {
@@ -14166,6 +14268,7 @@
      ],
      "distance": null,
      "score": "Longest clean clearance in steps, left and right",
+     "scoreKind": "steps",
      "moreBalls": null
     }
    ],
@@ -14226,6 +14329,7 @@
      "setPlan": null,
      "distance": null,
      "score": null,
+     "scoreKind": null,
      "moreBalls": null
     },
     {
@@ -14251,6 +14355,7 @@
      ],
      "distance": null,
      "score": null,
+     "scoreKind": null,
      "moreBalls": null
     },
     {
@@ -14276,6 +14381,7 @@
      ],
      "distance": null,
      "score": null,
+     "scoreKind": null,
      "moreBalls": null
     },
     {
@@ -14302,6 +14408,7 @@
      ],
      "distance": "Left foot 14 to 16 m, right foot 18 to 20 m.",
      "score": "Shots on target, out of 12",
+     "scoreKind": "hits_of",
      "moreBalls": null
     }
    ],
@@ -14342,6 +14449,7 @@
      "setPlan": null,
      "distance": null,
      "score": null,
+     "scoreKind": null,
      "moreBalls": null
     },
     {
@@ -14361,6 +14469,7 @@
      "setPlan": null,
      "distance": null,
      "score": null,
+     "scoreKind": null,
      "moreBalls": null
     },
     {
@@ -14389,6 +14498,7 @@
      ],
      "distance": "Left foot 15 to 17 m, right foot 18 to 22 m.",
      "score": null,
+     "scoreKind": null,
      "moreBalls": null
     },
     {
@@ -14414,6 +14524,7 @@
      ],
      "distance": null,
      "score": null,
+     "scoreKind": null,
      "moreBalls": null
     },
     {
@@ -14439,6 +14550,7 @@
      ],
      "distance": "12 to 14 m from the goal.",
      "score": "Half volleys on target, out of 10",
+     "scoreKind": "hits_of",
      "moreBalls": null
     }
    ],
@@ -14494,6 +14606,7 @@
      "setPlan": null,
      "distance": null,
      "score": null,
+     "scoreKind": null,
      "moreBalls": null
     },
     {
@@ -14523,6 +14636,7 @@
      ],
      "distance": null,
      "score": null,
+     "scoreKind": null,
      "moreBalls": null
     },
     {
@@ -14546,6 +14660,7 @@
      ],
      "distance": null,
      "score": null,
+     "scoreKind": null,
      "moreBalls": null
     },
     {
@@ -14565,6 +14680,7 @@
      "setPlan": null,
      "distance": null,
      "score": null,
+     "scoreKind": null,
      "moreBalls": null
     },
     {
@@ -14589,6 +14705,7 @@
      ],
      "distance": null,
      "score": null,
+     "scoreKind": null,
      "moreBalls": null
     },
     {
@@ -14608,6 +14725,7 @@
      "setPlan": null,
      "distance": null,
      "score": "Longest run left and right without the ball touching the ground",
+     "scoreKind": "max_in_row",
      "moreBalls": null
     }
    ],
@@ -14663,6 +14781,7 @@
      "setPlan": null,
      "distance": null,
      "score": null,
+     "scoreKind": null,
      "moreBalls": null
     },
     {
@@ -14691,6 +14810,7 @@
      ],
      "distance": null,
      "score": null,
+     "scoreKind": null,
      "moreBalls": null
     },
     {
@@ -14718,6 +14838,7 @@
      ],
      "distance": null,
      "score": null,
+     "scoreKind": null,
      "moreBalls": null
     },
     {
@@ -14737,6 +14858,7 @@
      "setPlan": null,
      "distance": null,
      "score": null,
+     "scoreKind": null,
      "moreBalls": null
     },
     {
@@ -14762,6 +14884,7 @@
      ],
      "distance": null,
      "score": "Longest distance without dropping the ball, in metres",
+     "scoreKind": "metres",
      "moreBalls": null
     }
    ],
@@ -14817,6 +14940,7 @@
      "setPlan": null,
      "distance": null,
      "score": null,
+     "scoreKind": null,
      "moreBalls": null
     },
     {
@@ -14843,6 +14967,7 @@
      ],
      "distance": null,
      "score": null,
+     "scoreKind": null,
      "moreBalls": null
     },
     {
@@ -14862,6 +14987,7 @@
      "setPlan": null,
      "distance": null,
      "score": null,
+     "scoreKind": null,
      "moreBalls": null
     },
     {
@@ -14888,6 +15014,7 @@
      ],
      "distance": null,
      "score": null,
+     "scoreKind": null,
      "moreBalls": null
     },
     {
@@ -14915,6 +15042,7 @@
      ],
      "distance": "Left foot 18 to 20 m, right foot 30 to 32 m.",
      "score": "Balls that land in the box, left and right, out of 12",
+     "scoreKind": "hits_of",
      "moreBalls": "With 3 to 5 balls: 4 sets of 5, 30 s between the sets."
     }
    ],
@@ -14970,6 +15098,7 @@
      "setPlan": null,
      "distance": null,
      "score": null,
+     "scoreKind": null,
      "moreBalls": null
     },
     {
@@ -14998,6 +15127,7 @@
      ],
      "distance": "Gate 10 m away.",
      "score": null,
+     "scoreKind": null,
      "moreBalls": null
     },
     {
@@ -15024,6 +15154,7 @@
      ],
      "distance": null,
      "score": null,
+     "scoreKind": null,
      "moreBalls": null
     },
     {
@@ -15050,6 +15181,7 @@
      ],
      "distance": null,
      "score": null,
+     "scoreKind": null,
      "moreBalls": null
     },
     {
@@ -15075,6 +15207,7 @@
      ],
      "distance": "Left foot 15 to 20 m, straight in front of the goal.",
      "score": "Left foot hits in the net without a bounce, out of 8, and the distance",
+     "scoreKind": "hits_of",
      "moreBalls": null
     }
    ],
@@ -15130,6 +15263,7 @@
      "setPlan": null,
      "distance": null,
      "score": null,
+     "scoreKind": null,
      "moreBalls": null
     },
     {
@@ -15152,6 +15286,7 @@
      ],
      "distance": "2.5 m",
      "score": "Clean passes in 30 seconds, left and right",
+     "scoreKind": "count",
      "moreBalls": null
     },
     {
@@ -15178,6 +15313,7 @@
      ],
      "distance": "2.5 m",
      "score": "Longest left foot run without a miss, 40 at most",
+     "scoreKind": "max_in_row",
      "moreBalls": null
     },
     {
@@ -15203,6 +15339,7 @@
      ],
      "distance": "Gate 1.5 m wide, 12 m away.",
      "score": "Clean out of 10 with the left",
+     "scoreKind": "clean_of",
      "moreBalls": null
     },
     {
@@ -15228,6 +15365,7 @@
      ],
      "distance": null,
      "score": "Clean out of 5 with each foot",
+     "scoreKind": "clean_of",
      "moreBalls": null
     },
     {
@@ -15254,6 +15392,7 @@
      ],
      "distance": "7 cones, 1 m between them, there and back.",
      "score": "Best time in seconds. Add 1 second for every cone you touch",
+     "scoreKind": "time",
      "moreBalls": null
     },
     {
@@ -15273,6 +15412,7 @@
      "setPlan": null,
      "distance": null,
      "score": "Longest clearance in steps to the first bounce",
+     "scoreKind": "steps",
      "moreBalls": null
     },
     {
@@ -15298,6 +15438,7 @@
      ],
      "distance": "Left foot 18 m, right foot 30 m. Never change these.",
      "score": "Hits without a bounce, out of 5 with each foot",
+     "scoreKind": "hits_of",
      "moreBalls": null
     }
    ],
@@ -15597,7 +15738,7 @@
       "FT5",
       "PR1"
      ],
-     "mustMinutes": 63,
+     "mustMinutes": 58,
      "headersMust": 0,
      "headersAll": 0
     }
@@ -15870,7 +16011,7 @@
      "bonus": [
       "FT5"
      ],
-     "mustMinutes": 63,
+     "mustMinutes": 58,
      "headersMust": 0,
      "headersAll": 0
     },
