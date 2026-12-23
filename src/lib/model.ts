@@ -154,6 +154,16 @@ export interface SetResult {
   skipped: boolean
 }
 
+export interface TodayAnswers {
+  body: 'fresh' | 'okay' | 'tired' | 'pain'
+  matchTomorrow: boolean
+  heavyYesterday: boolean
+  /** The artificial grass can be used today. */
+  pitchOpen: boolean
+  /** 15 is 15 to 20 minutes, 40 is 40 or more. */
+  minutes: 15 | 25 | 40
+}
+
 export interface SessionLog {
   /** Null for a free session. */
   sessionCode: string | null
@@ -173,14 +183,17 @@ export interface SessionLog {
   note: string | null
   pains: string | null
   /** The answers on the Today tab that day. */
-  today: { body: string; matchTomorrow: boolean; heavyYesterday: boolean; pitchCleared: boolean; minutes: number } | null
+  today: TodayAnswers | null
   verdict: { choice: 'keep' | 'change' | 'hide'; why: string | null } | null
   savedOffline: boolean
 }
 
+/** Match, training and gym. They never give XP, but they decide what the app suggests. */
 export interface ActivityLog {
   type: 'match' | 'team_training' | 'gym' | 'other'
+  /** The day, like 2026-12-23. Can be in the future. */
   date: string
+  /** Null until it has been played. */
   minutes: number | null
   heavy: boolean
   position: string | null
@@ -199,7 +212,15 @@ export interface ActivityLog {
   note: string | null
 }
 
+export type Period = 'christmas' | 'preseason' | 'season'
+
 export interface Settings {
+  /** Which period applies from which Monday, oldest first. It decides the goal of the week. */
+  periods?: { from: string; period: Period }[]
+  /** The Mondays of weeks that do not break the streak. */
+  frozenWeeks?: string[]
+  /** One at a time. How far it has come is counted from the logs. */
+  activePlan?: { code: string; startedAt: string } | null
   lastExportAt?: string
 }
 

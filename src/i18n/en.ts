@@ -3,8 +3,105 @@ export const en = {
   appName: 'Rafidain Training',
   tabs: { today: 'Today', library: 'Library', progress: 'Progress', more: 'More' },
   empty: {
-    today: 'Your next session will show up here.',
     progress: 'Your sessions will show up here. Levels and trends come later.'
+  },
+  today: {
+    intro: 'Answer five questions, and the app suggests what to do.',
+    ask: {
+      body: 'How is your body?',
+      matchTomorrow: 'Match or hard team training tomorrow?',
+      heavyYesterday: 'Heavy yesterday? Match, hard team training, pitch session or legs',
+      pitchOpen: 'Can you use the pitch today? Cleared, with grip',
+      minutes: 'How much time do you have?'
+    },
+    fromLog: '(from your log)',
+    body: { fresh: 'Fresh', okay: 'Okay', tired: 'Tired or slept badly', pain: 'Pain or a niggle' },
+    yes: 'Yes',
+    no: 'No',
+    onlyTunnel: 'No, only the tunnel',
+    minutes: { 15: '15 to 20 min', 25: '25 min', 40: '40 min or more' },
+    choice: { pitch: 'Pitch session', tunnel: 'Tunnel session', mini: 'Mini session', rest: 'Rest' },
+    short: { pitch: 'Pitch', tunnel: 'Tunnel', mini: 'Mini', rest: 'Rest' },
+    reason: {
+      matchTomorrow: 'match or hard team training tomorrow',
+      heavyYesterday: 'heavy yesterday',
+      pitchYesterday: 'you logged a pitch session yesterday',
+      noPitch: 'no pitch today',
+      noTime: 'too little time for a pitch session',
+      tired: 'tired'
+    },
+    why: {
+      pitch: (_: string) => 'No match tomorrow, nothing heavy yesterday and time for a full session. It is a good day for the heavy work.',
+      mini: (reasons: string) => `No pitch session today: ${reasons}. Tired or short of time: a short session with focus on quality is enough.`,
+      tunnel: (reasons: string) => `No pitch session today: ${reasons}. A light tunnel session still fits.`,
+      rest: (_: string) => 'Pain or a niggle: no load today.'
+    },
+    warning: {
+      againstPitch: (reasons: string) =>
+        `I advise against a pitch session today: ${reasons}. Your choice, but then hit fewer long balls and do no headers.`,
+      pain: (_: string) => 'You answered that it hurts. I advise against a ball session today.'
+    },
+    pick: 'Or pick yourself:',
+    fromPlan: (plan: string) => `From ${plan}`,
+    nothing: 'There is no session of this kind to suggest. You may have hidden them all.',
+    benchmark: 'Time for the Benchmark?',
+    benchmarkNever: 'You have not done it yet. It gives you your first numbers.',
+    benchmarkWeeks: (weeks: number) => `It has been ${weeks} weeks.`,
+    change: 'Change your answers',
+    done: (name: string) => `Done today: ${name}`
+  },
+  week: {
+    title: 'This week',
+    count: (done: number, goal: number) => `${done} of ${goal} sessions`,
+    reached: 'Goal reached',
+    streak: (weeks: number) => (weeks === 0 ? 'No streak yet' : weeks === 1 ? '1 week in a row' : `${weeks} weeks in a row`),
+    frozen: 'Frozen week'
+  },
+  weekSettings: {
+    title: 'Goal of the week',
+    period: 'Period',
+    periods: { christmas: 'Christmas and New Year', preseason: 'Preseason', season: 'Season' },
+    option: (period: string, goal: number) => `${period}, ${goal} sessions`,
+    freeze: 'Frozen week',
+    freezeHint: 'For injury, illness or travel. The week does not break your streak. One in a month.',
+    freezeWeek: ['Freeze this week', 'Freeze last week'],
+    unfreeze: ['Undo the freeze of this week', 'Undo the freeze of last week']
+  },
+  activity: {
+    add: 'Log match, training or gym',
+    what: 'What was it?',
+    type: { match: 'Match', team_training: 'Team training', gym: 'Gym', other: 'Other' },
+    date: 'Date',
+    wasHeavy: 'Was it heavy for the legs?',
+    willBeHeavy: 'Will it be hard?',
+    later: 'It is saved as planned. Fill in how it went afterwards.',
+    minutes: 'Minutes',
+    minutesPlayed: 'Minutes played',
+    optional: 'Everything below is optional.',
+    position: 'Position',
+    ratings: 'How did you do?',
+    ratingsHint: '1 is bad, 5 is very good.',
+    rating: {
+      aerial: 'In the air',
+      ground_duels: 'Duels on the ground and one against one',
+      positioning: 'Positioning',
+      build_up: 'Build-up',
+      scanning: 'Scanning',
+      communication: 'Communication'
+    },
+    headersWon: 'Headers won',
+    headersLost: 'Headers lost',
+    mistakes: 'Mistakes that led to a chance or a goal',
+    best: 'Best today',
+    improve: 'To improve',
+    coach: 'What the coach said',
+    save: 'Save',
+    fill: 'Fill in how it went',
+    needType: 'Pick what it was.',
+    needHeavy: 'Answer if it was heavy.',
+    needMinutes: 'Fill in the minutes.',
+    removed: 'This is taken out of the history.',
+    planned: 'Planned'
   },
   library: {
     tabs: { exercise: 'Exercises', session: 'Sessions', plan: 'Plans' },
@@ -135,6 +232,18 @@ export const en = {
     hiddenList: (n: number) => `Hidden sessions (${n})`
   },
   plan: {
+    start: 'Start this plan',
+    startInstead: (name: string) => `Start this plan. ${name} stops then.`,
+    stop: 'Stop this plan',
+    stopHint: 'Your logs stay. If you start it again it begins from week 1.',
+    active: 'This is your plan now.',
+    finished: 'You have done the whole plan.',
+    position: (week: number, of: number) => `Week ${week} of ${of}`,
+    mustDone: (done: number, of: number) => `${done} of ${of} must sessions done`,
+    next: 'Next in the plan',
+    weekDone: 'Everything this week is done. The next week opens on Monday.',
+    now: 'now',
+    done: 'Done',
     goal: 'Goal',
     measurable: 'How you know',
     test: 'Test',
@@ -221,7 +330,7 @@ export const en = {
     no: 'No, keep it'
   },
   log: {
-    list: 'Your sessions',
+    list: 'History',
     notFound: 'This session is not on this device yet.',
     free: (name: string) => `${name}, on its own`,
     short: 'Short version',

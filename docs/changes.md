@@ -59,6 +59,8 @@ Gå uppifrån och ner. Första regeln som stämmer vinner.
 - Det finns inget tak för antal pass per vecka, varken totalt eller per passtyp. Visa ingen passbudget och varna aldrig för att passen är många.
 - Perioden (jul och nyår, försäsong, säsong) styr bara veckomålet: 4, 3 och 2 solopass. Användaren byter period själv i inställningarna, inga datum.
 - Minipass räknas mot veckomålet, var de än körs.
+- En övning som körs ensam räknas inte som ett pass. Det gör inte heller ett pass där alla set hoppades över.
+- Byts perioden gäller den nya från och med den veckan. Tidigare veckor behåller sitt mål, så att streaken inte ändras.
 
 ### 4. Vilket pass av rätt typ
 - Är en plan aktiv: nästa pass i planen som har rätt typ och inte är gjort.
@@ -92,6 +94,8 @@ Användaren kan alltid välja passtyp själv. Appen varnar men stoppar aldrig.
 - Varje vecka har `must` (2 pass) och `bonus` (1 till 2 pass) utan veckodagar.
 - `test` görs före första passet och efter sista.
 - En plan i taget är aktiv.
+- **En ny planvecka börjar på en måndag,** men inte innan båda `must` är gjorda. Hinner han inte blir veckan kvar i stället för att hoppas över.
+- Hur långt han har kommit räknas ur loggarna från att planen startades. Är ett pass dolt räknas det mest liknande passet i stället.
 
 ## Learn
 Learn är namnet på videoavdelningen i specen. Den är för hela videor, inte korta klipp, och har ingen gräns för längd.

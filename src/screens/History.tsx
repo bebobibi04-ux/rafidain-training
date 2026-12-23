@@ -2,10 +2,12 @@ import { useMemo } from 'react'
 import { BackButton } from '../components/BackButton'
 import { t } from '../i18n'
 import type { Content } from '../lib/content'
+import { dayOf } from '../lib/dates'
 import { saveRow } from '../lib/db'
 import { describeDate, describeResult, describeScore } from '../lib/describe'
 import type { SessionLog } from '../lib/model'
-import { compare, type Log } from '../lib/results'
+import { compare, type Activity, type Log } from '../lib/results'
+import { activityName } from './ActivityPage'
 import { Fact } from './ExercisePage'
 
 const exerciseName = (code: string, content: Content) => content.exercise.get(code)?.name ?? code
@@ -15,36 +17,63 @@ export function logName(log: Log, content: Content): string {
   return t.log.free(log.sets[0] ? exerciseName(log.sets[0].exerciseCode, content) : '')
 }
 
-export function LogList({ logs, content }: { logs: Log[]; content: Content }) {
-  const removed = logs.filter((l) => l.removed)
+interface Entry {
+  id: string
+  at: string
+  removed: boolean
+  to: string
+  code: string
+  name: string
+  facts: (string | number | false | null)[]
+}
+
+export function LogList({ logs, activities, content }: { logs: Log[]; activities: Activity[]; content: Content }) {
+  const today = dayOf(Date.now())
+  const entries: Entry[] = [
+    ...logs.map((l) => ({
+      id: l.id,
+      at: `${dayOf(l.startedAt)} ${l.startedAt}`,
+      removed: l.removed,
+      to: `log/${l.id}`,
+      code: l.sessionCode ?? l.sets[0]?.exerciseCode ?? '',
+      name: logName(l, content),
+      facts: [describeDate(l.startedAt), t.minutes(l.confirmedMinutes), t.place[l.surface], l.rpe && `RPE ${l.rpe}`]
+    })),
+    ...activities.map((a) => ({
+      id: a.id,
+      at: a.date,
+      removed: a.removed,
+      to: `activity/${a.id}`,
+      code: '',
+      name: activityName(a),
+      facts: [describeDate(a.date), a.date > today && t.activity.planned, a.minutes !== null && t.minutes(a.minutes), a.rpe && `RPE ${a.rpe}`]
+    }))
+  ].sort((a, b) => b.at.localeCompare(a.at))
+  const removed = entries.filter((e) => e.removed)
   return (
     <>
-      <h2>{t.log.list}</h2>
-      <LogRows logs={logs.filter((l) => !l.removed)} content={content} />
+      <h2 className="theme">{t.log.list}</h2>
+      <Entries entries={entries.filter((e) => !e.removed)} />
       {removed.length > 0 && (
         <details>
           <summary>{t.log.removedList(removed.length)}</summary>
-          <LogRows logs={removed} content={content} />
+          <Entries entries={removed} />
         </details>
       )}
     </>
   )
 }
 
-function LogRows({ logs, content }: { logs: Log[]; content: Content }) {
+function Entries({ entries }: { entries: Entry[] }) {
   return (
     <ul className="rows">
-      {logs.map((l) => (
-        <li key={l.id}>
-          <a className="row" href={`#progress/log/${l.id}`}>
-            <span className="code">{l.sessionCode ?? l.sets[0]?.exerciseCode}</span>
+      {entries.map((e) => (
+        <li key={e.id}>
+          <a className="row" href={`#progress/${e.to}`}>
+            <span className="code">{e.code}</span>
             <span className="row-text">
-              <strong>{logName(l, content)}</strong>
-              <small>
-                {[describeDate(l.startedAt), t.minutes(l.confirmedMinutes), t.place[l.surface], l.rpe && `RPE ${l.rpe}`]
-                  .filter(Boolean)
-                  .join('  ·  ')}
-              </small>
+              <strong>{e.name}</strong>
+              <small>{e.facts.filter(Boolean).join('  ·  ')}</small>
             </span>
           </a>
         </li>

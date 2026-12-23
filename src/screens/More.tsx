@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Account } from '../components/Account'
 import { Backup } from '../components/Backup'
+import { WeekSettings } from '../components/WeekSettings'
 import { t } from '../i18n'
 import { visible, type Content } from '../lib/content'
 import { install, useInstallOffer } from '../lib/install'
@@ -18,6 +19,7 @@ export function More({ sync, content }: { sync: SyncState; content: Content }) {
         </button>
       )}
       <Account sync={sync} />
+      <WeekSettings sync={sync} />
       <Contents sync={sync} content={content} />
       <Backup sync={sync} />
       <Notifications sync={sync} />

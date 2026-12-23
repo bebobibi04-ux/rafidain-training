@@ -1,5 +1,5 @@
-import { allRows, db, laterThan, same, saveRow, type Row } from './db'
-import type { Settings } from './model'
+import { allRows, db, laterThan, same, type Row } from './db'
+import { changeSettings, settingsOf } from './settings'
 
 type BackupRow = Omit<Row, 'waiting'>
 
@@ -33,8 +33,7 @@ export async function downloadBackup() {
 }
 
 export async function rememberExport() {
-  const old = await (await db()).get('rows', 'settings')
-  await saveRow('settings', 'settings', { ...(old?.data as Settings), lastExportAt: new Date().toISOString() })
+  await changeSettings((old) => ({ ...old, lastExportAt: new Date().toISOString() }))
 }
 
 export function readBackup(text: string): Backup | BackupProblem {
@@ -121,7 +120,6 @@ const MONTH_MS = 30 * 24 * 60 * 60 * 1000
 export function exportIsDue(rows: Row[], now = Date.now()): boolean {
   const logs = rows.filter((r) => r.kind === 'session_log' || r.kind === 'activity_log')
   if (!logs.length) return false
-  const settings = rows.find((r) => r.id === 'settings')?.data as Settings | undefined
-  const last = settings?.lastExportAt ?? logs.map((r) => r.changedAt).sort()[0]
+  const last = settingsOf(rows).lastExportAt ?? logs.map((r) => r.changedAt).sort()[0]
   return now - Date.parse(last) >= MONTH_MS
 }

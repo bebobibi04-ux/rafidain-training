@@ -1,11 +1,16 @@
 // Results and records, counted from the logs every time. Nothing here is saved.
 import type { Row } from './db'
-import type { Foot, MeasureKind, SessionLog, SetResult } from './model'
+import type { ActivityLog, Foot, MeasureKind, SessionLog, SetResult } from './model'
 import { isOutOf, type RunSet } from './run'
 
 export interface Log extends SessionLog {
   id: string
   /** Taken out of the history by the user. Kept, and can be put back. */
+  removed: boolean
+}
+
+export interface Activity extends ActivityLog {
+  id: string
   removed: boolean
 }
 
@@ -15,6 +20,13 @@ export function buildLogs(rows: Row[]): Log[] {
     .filter((row) => row.kind === 'session_log')
     .map((row) => ({ ...(row.data as SessionLog), id: row.id, removed: row.removed }))
     .sort((a, b) => b.startedAt.localeCompare(a.startedAt))
+}
+
+export function buildActivities(rows: Row[]): Activity[] {
+  return rows
+    .filter((row) => row.kind === 'activity_log')
+    .map((row) => ({ ...(row.data as ActivityLog), id: row.id, removed: row.removed }))
+    .sort((a, b) => b.date.localeCompare(a.date))
 }
 
 /** What one foot did in one block. */
