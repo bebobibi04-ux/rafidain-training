@@ -136,3 +136,17 @@ Learn är namnet på videoavdelningen i specen. Den är för hela videor, inte k
 - **Att ändra en logg** gäller resultat, överhoppade set, tid, RPE, känsla, anteckning och känningar. Datum och vilket pass det var går inte att ändra.
 - **Texterna om färdigheterna** (vad de täcker och vad som går dåligt ensam) ligger i `data/skills.json`, översatta från tabellen i specen. De ligger för sig, så att en ny `library.json` inte tar bort dem.
 - **När vilan är slut** ska telefonen vibrera länge och spela ett kort ljud (steg 4). Testet på S26 visade att vibrationen är svag, och en webbapp kan inte göra den starkare.
+
+## Steg 7: passbyggaren, planernas tester och benchmark
+- **Egna pass** får koderna OWN1, OWN2 och så vidare. En kod återanvänds aldrig, inte heller när passet är dolt. Egna pass går att ändra, dölja och ta fram igen, men aldrig radera. De ligger skilda från biblioteket, så en ny `library.json` rör dem inte.
+- **Känd brist:** byggs två nya pass utan nät på två olika enheter får de samma kod, och då vinner det som sparades sist. På en telefon kan det inte hända.
+- **Bibliotekets pass ändras inte.** Man gör en egen version av dem.
+- **Räknas fram ur övningarna:** tid, utrustning, svårighet och typ. Upp till 20 minuter är ett minipass, annars planpass eller tunnelpass efter platsen. Tiden per repetition kommer från bibliotekets egna pass och är en uppskattning.
+- **Ett pass har en plats.** Byggaren visar bara övningar som går där, och passet kan inte sparas om någon övning inte passar platsen.
+- **Ordningen ändras med pilar**, inte genom att dra. Det är säkrare med kalla fingrar och krockar inte med att skrolla.
+- **Egna pass har ingen kort version.** Vid 25 minuter föreslås de på Idag bara om de är högst 30 minuter.
+- **Bygg av förslagen** blir högst den valda tiden. Färdigheterna turas om, bäst betyg går först, och bland lika bra övningar går den som inte gjorts på längst tid före. Finns det för få övningar blir passet kortare.
+- **Planernas tester** ligger i `test.blocks` i `library.json`, med samma fält som blocken i ett pass. De är översatta från `protocol`. Set, vila och antal försök som inte stod där är Claudes förslag. En ny `library.json` måste ha kvar fältet, annars går testet inte att starta.
+- **Ett plantest är inget pass.** Det räknas inte i veckomålet. Undantaget är planen vars test är hela benchmarkpasset.
+- **Progressionsregeln och målet är text.** Appen visar dem bredvid testets före och efter, men avgör inte själv om de är uppfyllda.
+- **Benchmark:** avstånden sparas i loggen. Användaren kan ändra dem, och resultat från olika avstånd jämförs inte. Bara väggtesterna kan köras i tunneln, och de jämförs bara med varandra och räknas inte som planpass eller som hela benchmarkpasset.

@@ -25,7 +25,9 @@ export function RunScreen({ run, content, logs, act }: Props) {
   const awake = useAwake()
   const set = currentSet(run)!
   const exercise = set.exerciseCode ? content.exercise.get(set.exerciseCode) : undefined
-  const block = run.sessionCode ? content.session.get(run.sessionCode)?.blocks[set.blockIndex] : undefined
+  const test = run.planTest ? content.plan.get(run.planTest.plan)?.test : undefined
+  const block = run.sessionCode ? content.session.get(run.sessionCode)?.blocks[set.blockIndex] : test?.blocks?.[set.blockIndex]
+  const leaveTo = run.planTest ? `plan/${run.planTest.plan}` : run.sessionCode ? `session/${run.sessionCode}` : `exercise/${set.exerciseCode}`
   const top = useRef<HTMLDivElement>(null)
   // In braces, because scrollTo gives back a promise in new browsers and React would call it as a clean-up.
   useEffect(() => {
@@ -38,7 +40,7 @@ export function RunScreen({ run, content, logs, act }: Props) {
   return (
     <div className="run">
       <header>
-        <a className="button quiet" href={run.sessionCode ? `#library/session/${run.sessionCode}` : `#library/exercise/${set.exerciseCode}`}>
+        <a className="button quiet" href={`#library/${leaveTo}`}>
           {t.run.leave}
         </a>
         <span>{position < 0 ? set.label : t.run.position(position + 1, parts.length)}</span>
@@ -74,6 +76,7 @@ export function RunScreen({ run, content, logs, act }: Props) {
           </p>
         )}
         {block?.note && <p>{block.note}</p>}
+        {test && !run.sessionCode && <p>{test.protocol}</p>}
         {exercise && (
           <ol>
             {exercise.steps.map((step) => (

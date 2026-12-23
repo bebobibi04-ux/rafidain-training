@@ -15493,7 +15493,33 @@
      "V1"
     ],
     "protocol": "2.5 m from the wall. Three attempts at the longest left foot run, one touch.",
-    "metric": "Longest left foot run"
+    "metric": "Longest left foot run",
+    "blocks": [
+     {
+      "group": null,
+      "label": "One Touch Against the Wall",
+      "minutes": 4,
+      "exerciseCode": "V1",
+      "note": null,
+      "why": null,
+      "dosage": {
+       "sets": 3,
+       "reps": null,
+       "seconds": null,
+       "restSeconds": 30,
+       "perFoot": null
+      },
+      "setPlan": [
+       "left",
+       "left",
+       "left"
+      ],
+      "distance": "2.5 m from the wall.",
+      "score": "Longest left foot run without a miss",
+      "scoreKind": "max_in_row",
+      "moreBalls": null
+     }
+    ]
    },
    "progressionRule": "Move on when both sessions feel easy.",
    "weeks": [
@@ -15536,7 +15562,29 @@
      "M10"
     ],
     "protocol": "60 seconds between the two walls. Count clean turns. Change shoulder every time.",
-    "metric": "Clean turns in 60 seconds"
+    "metric": "Clean turns in 60 seconds",
+    "blocks": [
+     {
+      "group": null,
+      "label": "Turn and Pass Between Two Walls",
+      "minutes": 2,
+      "exerciseCode": "M10",
+      "note": null,
+      "why": null,
+      "dosage": {
+       "sets": 1,
+       "reps": null,
+       "seconds": 60,
+       "restSeconds": null,
+       "perFoot": null
+      },
+      "setPlan": null,
+      "distance": null,
+      "score": "Clean turns in 60 seconds",
+      "scoreKind": "count",
+      "moreBalls": null
+     }
+    ]
    },
    "progressionRule": "Repeat the week if there is still snow, but swap in the bonus sessions.",
    "weeks": [
@@ -15579,7 +15627,35 @@
      "J2"
     ],
     "protocol": "10 throws higher than the crossbar, 5 with each foot. Clean means that the ball stays within one step.",
-    "metric": "Clean out of 10"
+    "metric": "Clean out of 10",
+    "blocks": [
+     {
+      "group": null,
+      "label": "Kill a High Ball",
+      "minutes": 3,
+      "exerciseCode": "J2",
+      "note": null,
+      "why": null,
+      "dosage": {
+       "sets": 2,
+       "reps": 5,
+       "seconds": null,
+       "restSeconds": 45,
+       "perFoot": {
+        "left": 5,
+        "right": 5
+       }
+      },
+      "setPlan": [
+       "left",
+       "right"
+      ],
+      "distance": null,
+      "score": "Clean out of 5 with each foot",
+      "scoreKind": "clean_of",
+      "moreBalls": null
+     }
+    ]
    },
    "progressionRule": "Do only one air week in a month, because of the headers.",
    "weeks": [
@@ -15622,7 +15698,35 @@
      "S5"
     ],
     "protocol": "10 shots, 5 with each foot. Left 15 m, right 20 m.",
-    "metric": "Shots on target out of 10"
+    "metric": "Shots on target out of 10",
+    "blocks": [
+     {
+      "group": null,
+      "label": "Power Shot from Distance",
+      "minutes": 6,
+      "exerciseCode": "S5",
+      "note": null,
+      "why": null,
+      "dosage": {
+       "sets": 2,
+       "reps": 5,
+       "seconds": null,
+       "restSeconds": 60,
+       "perFoot": {
+        "left": 5,
+        "right": 5
+       }
+      },
+      "setPlan": [
+       "left",
+       "right"
+      ],
+      "distance": "Left 15 m, right 20 m.",
+      "score": "Shots on target, out of 5 with each foot",
+      "scoreKind": "hits_of",
+      "moreBalls": null
+     }
+    ]
    },
    "progressionRule": "Move the shots back 2 m when you hit 8 of 10.",
    "weeks": [
@@ -15664,7 +15768,33 @@
      "V1"
     ],
     "protocol": "2.5 m from the wall. Three attempts at the longest left foot run, one touch.",
-    "metric": "Longest left foot run"
+    "metric": "Longest left foot run",
+    "blocks": [
+     {
+      "group": null,
+      "label": "One Touch Against the Wall",
+      "minutes": 4,
+      "exerciseCode": "V1",
+      "note": null,
+      "why": null,
+      "dosage": {
+       "sets": 3,
+       "reps": null,
+       "seconds": null,
+       "restSeconds": 30,
+       "perFoot": null
+      },
+      "setPlan": [
+       "left",
+       "left",
+       "left"
+      ],
+      "distance": "2.5 m from the wall.",
+      "score": "Longest left foot run without a miss",
+      "scoreKind": "max_in_row",
+      "moreBalls": null
+     }
+    ]
    },
    "progressionRule": "No progression. Go back to your normal plan next week.",
    "weeks": [
@@ -15707,7 +15837,34 @@
      "M1"
     ],
     "protocol": "Stand 4 to 5 m from the low wall. Gate 1.5 m wide. Gate 10 m straight out from the wall. 10 balls received with the left.",
-    "metric": "Clean reception and pass, out of 10"
+    "metric": "Clean reception and pass, out of 10",
+    "blocks": [
+     {
+      "group": null,
+      "label": "Receive Left, Play the Full Back",
+      "minutes": 4,
+      "exerciseCode": "M1",
+      "note": null,
+      "why": null,
+      "dosage": {
+       "sets": 1,
+       "reps": 10,
+       "seconds": null,
+       "restSeconds": null,
+       "perFoot": {
+        "left": 10,
+        "right": 0
+       }
+      },
+      "setPlan": [
+       "left"
+      ],
+      "distance": "4 to 5 m from the low wall. Gate 1.5 m wide, 10 m straight out from the wall.",
+      "score": "Clean reception and pass, out of 10",
+      "scoreKind": "clean_of",
+      "moreBalls": null
+     }
+    ]
    },
    "progressionRule": "Go to week 2 when you have at least 20 clean turns in First Touch 2, or after one week.",
    "weeks": [
@@ -15766,7 +15923,53 @@
      "U23"
     ],
     "protocol": "Longest left foot run below the knee, three attempts. Then 40 seconds of the inside outside weave: count clean gaps.",
-    "metric": "Longest run, and clean gaps in 40 seconds"
+    "metric": "Longest run, and clean gaps in 40 seconds",
+    "blocks": [
+     {
+      "group": null,
+      "label": "Low Juggling, Left Foot Only",
+      "minutes": 4,
+      "exerciseCode": "U4",
+      "note": null,
+      "why": null,
+      "dosage": {
+       "sets": 3,
+       "reps": null,
+       "seconds": null,
+       "restSeconds": 30,
+       "perFoot": null
+      },
+      "setPlan": [
+       "left",
+       "left",
+       "left"
+      ],
+      "distance": null,
+      "score": "Longest left foot run below the knee",
+      "scoreKind": "max_in_row",
+      "moreBalls": null
+     },
+     {
+      "group": null,
+      "label": "Inside Outside Weave",
+      "minutes": 1,
+      "exerciseCode": "U23",
+      "note": null,
+      "why": null,
+      "dosage": {
+       "sets": 1,
+       "reps": null,
+       "seconds": 40,
+       "restSeconds": null,
+       "perFoot": null
+      },
+      "setPlan": null,
+      "distance": null,
+      "score": "Clean gaps in 40 seconds",
+      "scoreKind": "count",
+      "moreBalls": null
+     }
+    ]
    },
    "progressionRule": "Raise the speed first when a set is clean.",
    "weeks": [
@@ -15824,7 +16027,36 @@
      "B10"
     ],
     "protocol": "The narrow lane, 6 pairs of cones. Best of three runs with the left foot.",
-    "metric": "Time in seconds without touching a cone"
+    "metric": "Time in seconds without touching a cone",
+    "blocks": [
+     {
+      "group": null,
+      "label": "Fast Dribble in a Narrow Lane",
+      "minutes": 4,
+      "exerciseCode": "B10",
+      "note": null,
+      "why": null,
+      "dosage": {
+       "sets": 3,
+       "reps": 1,
+       "seconds": null,
+       "restSeconds": 60,
+       "perFoot": {
+        "left": 3,
+        "right": 0
+       }
+      },
+      "setPlan": [
+       "left",
+       "left",
+       "left"
+      ],
+      "distance": "The narrow lane, 6 pairs of cones.",
+      "score": "Best time in seconds, without touching a cone",
+      "scoreKind": "time",
+      "moreBalls": null
+     }
+    ]
    },
    "progressionRule": "Go to week 2 even if it is not perfect, but slow down when you lose the ball.",
    "weeks": [
@@ -15881,7 +16113,29 @@
      "F15"
     ],
     "protocol": "Cones 1 m in front of you and 1 m behind you, 3 to 4 m from the wall. 10 reps with a firm pass.",
-    "metric": "Reps where you reach the ball before it passes the front cone, out of 10"
+    "metric": "Reps where you reach the ball before it passes the front cone, out of 10",
+    "blocks": [
+     {
+      "group": null,
+      "label": "Step In Front and Win It",
+      "minutes": 2,
+      "exerciseCode": "F15",
+      "note": null,
+      "why": null,
+      "dosage": {
+       "sets": 1,
+       "reps": 10,
+       "seconds": null,
+       "restSeconds": null,
+       "perFoot": null
+      },
+      "setPlan": null,
+      "distance": "Cones 1 m in front of you and 1 m behind you, 3 to 4 m from the wall.",
+      "score": "Reps where you reach the ball before it passes the front cone, out of 10",
+      "scoreKind": "clean_of",
+      "moreBalls": null
+     }
+    ]
    },
    "progressionRule": "Pass harder when you win 8 of 10.",
    "weeks": [
@@ -15939,7 +16193,29 @@
      "P10"
     ],
     "protocol": "Four rounds. Take 8 of your 12 mixed cones without counting the colours and throw them out behind you. 8 passes against the wall, a new cone and its colour out loud every time. Then say how many were orange, turn around and count.",
-    "metric": "Rounds with the right number, out of 4"
+    "metric": "Rounds with the right number, out of 4",
+    "blocks": [
+     {
+      "group": null,
+      "label": "Find the Colour",
+      "minutes": 6,
+      "exerciseCode": "P10",
+      "note": null,
+      "why": null,
+      "dosage": {
+       "sets": 1,
+       "reps": 4,
+       "seconds": null,
+       "restSeconds": null,
+       "perFoot": null
+      },
+      "setPlan": null,
+      "distance": null,
+      "score": "Rounds with the right number, out of 4",
+      "scoreKind": "clean_of",
+      "moreBalls": null
+     }
+    ]
    },
    "progressionRule": "Use the harder version, where the colour decides, when you get 3 of 4.",
    "weeks": [
@@ -15996,7 +16272,29 @@
      "P12"
     ],
     "protocol": "12 cycles, 2.5 m from the wall.",
-    "metric": "Clean cycles out of 12"
+    "metric": "Clean cycles out of 12",
+    "blocks": [
+     {
+      "group": null,
+      "label": "Straight Pass, Hips Turned",
+      "minutes": 2,
+      "exerciseCode": "P12",
+      "note": null,
+      "why": null,
+      "dosage": {
+       "sets": 1,
+       "reps": 12,
+       "seconds": null,
+       "restSeconds": null,
+       "perFoot": null
+      },
+      "setPlan": null,
+      "distance": "2.5 m from the wall.",
+      "score": "Clean cycles out of 12",
+      "scoreKind": "clean_of",
+      "moreBalls": null
+     }
+    ]
    },
    "progressionRule": "Use first time passes when you get 10 of 12.",
    "weeks": [
@@ -16053,7 +16351,29 @@
      "U23"
     ],
     "protocol": "8 cones, one step apart. 40 seconds, two attempts.",
-    "metric": "Clean gaps in 40 seconds"
+    "metric": "Clean gaps in 40 seconds",
+    "blocks": [
+     {
+      "group": null,
+      "label": "Inside Outside Weave",
+      "minutes": 3,
+      "exerciseCode": "U23",
+      "note": null,
+      "why": null,
+      "dosage": {
+       "sets": 2,
+       "reps": null,
+       "seconds": 40,
+       "restSeconds": 60,
+       "perFoot": null
+      },
+      "setPlan": null,
+      "distance": "8 cones, one step apart.",
+      "score": "Clean gaps in 40 seconds",
+      "scoreKind": "count",
+      "moreBalls": null
+     }
+    ]
    },
    "progressionRule": "Make the gaps smaller when a round is clean.",
    "weeks": [
@@ -16111,7 +16431,34 @@
      "M7"
     ],
     "protocol": "Stand 4 to 5 m from the low wall. Gate 1.5 m wide. Gate 10 m straight ahead. 10 balls with the left.",
-    "metric": "Clean out of 10"
+    "metric": "Clean out of 10",
+    "blocks": [
+     {
+      "group": null,
+      "label": "Left Touch, Straight Pass Through",
+      "minutes": 4,
+      "exerciseCode": "M7",
+      "note": null,
+      "why": null,
+      "dosage": {
+       "sets": 1,
+       "reps": 10,
+       "seconds": null,
+       "restSeconds": null,
+       "perFoot": {
+        "left": 10,
+        "right": 0
+       }
+      },
+      "setPlan": [
+       "left"
+      ],
+      "distance": "4 to 5 m from the low wall. Gate 1.5 m wide, 10 m straight ahead.",
+      "score": "Clean out of 10 with the left",
+      "scoreKind": "clean_of",
+      "moreBalls": null
+     }
+    ]
    },
    "progressionRule": "Move the gate to 12 m when you hit 8 of 10.",
    "weeks": [
@@ -16168,7 +16515,29 @@
      "P11"
     ],
     "protocol": "Stand 4 to 5 m from the low wall. Gate 1.5 m wide. Three gates 10 m away. 12 balls. One point for each clean pass, at least 6 of them forward, never the same gate twice in a row.",
-    "metric": "Points out of 12"
+    "metric": "Points out of 12",
+    "blocks": [
+     {
+      "group": null,
+      "label": "Three Gates, Choose Late",
+      "minutes": 5,
+      "exerciseCode": "P11",
+      "note": null,
+      "why": null,
+      "dosage": {
+       "sets": 1,
+       "reps": 12,
+       "seconds": null,
+       "restSeconds": null,
+       "perFoot": null
+      },
+      "setPlan": null,
+      "distance": "4 to 5 m from the low wall. Gate 1.5 m wide. Three gates 10 m away.",
+      "score": "One point for each clean pass, out of 12",
+      "scoreKind": "hits_of",
+      "moreBalls": null
+     }
+    ]
    },
    "progressionRule": "Move all gates from 10 to 12 m when you get 80 percent in Build Up 2 twice in a row.",
    "weeks": [
@@ -16258,7 +16627,49 @@
      "P12"
     ],
     "protocol": "Longest run of one-touch volleys against the wall, left and right, three attempts. Then 12 cycles of the straight pass with turned hips.",
-    "metric": "Longest run, and clean cycles out of 12"
+    "metric": "Longest run, and clean cycles out of 12",
+    "blocks": [
+     {
+      "group": null,
+      "label": "One-Touch Wall Volleys, Left and Right",
+      "minutes": 4,
+      "exerciseCode": "P16",
+      "note": null,
+      "why": null,
+      "dosage": {
+       "sets": 3,
+       "reps": null,
+       "seconds": null,
+       "restSeconds": 30,
+       "perFoot": null
+      },
+      "setPlan": null,
+      "distance": null,
+      "score": "Longest run of one-touch volleys",
+      "scoreKind": "max_in_row",
+      "moreBalls": null
+     },
+     {
+      "group": null,
+      "label": "Straight Pass, Hips Turned",
+      "minutes": 2,
+      "exerciseCode": "P12",
+      "note": null,
+      "why": null,
+      "dosage": {
+       "sets": 1,
+       "reps": 12,
+       "seconds": null,
+       "restSeconds": null,
+       "perFoot": null
+      },
+      "setPlan": null,
+      "distance": null,
+      "score": "Clean cycles out of 12",
+      "scoreKind": "clean_of",
+      "moreBalls": null
+     }
+    ]
    },
    "progressionRule": "Do not go on until a pattern is clean at slow speed.",
    "weeks": [
@@ -16350,7 +16761,53 @@
      "U23"
     ],
     "protocol": "Longest left foot run below the knee, three attempts. Then 40 seconds of the inside outside weave: count clean gaps.",
-    "metric": "Longest run, and clean gaps in 40 seconds"
+    "metric": "Longest run, and clean gaps in 40 seconds",
+    "blocks": [
+     {
+      "group": null,
+      "label": "Low Juggling, Left Foot Only",
+      "minutes": 4,
+      "exerciseCode": "U4",
+      "note": null,
+      "why": null,
+      "dosage": {
+       "sets": 3,
+       "reps": null,
+       "seconds": null,
+       "restSeconds": 30,
+       "perFoot": null
+      },
+      "setPlan": [
+       "left",
+       "left",
+       "left"
+      ],
+      "distance": null,
+      "score": "Longest left foot run below the knee",
+      "scoreKind": "max_in_row",
+      "moreBalls": null
+     },
+     {
+      "group": null,
+      "label": "Inside Outside Weave",
+      "minutes": 1,
+      "exerciseCode": "U23",
+      "note": null,
+      "why": null,
+      "dosage": {
+       "sets": 1,
+       "reps": null,
+       "seconds": 40,
+       "restSeconds": null,
+       "perFoot": null
+      },
+      "setPlan": null,
+      "distance": null,
+      "score": "Clean gaps in 40 seconds",
+      "scoreKind": "count",
+      "moreBalls": null
+     }
+    ]
    },
    "progressionRule": "Go on when you can do every set in the session without stopping.",
    "weeks": [
@@ -16441,7 +16898,62 @@
      "B6"
     ],
     "protocol": "Best of three runs with the left foot through the narrow lane. Then 6 big touches into space, 3 with each foot, and a pass through the gate you chose.",
-    "metric": "Time in seconds, and clean passes out of 6"
+    "metric": "Time in seconds, and clean passes out of 6",
+    "blocks": [
+     {
+      "group": null,
+      "label": "Fast Dribble in a Narrow Lane",
+      "minutes": 4,
+      "exerciseCode": "B10",
+      "note": null,
+      "why": null,
+      "dosage": {
+       "sets": 3,
+       "reps": 1,
+       "seconds": null,
+       "restSeconds": 60,
+       "perFoot": {
+        "left": 3,
+        "right": 0
+       }
+      },
+      "setPlan": [
+       "left",
+       "left",
+       "left"
+      ],
+      "distance": "The narrow lane, 6 pairs of cones.",
+      "score": "Best time in seconds, without touching a cone",
+      "scoreKind": "time",
+      "moreBalls": null
+     },
+     {
+      "group": null,
+      "label": "Big Touch into Space",
+      "minutes": 4,
+      "exerciseCode": "B6",
+      "note": null,
+      "why": null,
+      "dosage": {
+       "sets": 2,
+       "reps": 3,
+       "seconds": null,
+       "restSeconds": 60,
+       "perFoot": {
+        "left": 3,
+        "right": 3
+       }
+      },
+      "setPlan": [
+       "left",
+       "right"
+      ],
+      "distance": null,
+      "score": "Clean passes through the gate, out of 3 with each foot",
+      "scoreKind": "clean_of",
+      "moreBalls": null
+     }
+    ]
    },
    "progressionRule": "Go on when you get 12 of 15 in Carry 2.",
    "weeks": [
@@ -16532,7 +17044,59 @@
      "L13"
     ],
     "protocol": "Stand 4 to 5 m from the low wall. Gate 1.5 m wide. Gate 10 m straight ahead, 10 balls with the left. Then 5 long balls with the left from 18 m at an empty goal.",
-    "metric": "Clean out of 10, and hits without a bounce out of 5"
+    "metric": "Clean out of 10, and hits without a bounce out of 5",
+    "blocks": [
+     {
+      "group": null,
+      "label": "Left Touch, Straight Pass Through",
+      "minutes": 4,
+      "exerciseCode": "M7",
+      "note": null,
+      "why": null,
+      "dosage": {
+       "sets": 1,
+       "reps": 10,
+       "seconds": null,
+       "restSeconds": null,
+       "perFoot": {
+        "left": 10,
+        "right": 0
+       }
+      },
+      "setPlan": [
+       "left"
+      ],
+      "distance": "4 to 5 m from the low wall. Gate 1.5 m wide, 10 m straight ahead.",
+      "score": "Clean out of 10 with the left",
+      "scoreKind": "clean_of",
+      "moreBalls": null
+     },
+     {
+      "group": null,
+      "label": "Nothing but Net",
+      "minutes": 4,
+      "exerciseCode": "L13",
+      "note": null,
+      "why": null,
+      "dosage": {
+       "sets": 1,
+       "reps": 5,
+       "seconds": null,
+       "restSeconds": null,
+       "perFoot": {
+        "left": 5,
+        "right": 0
+       }
+      },
+      "setPlan": [
+       "left"
+      ],
+      "distance": "18 m, at an empty goal.",
+      "score": "Hits without a bounce, out of 5",
+      "scoreKind": "hits_of",
+      "moreBalls": null
+     }
+    ]
    },
    "progressionRule": "Move the long ball back 2 m when you hit 4 of 5. Move the gate to 12 m when you hit 8 of 10.",
    "weeks": [
@@ -16622,7 +17186,35 @@
      "L13"
     ],
     "protocol": "Empty goal, no bounce. 5 balls with the left from 18 m and 5 with the right from 30 m.",
-    "metric": "Hits out of 5 with each foot"
+    "metric": "Hits out of 5 with each foot",
+    "blocks": [
+     {
+      "group": null,
+      "label": "Nothing but Net",
+      "minutes": 8,
+      "exerciseCode": "L13",
+      "note": null,
+      "why": null,
+      "dosage": {
+       "sets": 2,
+       "reps": 5,
+       "seconds": null,
+       "restSeconds": 60,
+       "perFoot": {
+        "left": 5,
+        "right": 5
+       }
+      },
+      "setPlan": [
+       "left",
+       "right"
+      ],
+      "distance": "Left foot 18 m, right foot 30 m.",
+      "score": "Hits without a bounce, out of 5 with each foot",
+      "scoreKind": "hits_of",
+      "moreBalls": null
+     }
+    ]
    },
    "progressionRule": "Move back 2 m with one foot when you hit 4 of 5 twice.",
    "weeks": [

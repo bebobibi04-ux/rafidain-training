@@ -499,6 +499,14 @@ article ul:not(.rows) {
   margin-top: 12px;
 }
 
+.blocks h3 .muted {
+  white-space: nowrap;
+}
+
+.panel h2:first-child {
+  margin-top: 0;
+}
+
 .blocks h3 a {
   color: inherit;
 }
@@ -1051,4 +1059,81 @@ i.activity {
   border-color: var(--cone-yellow);
   background: var(--cone-yellow);
   color: #241a00;
+}
+
+/* Building a session */
+
+.block-tools {
+  display: grid;
+  grid-template-columns: 1fr 56px 56px 56px;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.block-tools button {
+  min-height: 48px;
+  margin: 0;
+  padding: 4px;
+  font-size: 20px;
+}
+
+.block-tools button:disabled {
+  opacity: 0.35;
+}
+
+.count {
+  display: grid;
+  grid-template-columns: 1fr 56px 56px 56px;
+  align-items: center;
+  gap: 8px;
+  margin: 8px 0;
+}
+
+.count button {
+  min-height: 52px;
+  margin: 0;
+  padding: 0;
+  font-size: 28px;
+}
+
+.count output {
+  font: 700 28px/1 var(--head);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.start.column {
+  flex-direction: column;
+}
+
+.start.column p {
+  margin: 0;
+}
+
+.row.pick {
+  width: 100%;
+  min-height: 0;
+  margin: 0;
+  border-width: 0 0 1px;
+  border-radius: 0;
+  font: inherit;
+  text-align: left;
+  align-items: start;
+  justify-content: start;
+}
+
+.compare td,
+.compare th {
+  padding: 8px 0 8px 10px;
+  vertical-align: top;
+}
+
+.compare td:first-child,
+.compare th:first-child {
+  padding-left: 0;
+}
+
+.compare small {
+  display: block;
+  font-size: 14px;
 }

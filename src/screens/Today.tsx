@@ -7,6 +7,7 @@ import type { Content } from '../lib/content'
 import { addDays, dayOf } from '../lib/dates'
 import { describeDate, describeEquipment } from '../lib/describe'
 import type { Settings, TodayAnswers } from '../lib/model'
+import type { PlanTest } from '../lib/planTest'
 import type { Activity, Log } from '../lib/results'
 import {
   answersFromLogs,
@@ -36,11 +37,12 @@ interface Props {
   activities: Activity[]
   settings: Settings
   progress: Progress | null
+  test: PlanTest | null
   exportDue: boolean
   onStart(pick: Pick, answers: TodayAnswers): void
 }
 
-export function Today({ today, content, logs, activities, settings, progress, exportDue, onStart }: Props) {
+export function Today({ today, content, logs, activities, settings, progress, test, exportDue, onStart }: Props) {
   const { day } = today
   const known = useMemo(() => answersFromLogs(day, logs, activities), [day, logs, activities])
   const answers = { ...known, ...today.own }
@@ -73,7 +75,7 @@ export function Today({ today, content, logs, activities, settings, progress, ex
         </>
       )}
       <WeekPanel day={day} logs={logs} settings={settings} />
-      {progress && <PlanPanel progress={progress} />}
+      {progress && <PlanPanel progress={progress} test={test} />}
       <Activities day={day} activities={activities} />
       {exportDue && (
         <section className="panel">
@@ -122,7 +124,7 @@ function Questions({ answers, known, own, onAnswer }: QuestionProps) {
   )
 }
 
-interface AdviceProps extends Omit<Props, 'activities' | 'settings' | 'exportDue'> {
+interface AdviceProps extends Omit<Props, 'activities' | 'settings' | 'exportDue' | 'test'> {
   answers: TodayAnswers
 }
 
@@ -211,7 +213,7 @@ function WeekPanel({ day, logs, settings }: { day: string; logs: Log[]; settings
   )
 }
 
-function PlanPanel({ progress }: { progress: Progress }) {
+function PlanPanel({ progress, test }: { progress: Progress; test: PlanTest | null }) {
   const { plan, week, slots, finished } = progress
   const must = slots.filter((s) => s.must)
   const next = leftIn(progress)[0]
@@ -220,6 +222,11 @@ function PlanPanel({ progress }: { progress: Progress }) {
       <h2>
         <a href={`#library/plan/${plan.code}`}>{plan.name}</a>
       </h2>
+      {test?.due && (
+        <p>
+          <a href={`#library/plan/${plan.code}`}>{t.planTest.today[test.due]}</a> <span className="muted">{plan.test.metric}</span>
+        </p>
+      )}
       {finished ? (
         <p>{t.plan.finished}</p>
       ) : (

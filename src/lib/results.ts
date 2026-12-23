@@ -65,7 +65,7 @@ export function scoresOf(log: Pick<SessionLog, 'sets'>): Score[] {
 /** Only results that were made in the same way can be compared. */
 export const wayOf = (s: Score) => [s.exerciseCode, s.foot, s.measure, s.target, s.seconds].join('/')
 
-const isBetter = (a: Score, b: Score) => (lowerIsBetter(a.measure) ? a.value < b.value : a.value > b.value)
+export const isBetter = (a: Score, b: Score) => (lowerIsBetter(a.measure) ? a.value < b.value : a.value > b.value)
 
 export interface Compared extends Score {
   last: Score | null

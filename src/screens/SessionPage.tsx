@@ -1,21 +1,26 @@
 import { BackButton } from '../components/BackButton'
+import { BenchmarkDistances, BenchmarkResults } from '../components/Benchmark'
 import { Clip } from '../components/Clip'
 import { t } from '../i18n'
-import { show, type Item } from '../lib/content'
+import { hide, show, type Item } from '../lib/content'
 import { describeDate, describeDose, describeEquipment, describeFeet } from '../lib/describe'
 import type { Block, Session } from '../lib/model'
 import type { Log } from '../lib/results'
+import type { Version } from '../lib/run'
 import { Fact } from './ExercisePage'
 
 interface Props {
   session: Item<Session>
   logs: Log[]
-  onStart(short: boolean): void
+  /** The legs are tired today, which spoils a comparison. */
+  tired: boolean
+  onStart(version: Version): void
   onSaved(): void
 }
 
-export function SessionPage({ session: s, logs, onStart, onSaved }: Props) {
+export function SessionPage({ session: s, logs, tired, onStart, onSaved }: Props) {
   const text = t.session
+  const isBenchmark = s.type === 'benchmark'
   const said = logs.filter((l) => !l.removed && l.sessionCode === s.code && l.verdict?.why)
   return (
     <article>
@@ -23,7 +28,7 @@ export function SessionPage({ session: s, logs, onStart, onSaved }: Props) {
       <p className="code">{s.code}</p>
       <h1>{s.name}</h1>
       <p>{s.focus}</p>
-      <p>{s.situation}</p>
+      {s.situation && <p>{s.situation}</p>}
       <p className="muted">{[s.theme, t.minutes(s.minutes), t.place[s.surface], t.level[s.difficulty]].join('  ·  ')}</p>
       {s.hidden && (
         <section className="panel">
@@ -35,11 +40,21 @@ export function SessionPage({ session: s, logs, onStart, onSaved }: Props) {
       )}
       <dl className="facts">
         <Fact name={t.exercise.equipment}>{describeEquipment(s.equipment)}</Fact>
-        <Fact name={text.setup}>{s.setup}</Fact>
+        {s.setup && <Fact name={text.setup}>
+            {s.setup} {s.moved && <strong>{t.benchmark.mine}</strong>}
+          </Fact>}
       </dl>
       {s.videos.map((v) => (
         <Clip key={v.url} video={v} />
       ))}
+
+      {isBenchmark && (
+        <>
+          {tired && <p className="warning">{t.benchmark.tired}</p>}
+          <BenchmarkResults session={s} logs={logs} />
+          <BenchmarkDistances session={s} onSaved={onSaved} />
+        </>
+      )}
 
       <h2>{text.blocks}</h2>
       <ol className="blocks">
@@ -75,11 +90,26 @@ export function SessionPage({ session: s, logs, onStart, onSaved }: Props) {
         </>
       )}
       <Draft notes={s.reviewNotes} />
+      {isBenchmark ? (
+        <>
+          <p className="muted">{t.benchmark.wallHint}</p>
+          <button onClick={() => onStart('wall')}>{t.benchmark.wallOnly}</button>
+        </>
+      ) : (
+        <a className="button" href={`#library/build/${s.own ? 'edit' : 'copy'}/${s.code}`}>
+          {s.own ? t.builder.change : t.builder.copy}
+        </a>
+      )}
+      {s.own && !s.hidden && (
+        <button className="quiet" onClick={() => void hide('session', s.code, null).then(onSaved)}>
+          {t.builder.hide}
+        </button>
+      )}
       <div className="start">
-        <button className="primary" onClick={() => onStart(false)}>
+        <button className="primary" onClick={() => onStart('whole')}>
           {text.start}
         </button>
-        {s.shortVersion && <button onClick={() => onStart(true)}>{text.startShort(s.shortVersion.minutes)}</button>}
+        {s.shortVersion && <button onClick={() => onStart('short')}>{text.startShort(s.shortVersion.minutes)}</button>}
       </div>
     </article>
   )

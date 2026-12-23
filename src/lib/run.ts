@@ -1,6 +1,6 @@
 // A session while it is being done. Pure functions: the screen shows a Run and sends actions to it.
 // Every timer is counted from a moment in time, so it is still right after the app has been closed.
-import type { Dosage, Exercise, Foot, MeasureKind, Session, SessionLog, SetResult, TodayAnswers } from './model'
+import type { Block, Dosage, Exercise, Foot, MeasureKind, Plan, Session, SessionLog, SetResult, TodayAnswers } from './model'
 
 export interface RunSet {
   blockIndex: number
@@ -40,6 +40,8 @@ export interface Run {
   plannedMinutes: number | null
   /** What was answered on the Today tab that day. */
   today?: TodayAnswers | null
+  planTest?: SessionLog['planTest']
+  setup?: SessionLog['setup']
   startedAt: number
   finishedAt: number | null
   sets: RunSet[]
@@ -74,40 +76,57 @@ function newRun(fields: Pick<Run, 'id' | 'sessionCode' | 'type' | 'surface' | 's
   return { ...fields, startedAt: now, finishedAt: null, results: [], phase: 'ready', since: now, draft: null, finish }
 }
 
-export function runSession(session: Session, exercises: Map<string, Exercise>, short: boolean, id: string, now: number): Run {
-  const version = short ? session.shortVersion : null
-  const chosen = version
-    ? [{ blockIndex: 0, sets: 1 }, ...version.blocks]
-    : session.blocks.map((block, blockIndex) => ({ blockIndex, sets: block.dosage?.sets ?? 1 }))
-  const sets = chosen.flatMap(({ blockIndex, sets: count }): RunSet[] => {
-    const block = session.blocks[blockIndex]
-    const { exerciseCode, label, dosage } = block
-    if (!exerciseCode) {
-      const minutes = version?.warmUpMinutes ?? block.minutes
-      return [{ ...NOTHING, blockIndex, label, exerciseCode, seconds: minutes * 60 }]
-    }
-    const measure = block.scoreKind ?? exercises.get(exerciseCode)?.measure.kind ?? 'none'
-    return setsOf(dosage, count, block.setPlan ?? []).map((set) => ({
-      ...set,
-      blockIndex,
-      label,
-      exerciseCode,
-      measure,
-      counted: block.score !== null
-    }))
-  })
-  return newRun(
-    {
-      id,
-      sessionCode: session.code,
-      type: session.type,
-      surface: session.surface,
-      shortVersion: Boolean(version),
-      plannedMinutes: version?.minutes ?? session.minutes,
-      sets
-    },
-    now
-  )
+/** wall: only the wall tests of the benchmark, in the tunnel. */
+export type Version = 'whole' | 'short' | 'wall'
+
+export function runSession(session: Session, exercises: Map<string, Exercise>, version: Version, id: string, now: number): Run {
+  const short = version === 'short' ? session.shortVersion : null
+  const wall = version === 'wall'
+  const warmUp = short?.warmUpMinutes ?? session.blocks[0].minutes
+  const chosen = short
+    ? short.blocks
+    : session.blocks.flatMap((block, blockIndex) =>
+        block.exerciseCode && (!wall || isWallTest(block, exercises)) ? [{ blockIndex, sets: block.dosage?.sets ?? 1 }] : []
+      )
+  const sets = [
+    ...session.blocks.slice(0, 1).flatMap((b): RunSet[] => (b.exerciseCode ? [] : [{ ...NOTHING, label: b.label, seconds: warmUp * 60 }])),
+    ...chosen.flatMap(({ blockIndex, sets: count }) => setsOfBlock(session.blocks[blockIndex], blockIndex, count, exercises))
+  ]
+  return {
+    ...newRun(
+      {
+        id,
+        sessionCode: session.code,
+        type: session.type,
+        surface: wall ? 'wall' : session.surface,
+        shortVersion: Boolean(short) || wall,
+        plannedMinutes: short?.minutes ?? (wall ? warmUp + chosen.reduce((sum, c) => sum + session.blocks[c.blockIndex].minutes, 0) : session.minutes),
+        sets
+      },
+      now
+    ),
+    setup: session.type === 'benchmark' ? distancesOf(session) : null
+  }
+}
+
+export const isWallTest = (block: Block, exercises: Map<string, Exercise>) => {
+  const exercise = block.exerciseCode ? exercises.get(block.exerciseCode) : undefined
+  return !!exercise && exercise.equipment.wall && exercise.surface !== 'turf'
+}
+
+const distancesOf = (session: Session) => Object.fromEntries(session.blocks.flatMap((b, i) => (b.distance ? [[i, b.distance]] : [])))
+
+function setsOfBlock(block: Block, blockIndex: number, count: number, exercises: Map<string, Exercise>): RunSet[] {
+  const { exerciseCode, label, dosage } = block
+  const measure = block.scoreKind ?? exercises.get(exerciseCode!)?.measure.kind ?? 'none'
+  return setsOf(dosage, count, block.setPlan ?? []).map((set) => ({ ...set, blockIndex, label, exerciseCode, measure, counted: block.score !== null }))
+}
+
+/** The test of a plan. It is no session, so it does not count toward the goal of the week. */
+export function runPlanTest(plan: Plan, when: 'before' | 'after', surface: 'wall' | 'turf', exercises: Map<string, Exercise>, id: string, now: number): Run {
+  const sets = (plan.test.blocks ?? []).flatMap((block, i) => setsOfBlock(block, i, block.dosage?.sets ?? 1, exercises))
+  const run = newRun({ id, sessionCode: null, type: 'free', surface, shortVersion: false, plannedMinutes: null, sets }, now)
+  return { ...run, planTest: { plan: plan.code, when } }
 }
 
 /** One exercise on its own, with its own dose. */
@@ -260,7 +279,7 @@ const skippedSet = (set: RunSet) => resultOf(set, { skipped: true })
 // The log -----------------------------------------------------------------
 
 /** How many headers and long balls some sets had. */
-export function loadOf(sets: SetResult[], exercises: Map<string, Exercise>): Pick<SessionLog, 'headers' | 'longBalls'> {
+export function loadOf(sets: Pick<SetResult, 'exerciseCode' | 'reps' | 'skipped'>[], exercises: Map<string, Exercise>): Pick<SessionLog, 'headers' | 'longBalls'> {
   const inReps = (what: 'headersPerRep' | 'longBallsPerRep') =>
     sets.reduce((sum, s) => sum + (s.skipped ? 0 : (s.reps ?? 0) * (exercises.get(s.exerciseCode)?.limits[what] ?? 0)), 0)
   return { headers: inReps('headersPerRep'), longBalls: inReps('longBallsPerRep') }
@@ -287,6 +306,8 @@ export function toLog(run: Run, exercises: Map<string, Exercise>, savedOffline: 
     note: f.note.trim() || null,
     pains: f.pains.trim() || null,
     today: run.today ?? null,
+    planTest: run.planTest ?? null,
+    setup: run.setup ?? null,
     verdict: f.choice && { choice: f.choice, why: (f.choice !== 'keep' && f.why.trim()) || null },
     savedOffline
   }

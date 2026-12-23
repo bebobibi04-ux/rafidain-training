@@ -14,7 +14,7 @@ const rows = libraryItems(JSON.parse(readFileSync('data/library.json', 'utf8')))
 )
 const content = buildContent(rows)
 const START = Date.parse('2026-12-27T10:00:00Z')
-const session = (code: string, short = false) => runSession(content.session.get(code)!, content.exercise, short, 'log-1', START)
+const session = (code: string, short = false) => runSession(content.session.get(code)!, content.exercise, short ? 'short' : 'whole', 'log-1', START)
 const go = (run: Run, ...actions: Action[]) => actions.reduce(step, run)
 
 /** Does one set: play, countdown, done after some seconds, and a result if it is asked for. */
