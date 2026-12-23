@@ -31,6 +31,62 @@ Uppdaterad 23 december 2026. Det här gäller före `spec.md`.
 - Efter passet visas också hur lång tid det tog på riktigt bredvid den planerade tiden, eftersom tiderna i filen är uppskattade.
 - Filter för pass och planer: nivå, tema, längd och plats. Pass med samma `theme` visas ihop.
 
+## Dagens pass
+Godkända regler, 23 december 2026. De ersätter allt om passbudget och tak i specen. Texterna nedan är på svenska, men i appen är de på engelska och ligger i ordlistan.
+
+### 1. Frågor
+Inget är förvalt, och inget förslag visas förrän alla är besvarade.
+
+| Fråga | Svar |
+| --- | --- |
+| Kroppen | Pigg / Okej / Trött eller sovit dåligt / Ont eller känning |
+| Match eller hårt lagpass i morgon? | Ja / Nej |
+| Tungt i går? Match, hårt lagpass, planpass eller benpass | Ja / Nej |
+| Kan du vara på konstgräset i dag (plogat, grepp)? | Ja / Nej, bara tunneln |
+| Tid | 15 till 20 min / 25 min / 40 min eller mer |
+
+Pigg och Okej behandlas lika. Frågor som loggen kan svara på fylls i automatiskt, som i specen, och går att ändra.
+
+### 2. Passtyp
+Gå uppifrån och ner. Första regeln som stämmer vinner.
+
+1. Ont eller känning: **vila**.
+2. Trött, eller 15 till 20 min: **minipass**.
+3. Ingen match eller hårt lagpass i morgon, inget tungt i går, inget planpass loggat i går, planen går att använda och 40 min eller mer: **planpass**.
+4. Annars: **tunnelpass**, även när planen går att använda.
+
+### 3. Inget tak
+- Det finns inget tak för antal pass per vecka, varken totalt eller per passtyp. Visa ingen passbudget och varna aldrig för att passen är många.
+- Perioden (jul och nyår, försäsong, säsong) styr bara veckomålet: 4, 3 och 2 solopass. Användaren byter period själv i inställningarna, inga datum.
+- Minipass räknas mot veckomålet, var de än körs.
+
+### 4. Vilket pass av rätt typ
+- Är en plan aktiv: nästa pass i planen som har rätt typ och inte är gjort.
+- Annars, eller om planen inte har ett sådant kvar den veckan: det pass av rätt typ som inte körts på längst tid. Pass som aldrig körts kommer först, och bland dem det med lägst svårighet.
+- Dolda pass föreslås aldrig.
+- Går planen inte att använda: bara minipass vid väggen.
+- 25 min: kortversionen av tunnelpasset. 40 min eller mer: hela passet.
+- Är 10 nickar gjorda i veckan: välj hellre ett pass utan nick.
+- Benchmarkpasset räknas som planpass, även i regeln om i går. Det föreslås efter fyra veckor enligt specen, inte för att det är länge sedan.
+
+### 5. Texter
+Skäl mot planpass. Alla som stämmer visas, i den här ordningen: match eller hårt lagpass i morgon / tungt i går / du loggade ett planpass i går / ingen plan i dag / för lite tid för ett planpass / trött.
+
+| Förslag | Text |
+| --- | --- |
+| Planpass | Ingen match i morgon, inget tungt i går och tid för ett helt pass. Det är en bra dag för det tunga. |
+| Minipass | Planpass inte i dag: [skäl]. Trött eller kort om tid: ett kort pass med fokus på kvalitet räcker. |
+| Tunnelpass | Planpass inte i dag: [skäl]. Ett lätt tunnelpass passar ändå. |
+| Vila | Ont eller känning: ingen belastning i dag. |
+
+Användaren kan alltid välja passtyp själv. Appen varnar men stoppar aldrig.
+
+| Eget val | Varning |
+| --- | --- |
+| Planpass trots skäl emot | Jag avråder från planpass i dag: [skäl]. Ditt val, men kör i så fall färre långbollar och inga nickar. |
+| Bollpass trots ont | Du har svarat att det gör ont. Jag avråder från bollpass i dag. |
+| Andra egna val | Ingen varning. |
+
 ## Planer
 - Varje vecka har `must` (2 pass) och `bonus` (1 till 2 pass) utan veckodagar.
 - `test` görs före första passet och efter sista.
